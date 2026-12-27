@@ -1,0 +1,324 @@
+{
+  "none": {
+    "open": {
+      "n": 120,
+      "score": 74.66666666666667,
+      "success": 83,
+      "empty": 5,
+      "empty_carry": 5,
+      "empty_travel": 4,
+      "retry": 0,
+      "retry_held": 0,
+      "hold": 0,
+      "lift": 116,
+      "missed_first": {
+        "retry": 0,
+        "retry_held": 0,
+        "lift": 1,
+        "success": 1,
+        "hold": 0
+      },
+      "false_retry": 0,
+      "held_stopped": 0,
+      "probe_differs_from_world": 0,
+      "first_decision": {
+        "carry": 120
+      },
+      "predictions": {
+        "carry": {
+          "n": 120,
+          "positive": 116,
+          "correct": 119,
+          "fp": 0,
+          "fn": 1,
+          "brier": 0.00428382070962041
+        }
+      },
+      "seed_counts": {
+        "0": 25,
+        "1": 28,
+        "2": 30
+      },
+      "cpu_ms_q50_q95_q99": {
+        "all": [
+          2.863857429474592,
+          3.5268022213131194,
+          57.860642960295095
+        ],
+        "check": [
+          8.328569121658802,
+          11.079800501465797,
+          12.598755527287723
+        ]
+      }
+    },
+    "world": {
+      "n": 120,
+      "score": 78.5,
+      "success": 88,
+      "empty": 2,
+      "empty_carry": 0,
+      "empty_travel": 0,
+      "retry": 2,
+      "retry_held": 1,
+      "hold": 1,
+      "lift": 119,
+      "missed_first": {
+        "retry": 2,
+        "retry_held": 1,
+        "lift": 1,
+        "success": 1,
+        "hold": 1
+      },
+      "false_retry": 0,
+      "held_stopped": 0,
+      "probe_differs_from_world": 0,
+      "first_decision": {
+        "carry": 118,
+        "retry": 2
+      },
+      "predictions": {
+        "carry": {
+          "n": 118,
+          "positive": 118,
+          "correct": 118,
+          "fp": 0,
+          "fn": 0,
+          "brier": 0.0014578606581568934
+        },
+        "retry": {
+          "n": 2,
+          "positive": 1,
+          "correct": 1,
+          "fp": 1,
+          "fn": 0,
+          "brier": 0.3057542076910842
+        }
+      },
+      "seed_counts": {
+        "0": 26,
+        "1": 29,
+        "2": 33
+      },
+      "cpu_ms_q50_q95_q99": {
+        "all": [
+          2.863401547074318,
+          3.486248664557934,
+          58.0126319825649
+        ],
+        "check": [
+          8.351951837539673,
+          10.650170361623168,
+          11.129966843873262
+        ]
+      }
+    },
+    "paired": {
+      "n": 120,
+      "gain": 16,
+      "loss": 11,
+      "difference": 0.041666666666666664,
+      "interval_95": [
+        -0.041666666666666664,
+        0.125
+      ],
+      "sign_p": 0.44206833839416504,
+      "both_miss": 1,
+      "same_decision": 118,
+      "max_initial_mm": {
+        "coin": 2.383531304076314,
+        "bank": 0.000476837158203125
+      },
+      "success": {
+        "n": 120,
+        "gain": 16,
+        "loss": 11,
+        "difference": 0.041666666666666664,
+        "interval_95": [
+          -0.041666666666666664,
+          0.125
+        ],
+        "sign_p": 0.44206833839416504
+      },
+      "empty_carry": {
+        "n": 120,
+        "gain": 0,
+        "loss": 5,
+        "difference": -0.041666666666666664,
+        "interval_95": [
+          -0.08333333333333333,
+          -0.008333333333333333
+        ],
+        "sign_p": 0.0625
+      },
+      "empty_travel": {
+        "n": 120,
+        "gain": 0,
+        "loss": 4,
+        "difference": -0.03333333333333333,
+        "interval_95": [
+          -0.06666666666666667,
+          -0.008333333333333333
+        ],
+        "sign_p": 0.125
+      }
+    }
+  },
+  "shallow": {
+    "open": {
+      "n": 120,
+      "score": 0.8333333333333334,
+      "success": 1,
+      "empty": 120,
+      "empty_carry": 120,
+      "empty_travel": 119,
+      "retry": 0,
+      "retry_held": 0,
+      "hold": 0,
+      "lift": 1,
+      "missed_first": {
+        "retry": 0,
+        "retry_held": 0,
+        "lift": 1,
+        "success": 1,
+        "hold": 0
+      },
+      "false_retry": 0,
+      "held_stopped": 0,
+      "probe_differs_from_world": 3,
+      "first_decision": {
+        "carry": 120
+      },
+      "predictions": {
+        "carry": {
+          "n": 120,
+          "positive": 1,
+          "correct": 120,
+          "fp": 0,
+          "fn": 0,
+          "brier": 0.005097612689233002
+        }
+      },
+      "seed_counts": {
+        "0": 0,
+        "1": 1,
+        "2": 0
+      },
+      "cpu_ms_q50_q95_q99": {
+        "all": [
+          2.865399233996868,
+          3.5140272229909897,
+          57.70779335871337
+        ],
+        "check": [
+          8.344192523509264,
+          11.036009527742863,
+          12.160595990717413
+        ]
+      }
+    },
+    "world": {
+      "n": 120,
+      "score": 64.5,
+      "success": 69,
+      "empty": 120,
+      "empty_carry": 0,
+      "empty_travel": 0,
+      "retry": 119,
+      "retry_held": 112,
+      "hold": 8,
+      "lift": 111,
+      "missed_first": {
+        "retry": 119,
+        "retry_held": 112,
+        "lift": 111,
+        "success": 69,
+        "hold": 8
+      },
+      "false_retry": 0,
+      "held_stopped": 0,
+      "probe_differs_from_world": 1,
+      "first_decision": {
+        "retry": 119,
+        "hold": 1
+      },
+      "predictions": {
+        "retry": {
+          "n": 119,
+          "positive": 111,
+          "correct": 111,
+          "fp": 8,
+          "fn": 0,
+          "brier": 0.08225790195063229
+        }
+      },
+      "seed_counts": {
+        "0": 21,
+        "1": 21,
+        "2": 27
+      },
+      "cpu_ms_q50_q95_q99": {
+        "all": [
+          2.8742970898747444,
+          3.5890331491827965,
+          58.604598976671696
+        ],
+        "check": [
+          8.448228240013123,
+          11.175461718812585,
+          12.139123985543849
+        ]
+      }
+    },
+    "paired": {
+      "n": 120,
+      "gain": 69,
+      "loss": 1,
+      "difference": 0.5666666666666667,
+      "interval_95": [
+        0.475,
+        0.6583333333333333
+      ],
+      "sign_p": 1.2027867851011065e-19,
+      "both_miss": 120,
+      "same_decision": 0,
+      "max_initial_mm": {
+        "coin": 2.580414293333888,
+        "bank": 0.000476837158203125
+      },
+      "success": {
+        "n": 120,
+        "gain": 69,
+        "loss": 1,
+        "difference": 0.5666666666666667,
+        "interval_95": [
+          0.475,
+          0.6583333333333333
+        ],
+        "sign_p": 1.2027867851011065e-19
+      },
+      "empty_carry": {
+        "n": 120,
+        "gain": 0,
+        "loss": 120,
+        "difference": -1.0,
+        "interval_95": [
+          -1.0,
+          -1.0
+        ],
+        "sign_p": 1.504632769052528e-36
+      },
+      "empty_travel": {
+        "n": 120,
+        "gain": 0,
+        "loss": 119,
+        "difference": -0.9916666666666667,
+        "interval_95": [
+          -1.0,
+          -0.975
+        ],
+        "sign_p": 3.009265538105056e-36
+      }
+    }
+  }
+}

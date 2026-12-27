@@ -1,0 +1,189 @@
+{
+  "sha256": "6d78c1de3f34b76bd94f9b30ae93a27a36830b3f5c2ec7597bb82fcbcf16c2ea",
+  "split": "val",
+  "episodes": 88,
+  "macro_auc": 0.9003908183443805,
+  "macro_brier": 0.08960392945569592,
+  "tasks": {
+    "deposit_coin": {
+      "all": {
+        "n": 204,
+        "positive": 26,
+        "auc": 0.9680207433016422,
+        "brier": 0.026333679229605306,
+        "base_rate": 0.12745098039215685,
+        "predicted": 0.09810115822004757
+      },
+      "collect": {
+        "n": 48,
+        "positive": 0,
+        "auc": null,
+        "brier": 0.0005822946134953433,
+        "base_rate": 0.0,
+        "predicted": 0.0036939463181042687
+      },
+      "replay": {
+        "n": 156,
+        "positive": 26,
+        "auc": 0.9692307692307692,
+        "brier": 0.03425718218840837,
+        "base_rate": 0.16666666666666666,
+        "predicted": 0.12714953111295318
+      },
+      "paired": {
+        "offset": {
+          "n": 26,
+          "sources": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.758666025724085
+        },
+        "open": {
+          "n": 26,
+          "sources": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.7598419889995349
+        }
+      }
+    },
+    "insert_tubes": {
+      "all": {
+        "n": 204,
+        "positive": 31,
+        "auc": 0.9727764311019952,
+        "brier": 0.05021384314308301,
+        "base_rate": 0.15196078431372548,
+        "predicted": 0.12007136813400109
+      },
+      "collect": {
+        "n": 48,
+        "positive": 1,
+        "auc": 0.574468085106383,
+        "brier": 0.041515374240911264,
+        "base_rate": 0.020833333333333332,
+        "predicted": 0.021048223821904254
+      },
+      "replay": {
+        "n": 156,
+        "positive": 30,
+        "auc": 0.9817460317460317,
+        "brier": 0.05289029511298201,
+        "base_rate": 0.19230769230769232,
+        "predicted": 0.1505400279223386
+      },
+      "paired": {
+        "offset": {
+          "n": 18,
+          "sources": 3,
+          "accuracy": 1.0,
+          "mean_margin": 0.6778335751414243
+        },
+        "open": {
+          "n": 24,
+          "sources": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.8014501796476609
+        }
+      }
+    },
+    "press_by_number": {
+      "all": {
+        "n": 150,
+        "positive": 32,
+        "auc": 0.7511917372881356,
+        "brier": 0.2861393699721794,
+        "base_rate": 0.21333333333333335,
+        "predicted": 0.39142278643248185
+      },
+      "collect": {
+        "n": 150,
+        "positive": 32,
+        "auc": 0.7511917372881356,
+        "brier": 0.2861393699721794,
+        "base_rate": 0.21333333333333335,
+        "predicted": 0.39142278643248185
+      },
+      "paired": {}
+    },
+    "push_T": {
+      "all": {
+        "n": 222,
+        "positive": 9,
+        "auc": 0.8570683359415754,
+        "brier": 0.045546826033634406,
+        "base_rate": 0.04054054054054054,
+        "predicted": 0.030009415703370977
+      },
+      "collect": {
+        "n": 72,
+        "positive": 1,
+        "auc": 0.5915492957746479,
+        "brier": 0.031120918444652715,
+        "base_rate": 0.013888888888888888,
+        "predicted": 0.03570923017767545
+      },
+      "replay": {
+        "n": 150,
+        "positive": 8,
+        "auc": 0.8987676056338029,
+        "brier": 0.05247126167634563,
+        "base_rate": 0.05333333333333334,
+        "predicted": 0.027273504755704822
+      },
+      "paired": {
+        "offset": {
+          "n": 8,
+          "sources": 2,
+          "accuracy": 0.625,
+          "mean_margin": 0.1682279921387817
+        },
+        "hold": {
+          "n": 8,
+          "sources": 2,
+          "accuracy": 0.75,
+          "mean_margin": 0.16576109879315482
+        }
+      }
+    },
+    "stack_blocks": {
+      "all": {
+        "n": 204,
+        "positive": 11,
+        "auc": 0.9528968440885539,
+        "brier": 0.03978592889997746,
+        "base_rate": 0.05392156862745098,
+        "predicted": 0.04107041627441527
+      },
+      "collect": {
+        "n": 48,
+        "positive": 0,
+        "auc": null,
+        "brier": 4.2681186322106753e-10,
+        "base_rate": 0.0,
+        "predicted": 3.9779393723841554e-06
+      },
+      "replay": {
+        "n": 156,
+        "positive": 11,
+        "auc": 0.9467084639498433,
+        "brier": 0.05202775304556688,
+        "base_rate": 0.07051282051282051,
+        "predicted": 0.05370624345442847
+      },
+      "paired": {
+        "offset": {
+          "n": 11,
+          "sources": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.3860364819753158
+        },
+        "open": {
+          "n": 11,
+          "sources": 4,
+          "accuracy": 1.0,
+          "mean_margin": 0.481777062038603
+        }
+      }
+    }
+  },
+  "retry_choices": {}
+}

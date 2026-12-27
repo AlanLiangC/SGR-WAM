@@ -1,0 +1,436 @@
+{
+  "sgr_miss": {
+    "id": "0cfad90df56343db",
+    "policy": "sgr_miss",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": true,
+        "score": 1.0,
+        "steps": 292,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": true,
+        "score": 1.0,
+        "steps": 294,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 104,
+        "attempt": 1,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.01778070628643036,
+        "retry": 0.7496360540390015,
+        "decision": "retry"
+      },
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 147,
+        "attempt": 2,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.8585566878318787,
+        "retry": 0.8624938130378723,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 98,
+        "attempt": 1,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.01660894975066185,
+        "retry": 0.8060391545295715,
+        "decision": "retry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 135,
+        "attempt": 2,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.9711733460426331,
+        "retry": 0.3518018424510956,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr_miss_open": {
+    "id": "e5ea075014c54bb1",
+    "policy": "sgr_miss_open",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": false,
+        "score": 0.0,
+        "steps": 300,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": false,
+        "score": 0.0,
+        "steps": 300,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 104,
+        "attempt": 1,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.01854868233203888,
+        "retry": 0.7333148121833801,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 98,
+        "attempt": 1,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.015365463681519032,
+        "retry": 0.8114501237869263,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr": {
+    "id": "3932df51a59f494d",
+    "policy": "sgr",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": true,
+        "score": 1.0,
+        "steps": 291,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": true,
+        "score": 1.0,
+        "steps": 293,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 104,
+        "attempt": 1,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.8918795585632324,
+        "retry": 0.8804406523704529,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 98,
+        "attempt": 1,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.9741883277893066,
+        "retry": 0.5124436616897583,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr_open": {
+    "id": "5d43d37949724bcc",
+    "policy": "sgr_open",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": true,
+        "score": 1.0,
+        "steps": 291,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": true,
+        "score": 1.0,
+        "steps": 293,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 104,
+        "attempt": 1,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.8847294449806213,
+        "retry": 0.8750309944152832,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 98,
+        "attempt": 1,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.9753016829490662,
+        "retry": 0.49683982133865356,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr_fastwam": {
+    "id": "b9514769198540af",
+    "policy": "sgr_fastwam",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": false,
+        "score": 0.0,
+        "steps": 300,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": true,
+        "score": 1.0,
+        "steps": 277,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "attempt": 1,
+        "step": 56,
+        "hand": "left",
+        "carry": 0.006140285637229681,
+        "decision": "rescan"
+      },
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 141,
+        "attempt": 2,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.005824174266308546,
+        "retry": 0.6129885315895081,
+        "decision": "hold"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "attempt": 1,
+        "step": 57,
+        "hand": "left",
+        "carry": 0.09590630978345871,
+        "decision": "rescan"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 136,
+        "attempt": 2,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.9715871810913086,
+        "retry": 0.5329246520996094,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr_fastwam_open": {
+    "id": "32e0ce5411794b91",
+    "policy": "sgr_fastwam_open",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": false,
+        "score": 0.0,
+        "steps": 300,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": false,
+        "score": 0.0,
+        "steps": 300,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "attempt": 1,
+        "step": 58,
+        "hand": "left",
+        "carry": 0.016349373385310173,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "attempt": 1,
+        "step": 59,
+        "hand": "left",
+        "carry": 0.09202026575803757,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr_probe_miss": {
+    "id": "0e41ef9ff64d4389",
+    "policy": "sgr_probe_miss",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": true,
+        "score": 1.0,
+        "steps": 292,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": true,
+        "score": 1.0,
+        "steps": 294,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 104,
+        "attempt": 1,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.016890998929739,
+        "retry": 0.7705584168434143,
+        "decision": "retry"
+      },
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 147,
+        "attempt": 2,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.8722084760665894,
+        "retry": 0.8662989735603333,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 98,
+        "attempt": 1,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.01679948717355728,
+        "retry": 0.8205733895301819,
+        "decision": "retry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 135,
+        "attempt": 2,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.9735555052757263,
+        "retry": 0.3223533034324646,
+        "decision": "carry"
+      }
+    ]
+  },
+  "sgr_probe": {
+    "id": "183275f229fa4f64",
+    "policy": "sgr_probe",
+    "seed": 0,
+    "episodes": 2,
+    "state": "completed",
+    "results": [
+      {
+        "layout_id": 0,
+        "success": true,
+        "score": 1.0,
+        "steps": 291,
+        "seed": 0
+      },
+      {
+        "layout_id": 1,
+        "success": true,
+        "score": 1.0,
+        "steps": 293,
+        "seed": 0
+      }
+    ],
+    "decisions": [
+      {
+        "episode": 1,
+        "env": 0,
+        "step": 104,
+        "attempt": 1,
+        "hand": "right",
+        "relay": false,
+        "carry": 0.8869495987892151,
+        "retry": 0.877615213394165,
+        "decision": "carry"
+      },
+      {
+        "episode": 2,
+        "env": 0,
+        "step": 98,
+        "attempt": 1,
+        "hand": "left",
+        "relay": true,
+        "carry": 0.9750520586967468,
+        "retry": 0.5174186825752258,
+        "decision": "carry"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fps": 25,
+  "frames": 900,
+  "cases": [
+    {
+      "start_frame": 0,
+      "case": "shallow",
+      "seed": 0,
+      "layout": 9,
+      "files": [
+        "s0_09_open_shallow.mp4",
+        "s0_09_world_shallow.mp4"
+      ]
+    },
+    {
+      "start_frame": 300,
+      "case": "natural",
+      "seed": 0,
+      "layout": 10,
+      "files": [
+        "s0_10_fastwam_open.mp4",
+        "s0_10_fastwam_guard.mp4"
+      ]
+    },
+    {
+      "start_frame": 600,
+      "case": "none",
+      "seed": 1,
+      "layout": 30,
+      "files": [
+        "s1_30_open_none.mp4",
+        "s1_30_world_none.mp4"
+      ]
+    }
+  ]
+}

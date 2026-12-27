@@ -1,0 +1,50 @@
+{
+  "events": 64,
+  "replayed": 64,
+  "missing_recheck": [],
+  "max_abs_score_delta": 4.76837158203125e-07,
+  "groups": {
+    "natural": {
+      "open_1": {
+        "carry_vs_short_lift": {
+          "n": 32,
+          "positives": 4,
+          "correct": 32,
+          "fp": 0,
+          "fn": 0,
+          "brier": 0.007971595972776413
+        },
+        "without_reopening_data": {
+          "n": 32,
+          "positives": 4,
+          "correct": 31,
+          "fp": 1,
+          "fn": 0,
+          "brier": 0.016981838271021843
+        },
+        "low_both": 0,
+        "empty_allowed": 28
+      },
+      "refresh_1": {
+        "carry_vs_short_lift": {
+          "n": 32,
+          "positives": 2,
+          "correct": 31,
+          "fp": 0,
+          "fn": 1,
+          "brier": 0.034388959407806396
+        },
+        "without_reopening_data": {
+          "n": 32,
+          "positives": 2,
+          "correct": 31,
+          "fp": 0,
+          "fn": 1,
+          "brier": 0.029785046353936195
+        },
+        "low_both": 0,
+        "empty_allowed": 0
+      }
+    }
+  }
+}

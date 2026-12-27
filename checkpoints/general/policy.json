@@ -1,0 +1,145 @@
+{
+  "format": "sgr-independent-v1",
+  "config": {
+    "text_dim": 1024,
+    "horizon": 24,
+    "width": 192,
+    "queries": 4,
+    "critic": "full"
+  },
+  "stats": {
+    "q_mean": [
+      -0.23540743751210821,
+      0.978859006253222,
+      0.7200075299498915,
+      -0.42989206678019803,
+      0.03011052991861285,
+      -0.1267184784882755,
+      0.6160488471517178,
+      0.14918634660414612,
+      0.818504282429219,
+      0.5562707324552963,
+      -0.27383052718542994,
+      -0.07770688917438487,
+      -0.0031752313996953377,
+      0.6942292229694412
+    ],
+    "q_std": [
+      0.3374154912699844,
+      0.9026455380906806,
+      0.708645836794255,
+      0.6683838633820414,
+      0.23455643641391227,
+      0.43636976632228563,
+      0.453025009296666,
+      0.28874806968141703,
+      0.8744809815764745,
+      0.638925752899817,
+      0.6593404253151548,
+      0.25204916015970685,
+      0.39135690726791655,
+      0.42396686670603595
+    ],
+    "scale": [
+      0.19366350229362778,
+      0.46006469765943564,
+      0.3762499725247447,
+      0.3923793158224703,
+      0.13076793435156694,
+      0.22465883831583305,
+      0.2590462878367171,
+      0.17394699105347455,
+      0.42441099501502083,
+      0.33013544589339994,
+      0.410715624955458,
+      0.13508614977571812,
+      0.21211071589368444,
+      0.2665581346600195
+    ],
+    "low": [
+      -1.2448238134384155,
+      -0.052190493792295456,
+      -0.0009961203904822469,
+      -1.7708877325057983,
+      -0.6436817646026611,
+      -1.248952865600586,
+      -3.212450869184004e-17,
+      -1.0858893394470215,
+      -0.0803864523768425,
+      -0.00016379474254790694,
+      -1.9374809265136719,
+      -1.4613375663757324,
+      -2.3921141624450684,
+      -3.212450869184004e-17
+    ],
+    "high": [
+      0.7814146280288696,
+      2.7105722427368164,
+      2.9106507301330566,
+      1.5371251106262207,
+      1.3537322282791138,
+      2.3878772258758545,
+      1.0,
+      1.2728480100631714,
+      2.69181489944458,
+      2.691937208175659,
+      1.5492544174194336,
+      0.35455232858657837,
+      1.0062726736068726,
+      1.0
+    ]
+  },
+  "sentences": [
+    "Insert the three tubes into the rack one by one.",
+    "Pick up the coin from the holder and insert it precisely into the coin bank.",
+    "Pick up the two T-shaped blocks, swap their positions, and place them back with the correct orientations.",
+    "Press the two red buttons the required number of times according to the number cards, then press the blue button to confirm.",
+    "Push the T-shaped block to align it precisely with the gray T-shaped pad.",
+    "Stack the three blocks with different textures.",
+    "The robot presses each red button as many times as its card shows, left first, tapping blue to confirm each count. After the second confirmation, it returns both arms to their starting positions."
+  ],
+  "tasks": [
+    "deposit_coin",
+    "insert_tubes",
+    "press_by_number",
+    "push_T",
+    "stack_blocks",
+    "swap_T"
+  ],
+  "holdout": [
+    "swap_T"
+  ],
+  "text_model": "/inspire/qb-ilm2/project/spatiotemporal-intelligence-research/ky26298/Projects/pure_checkpoints/Qwen/Qwen3-Embedding-0.6B",
+  "objective": "progress",
+  "parameters": {
+    "trainable": 3045521,
+    "frozen": 2782784
+  },
+  "mode": "joint",
+  "step": 1400,
+  "data_hash": "186ca1e069d94415689af1b37ae35a407a6ce42ddfea941ebda1d0aa734b7870",
+  "weights_sha256": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+  "noise_scale": 0.25,
+  "outcomes": {
+    "deposit_coin": {
+      "positive": 96,
+      "negative": 628
+    },
+    "insert_tubes": {
+      "positive": 111,
+      "negative": 457
+    },
+    "press_by_number": {
+      "positive": 52,
+      "negative": 95
+    },
+    "push_T": {
+      "positive": 17,
+      "negative": 205
+    },
+    "stack_blocks": {
+      "positive": 56,
+      "negative": 668
+    }
+  }
+}

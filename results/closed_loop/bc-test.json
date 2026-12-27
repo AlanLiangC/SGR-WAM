@@ -1,0 +1,31 @@
+{
+  "split": "test",
+  "sha256": "252a8eb959999b62b06b0433aab00172c89b1eb4c8c7a6606086e144db722e61",
+  "tasks": {
+    "deposit_coin": {
+      "n_imitation": 1566,
+      "arm_mae_rad": 0.03325966000556946,
+      "gripper_mae": 0.022022493183612823
+    },
+    "insert_tubes": {
+      "n_imitation": 2977,
+      "arm_mae_rad": 0.02544349618256092,
+      "gripper_mae": 0.016316652297973633
+    },
+    "press_by_number": {
+      "n_imitation": 3470,
+      "arm_mae_rad": 0.018728455528616905,
+      "gripper_mae": 0.08773685991764069
+    },
+    "push_T": {
+      "n_imitation": 3129,
+      "arm_mae_rad": 0.06208718940615654,
+      "gripper_mae": 0.047388672828674316
+    },
+    "stack_blocks": {
+      "n_imitation": 2429,
+      "arm_mae_rad": 0.033877182751894,
+      "gripper_mae": 0.020144164562225342
+    }
+  }
+}

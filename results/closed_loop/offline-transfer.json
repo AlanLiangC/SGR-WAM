@@ -1,0 +1,16 @@
+{
+  "split": "transfer",
+  "sha256": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+  "tasks": {
+    "swap_T": {
+      "n_imitation": 25285,
+      "arm_mae_rad": 0.2686881124973297,
+      "gripper_mae": 0.13900037109851837,
+      "progress": {
+        "n": 0,
+        "auc": null,
+        "brier": null
+      }
+    }
+  }
+}

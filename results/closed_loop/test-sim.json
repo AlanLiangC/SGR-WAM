@@ -1,0 +1,382 @@
+[
+  {
+    "task": "deposit_coin",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 0,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 150,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 150,
+      "nonfirst": 115,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "deposit_coin",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 3,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 150,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 150,
+      "nonfirst": 110,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "insert_tubes",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 0,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 252,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 252,
+      "nonfirst": 184,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "insert_tubes",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 3,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 252,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 252,
+      "nonfirst": 181,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "press_by_number",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 0,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 240,
+      "nonfirst": 0,
+      "episodes_with_progress": 3,
+      "measured_events": 4
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 186,
+      "nonfirst": 136,
+      "episodes_with_progress": 2,
+      "measured_events": 3
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "press_by_number",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 3,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 239,
+      "nonfirst": 0,
+      "episodes_with_progress": 2,
+      "measured_events": 4
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 128,
+      "nonfirst": 101,
+      "episodes_with_progress": 3,
+      "measured_events": 6
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "push_T",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 0,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 248,
+      "nonfirst": 0,
+      "episodes_with_progress": 1,
+      "measured_events": 1
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 300,
+      "nonfirst": 229,
+      "episodes_with_progress": 1,
+      "measured_events": 2
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "push_T",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 3,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 300,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 300,
+      "nonfirst": 234,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "stack_blocks",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 0,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 276,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 0,
+      "replans": 276,
+      "nonfirst": 213,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  },
+  {
+    "task": "stack_blocks",
+    "seed": 2,
+    "mode": "evaluate",
+    "objective": "progress",
+    "lag": 3,
+    "at": 2,
+    "checkpoint": "48f248a0dfff734f561c0753d3727e223897f6b68ea5fdf6f79893b88208da53",
+    "replan": 6,
+    "candidates": 4,
+    "noise_scale": 0.25,
+    "first": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 276,
+      "nonfirst": 0,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "rank": {
+      "n": 3,
+      "successes": 0,
+      "mean_native_score": 0.0,
+      "lag_applied": 3,
+      "replans": 276,
+      "nonfirst": 208,
+      "episodes_with_progress": 0,
+      "measured_events": 0
+    },
+    "paired": {
+      "n": 3,
+      "wins": 0,
+      "losses": 0,
+      "success_change_pp": 0.0
+    }
+  }
+]

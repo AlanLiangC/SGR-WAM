@@ -1,0 +1,152 @@
+{
+  "task": "RoboDojo deposit_coin, ARX X5, 300 steps",
+  "statistic": "Native success. Difference in percentage points, paired by (seed,layout).",
+  "interval": "95% paired layout bootstrap, 20000 draws. No interval drawn if there are no discordant pairs.",
+  "splits": {
+    "main": "seeds 0..2, layouts 8..47",
+    "transfer": "seed 0, layouts 8..39",
+    "refresh": "seed 0, layouts 8..39, separate rerun",
+    "ablation": "seeds 0..2, layouts 0..7"
+  },
+  "sha256": {
+    "main/metrics.json": "0c2b62b3356a5889090509d3538733734cce90531c43b56d2f5139cc92659aba",
+    "main/episodes.csv": "fe3d0ff0f9dfdcd01d28f38f7bfc3aae4b493c69a822bedc53ee0fbc61ef8b5a",
+    "refresh/metrics.json": "55234e1263a3d4c5e184c3954bdaf992e25cbf8dd413b3b736c80c171ab3191e",
+    "refresh/episodes.csv": "e2cb82494a6cec7ccb5b4f3926fac34e2f3a9d66e0c144a50e22f97931e73c11",
+    "transfer/metrics.json": "8622ec3c15add87f530c59a201fe27e916caf0b86b6209d00f7eb6f8c2b35d4f",
+    "transfer/episodes.csv": "1dd4d3f1e6e8a5ab5f9372e7a634a24933082caf2390d267511adeb98718e169",
+    "ablation/metrics.json": "7fdf42cc99507b31bb92c15183d51ac3884bb17f2dc40a5a5f2eefd07d29d178",
+    "ablation/episodes.csv": "96a850a05e2f99c6ca66f1a9e266cf736fb718bac2e295b6fedd0fb7c71faa36"
+  },
+  "effects": [
+    {
+      "keys": "main/metrics.json → none",
+      "counts": {
+        "open": 83,
+        "world": 88
+      },
+      "n": 120,
+      "action": "world",
+      "success": {
+        "n": 120,
+        "gain": 16,
+        "loss": 11,
+        "difference": 0.041666666666666664,
+        "interval_95": [
+          -0.041666666666666664,
+          0.125
+        ],
+        "sign_p": 0.44206833839416504
+      },
+      "label": "小模型 · 正常抓取"
+    },
+    {
+      "keys": "main/metrics.json → shallow",
+      "counts": {
+        "open": 1,
+        "world": 69
+      },
+      "n": 120,
+      "action": "world",
+      "success": {
+        "n": 120,
+        "gain": 69,
+        "loss": 1,
+        "difference": 0.5666666666666667,
+        "interval_95": [
+          0.475,
+          0.6583333333333333
+        ],
+        "sign_p": 1.2027867851011065e-19
+      },
+      "label": "小模型 · 下探受限"
+    },
+    {
+      "keys": "refresh/metrics.json → natural",
+      "counts": {
+        "open": 0,
+        "refresh": 0
+      },
+      "n": 32,
+      "action": "refresh",
+      "success": {
+        "n": 32,
+        "gain": 0,
+        "loss": 0,
+        "difference": 0.0,
+        "interval_95": [
+          0.0,
+          0.0
+        ],
+        "sign_p": 1.0
+      },
+      "label": "FastWAM · 即时重规划"
+    },
+    {
+      "keys": "transfer/metrics.json → natural",
+      "counts": {
+        "open": 0,
+        "world": 15
+      },
+      "n": 32,
+      "action": "world",
+      "success": {
+        "n": 32,
+        "gain": 15,
+        "loss": 0,
+        "difference": 0.46875,
+        "interval_95": [
+          0.3125,
+          0.65625
+        ],
+        "sign_p": 6.103515625e-05
+      },
+      "label": "FastWAM · 小模型接管"
+    }
+  ],
+  "development": [
+    {
+      "keys": "ablation/metrics.json → none",
+      "counts": {
+        "open": 21,
+        "always": 8,
+        "probe": 18,
+        "world": 19
+      },
+      "n": 24,
+      "label": "正常抓取"
+    },
+    {
+      "keys": "ablation/metrics.json → shallow",
+      "counts": {
+        "open": 0,
+        "always": 15,
+        "probe": 17,
+        "world": 19
+      },
+      "n": 24,
+      "label": "下探受限"
+    },
+    {
+      "keys": "ablation/metrics.json → slip",
+      "counts": {
+        "open": 0,
+        "always": 21,
+        "probe": 20,
+        "world": 17
+      },
+      "n": 24,
+      "label": "短暂松爪"
+    }
+  ],
+  "styles": {
+    "ink": "#14293A",
+    "muted": "#465967",
+    "grid": "#D6E0E6",
+    "open": "#496F9C",
+    "always": "#AB6324",
+    "probe": "#5260A7",
+    "world": "#007863",
+    "refresh": "#536A7A"
+  }
+}

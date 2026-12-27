@@ -1,0 +1,11 @@
+{
+  "RoboDojo_AL/checkpoints/RoboDojo/FastWAM/RoboDojo-sim-arx_x5-joint-0/checkpoints/weights/step_020000.pt": "38d38afac480e151c4df079dbf4e869d3b45f3a023f862215a7baaa689af4db0",
+  "RoboDojo_AL/checkpoints/RoboDojo/FastWAM/RoboDojo-sim-arx_x5-joint-0/dataset_stats.json": "af119307e4fdd0cc0c052e2017d1aa2afc270a07e7d0dedf1f325b86f3c8c4ef",
+  "RoboDojo_AL/XPolicyLab/policy/FastWAM/model.py": "0d39ac2969fe08c6ebd315f127a53dec7f86866cef365907ef8eabf00a315e27",
+  "SGR-WAM/sgr/reference.py": "8242d1446bef4347f5391a0ce8665099590d21f4e44e098206f70342d25aeec3",
+  "SGR-WAM/sgr/transfer.py": "78ee003308b29cc59d3e6b54493e129c4b2fd35cad8b04f507d2c4fa7626e157",
+  "SGR-WAM/scripts/reference.sh": "dfb4a49bc25a5d8707535e8067db78de8116c96b7d26025db2460e092e838340",
+  "SGR-WAM/scripts/fastwam.sh": "5a4de0fd63bf562d8113773f3f50f7ee54b574b82a39bf683bf0fb472995c142",
+  "SGR-WAM/checkpoints/coin/actor.safetensors": "404c7f048b60d0ab221d0a708014b663e8d280fcae606e191d36c56751b8f1fc",
+  "SGR-WAM/checkpoints/coin/world.safetensors": "303e7c770b62fbeab27412a665e4a9f02df310233abb05c31dbb9409d75dd849"
+}

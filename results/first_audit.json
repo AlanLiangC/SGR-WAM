@@ -1,0 +1,204 @@
+{
+  "parameters": {
+    "action": 117236,
+    "decoder": 1304063,
+    "wrist": 157504,
+    "readout": 2050,
+    "total": 1580853,
+    "optimized": 119286
+  },
+  "prediction_drift": 0.0005331933498382568,
+  "groups": {
+    "demo": {
+      "carry_as_probe": {
+        "n": 20,
+        "positives": 20,
+        "correct": 20,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.00031004479387775064
+      },
+      "colour_probe": {
+        "n": 20,
+        "positives": 20,
+        "correct": 18,
+        "fp": 0,
+        "fn": 2,
+        "brier": 0.1
+      },
+      "carry": {
+        "n": 20,
+        "positives": 20,
+        "correct": 20,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.00031004479387775064
+      },
+      "retry": {
+        "n": 0
+      },
+      "carry_unheld": {
+        "n": 0
+      },
+      "retry_unheld": {
+        "n": 0
+      }
+    },
+    "original": {
+      "carry_as_probe": {
+        "n": 64,
+        "positives": 27,
+        "correct": 64,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.00462605245411396
+      },
+      "colour_probe": {
+        "n": 64,
+        "positives": 27,
+        "correct": 47,
+        "fp": 17,
+        "fn": 0,
+        "brier": 0.265625
+      },
+      "carry": {
+        "n": 32,
+        "positives": 13,
+        "correct": 31,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.03580485284328461
+      },
+      "retry": {
+        "n": 32,
+        "positives": 22,
+        "correct": 27,
+        "fp": 3,
+        "fn": 2,
+        "brier": 0.13209620118141174
+      },
+      "carry_unheld": {
+        "n": 18,
+        "positives": 0,
+        "correct": 18,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.011211272329092026
+      },
+      "retry_unheld": {
+        "n": 19,
+        "positives": 15,
+        "correct": 17,
+        "fp": 2,
+        "fn": 0,
+        "brier": 0.09198759496212006
+      }
+    },
+    "reopen": {
+      "carry_as_probe": {
+        "n": 0
+      },
+      "colour_probe": {
+        "n": 0
+      },
+      "carry": {
+        "n": 0
+      },
+      "retry": {
+        "n": 0
+      },
+      "carry_unheld": {
+        "n": 0
+      },
+      "retry_unheld": {
+        "n": 0
+      }
+    },
+    "sim": {
+      "carry_as_probe": {
+        "n": 64,
+        "positives": 27,
+        "correct": 64,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.00462605245411396
+      },
+      "colour_probe": {
+        "n": 64,
+        "positives": 27,
+        "correct": 47,
+        "fp": 17,
+        "fn": 0,
+        "brier": 0.265625
+      },
+      "carry": {
+        "n": 32,
+        "positives": 13,
+        "correct": 31,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.03580485284328461
+      },
+      "retry": {
+        "n": 32,
+        "positives": 22,
+        "correct": 27,
+        "fp": 3,
+        "fn": 2,
+        "brier": 0.13209620118141174
+      },
+      "carry_unheld": {
+        "n": 18,
+        "positives": 0,
+        "correct": 18,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.011211272329092026
+      },
+      "retry_unheld": {
+        "n": 19,
+        "positives": 15,
+        "correct": 17,
+        "fp": 2,
+        "fn": 0,
+        "brier": 0.09198759496212006
+      }
+    }
+  },
+  "swaps": {
+    "n_pairs": 27,
+    "n_swaps": 54,
+    "held_mean": 0.9643733501434326,
+    "missed_mean": 0.04254671558737755,
+    "joint_linf_rad": [
+      0.014688372611999512,
+      0.5585355401039123,
+      1.6363633656501748
+    ],
+    "jaw": {
+      "n_flips": 53,
+      "mean_abs_change": 0.7974453568458557
+    },
+    "outside": {
+      "n_flips": 1,
+      "mean_abs_change": 0.12776631116867065
+    },
+    "full": {
+      "n_flips": 54,
+      "mean_abs_change": 0.9218266010284424
+    }
+  },
+  "ms_cpu_1thread": {
+    "n": 256,
+    "quantiles": [
+      50,
+      95,
+      99
+    ],
+    "predict": [
+      4.63949516415596,
+      4.802815616130829,
+      5.232665268704293
+    ]
+  }
+}

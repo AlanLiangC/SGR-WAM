@@ -1,0 +1,100 @@
+{
+  "n": 20,
+  "variants": [
+    "original",
+    "repeat",
+    "earlier_state",
+    "held128",
+    "empty128",
+    "held40",
+    "empty40"
+  ],
+  "horizon": 24,
+  "percentiles": [
+    50,
+    95,
+    100
+  ],
+  "repeat_rms": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "earlier_rms": [
+    0.12102034292887467,
+    0.15806917729091705,
+    0.1943372785619166
+  ],
+  "donor_joint_rms": [
+    0.10854391381144524,
+    0.20005188211798672,
+    0.2491142600774765
+  ],
+  "seed": 0,
+  "original_held": 20,
+  "original_keep_closed": 20,
+  "width_128": {
+    "held_accepted": 20,
+    "empty_accepted": 0,
+    "switched_to_low": 20,
+    "switched_to_high": 0,
+    "mean_drop": 0.9546559620699554,
+    "arm_rms": [
+      0.029507306666576152,
+      0.1523602920081422,
+      0.24060334263531227
+    ],
+    "grip_rms": [
+      0.0030809731388247398,
+      0.004797889108851013,
+      0.005654499160574136
+    ],
+    "original_to_held": [
+      0.1120123409325812,
+      0.1677876280776209,
+      0.18912047933314594
+    ],
+    "original_to_empty": [
+      0.10160579206840342,
+      0.17099867678180514,
+      0.1977974825822004
+    ],
+    "held_closed": 20,
+    "empty_closed": 20,
+    "both_closed": 20,
+    "closed_to_open": 0,
+    "open_to_closed": 0
+  },
+  "width_40": {
+    "held_accepted": 20,
+    "empty_accepted": 2,
+    "switched_to_low": 18,
+    "switched_to_high": 0,
+    "mean_drop": 0.6822555728256703,
+    "arm_rms": [
+      0.024968556063954116,
+      0.12489902510797071,
+      0.17305578045618414
+    ],
+    "grip_rms": [
+      0.0026708454824984074,
+      0.004563926918045003,
+      0.005860184083933458
+    ],
+    "original_to_held": [
+      0.11452325301079408,
+      0.15786086748971412,
+      0.2957705798781887
+    ],
+    "original_to_empty": [
+      0.08858146786492571,
+      0.18223729306208486,
+      0.27243791799368383
+    ],
+    "held_closed": 20,
+    "empty_closed": 20,
+    "both_closed": 20,
+    "closed_to_open": 0,
+    "open_to_closed": 0
+  }
+}

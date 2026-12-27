@@ -1,0 +1,474 @@
+{
+  "seed": 1,
+  "checkpoint": "4d8a4163a772ffa21bc452d9d9d120d0ec3f026c11dd60b85942c8bd572ff1f7",
+  "forced": {
+    "counts": {
+      "normal/all": {
+        "n": 12,
+        "nonfirst": 4,
+        "wins": 0,
+        "losses": 1,
+        "first": 9,
+        "rank": 8,
+        "retry": 5,
+        "best": 9
+      },
+      "normal/deposit_coin": {
+        "n": 4,
+        "nonfirst": 4,
+        "wins": 0,
+        "losses": 1,
+        "first": 1,
+        "rank": 0,
+        "retry": 0,
+        "best": 1
+      },
+      "normal/insert_tubes": {
+        "n": 4,
+        "nonfirst": 0,
+        "wins": 0,
+        "losses": 0,
+        "first": 4,
+        "rank": 4,
+        "retry": 3,
+        "best": 4
+      },
+      "normal/stack_blocks": {
+        "n": 4,
+        "nonfirst": 0,
+        "wins": 0,
+        "losses": 0,
+        "first": 4,
+        "rank": 4,
+        "retry": 2,
+        "best": 4
+      },
+      "miss/all": {
+        "n": 12,
+        "nonfirst": 12,
+        "wins": 9,
+        "losses": 0,
+        "first": 0,
+        "rank": 9,
+        "retry": 9,
+        "best": 9
+      },
+      "miss/deposit_coin": {
+        "n": 4,
+        "nonfirst": 4,
+        "wins": 4,
+        "losses": 0,
+        "first": 0,
+        "rank": 4,
+        "retry": 4,
+        "best": 4
+      },
+      "miss/insert_tubes": {
+        "n": 4,
+        "nonfirst": 4,
+        "wins": 4,
+        "losses": 0,
+        "first": 0,
+        "rank": 4,
+        "retry": 4,
+        "best": 4
+      },
+      "miss/stack_blocks": {
+        "n": 4,
+        "nonfirst": 4,
+        "wins": 1,
+        "losses": 0,
+        "first": 0,
+        "rank": 1,
+        "retry": 1,
+        "best": 1
+      }
+    },
+    "trials": [
+      {
+        "task": "deposit_coin",
+        "layout": 4,
+        "demo": "episode_0000048",
+        "condition": "miss",
+        "pre_height": -2.980232238769531e-07,
+        "scores": [
+          0.6393153071403503,
+          0.7144937515258789
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 4,
+        "demo": "episode_0000048",
+        "condition": "normal",
+        "pre_height": 0.03443998098373413,
+        "scores": [
+          0.11178810149431229,
+          0.3661177158355713
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 0,
+        "rank": 0,
+        "best": 0
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 5,
+        "demo": "episode_0000058",
+        "condition": "miss",
+        "pre_height": 5.960464477539063e-08,
+        "scores": [
+          0.00432557100430131,
+          0.4943036139011383
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 5,
+        "demo": "episode_0000058",
+        "condition": "normal",
+        "pre_height": 0.028487980365753174,
+        "scores": [
+          0.35104960203170776,
+          0.41677844524383545
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 0,
+        "rank": 0,
+        "best": 0
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 6,
+        "demo": "episode_0000068",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          0.0025917990133166313,
+          0.47569018602371216
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 6,
+        "demo": "episode_0000068",
+        "condition": "normal",
+        "pre_height": 0.02539283037185669,
+        "scores": [
+          0.2828783392906189,
+          0.37238603830337524
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 0,
+        "rank": 0,
+        "best": 0
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 7,
+        "demo": "episode_0000078",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          1.3692711036128458e-05,
+          0.8342010378837585
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "deposit_coin",
+        "layout": 7,
+        "demo": "episode_0000078",
+        "condition": "normal",
+        "pre_height": 0.037862420082092285,
+        "scores": [
+          0.05784434825181961,
+          0.47552600502967834
+        ],
+        "selected": 1,
+        "first": 1,
+        "retry": 0,
+        "rank": 0,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 4,
+        "demo": "episode_0000048",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          0.24680517613887787,
+          0.6417150497436523
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 4,
+        "demo": "episode_0000048",
+        "condition": "normal",
+        "pre_height": 0.04450547695159912,
+        "scores": [
+          0.7334150075912476,
+          0.5857582092285156
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 0,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 5,
+        "demo": "episode_0000058",
+        "condition": "miss",
+        "pre_height": 5.960464477539063e-08,
+        "scores": [
+          0.03481628745794296,
+          0.8803079128265381
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 5,
+        "demo": "episode_0000058",
+        "condition": "normal",
+        "pre_height": 0.02864176034927368,
+        "scores": [
+          0.7626778483390808,
+          0.6358839869499207
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 6,
+        "demo": "episode_0000068",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          0.23879849910736084,
+          0.7784317135810852
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 6,
+        "demo": "episode_0000068",
+        "condition": "normal",
+        "pre_height": 0.02994745969772339,
+        "scores": [
+          0.8504478335380554,
+          0.6132763624191284
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 7,
+        "demo": "episode_0000078",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          0.09167122095823288,
+          0.8661877512931824
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "insert_tubes",
+        "layout": 7,
+        "demo": "episode_0000078",
+        "condition": "normal",
+        "pre_height": 0.033381521701812744,
+        "scores": [
+          0.8469845056533813,
+          0.6016591787338257
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 4,
+        "demo": "episode_0000048",
+        "condition": "miss",
+        "pre_height": 0.005544781684875488,
+        "scores": [
+          3.132441997877322e-05,
+          0.06395792961120605
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 0,
+        "rank": 0,
+        "best": 0
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 4,
+        "demo": "episode_0000048",
+        "condition": "normal",
+        "pre_height": 0.0236818790435791,
+        "scores": [
+          0.012439175508916378,
+          0.0020347503013908863
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 5,
+        "demo": "episode_0000058",
+        "condition": "miss",
+        "pre_height": 0.0028086304664611816,
+        "scores": [
+          0.0019370283698663116,
+          0.49365323781967163
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 0,
+        "rank": 0,
+        "best": 0
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 5,
+        "demo": "episode_0000058",
+        "condition": "normal",
+        "pre_height": 0.019990384578704834,
+        "scores": [
+          0.48832181096076965,
+          0.02435888908803463
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 0,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 6,
+        "demo": "episode_0000068",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          0.0010864648502320051,
+          0.5127043724060059
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 0,
+        "rank": 0,
+        "best": 0
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 6,
+        "demo": "episode_0000068",
+        "condition": "normal",
+        "pre_height": 0.01876091957092285,
+        "scores": [
+          0.2478109896183014,
+          0.023328838869929314
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 7,
+        "demo": "episode_0000078",
+        "condition": "miss",
+        "pre_height": 0.0,
+        "scores": [
+          4.767860082210973e-05,
+          0.9335994124412537
+        ],
+        "selected": 1,
+        "first": 0,
+        "retry": 1,
+        "rank": 1,
+        "best": 1
+      },
+      {
+        "task": "stack_blocks",
+        "layout": 7,
+        "demo": "episode_0000078",
+        "condition": "normal",
+        "pre_height": 0.0190199613571167,
+        "scores": [
+          0.07385952025651932,
+          0.04762326553463936
+        ],
+        "selected": 0,
+        "first": 1,
+        "retry": 0,
+        "rank": 1,
+        "best": 1
+      }
+    ]
+  }
+}

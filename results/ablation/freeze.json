@@ -1,0 +1,48 @@
+{
+  "utc": "2026-12-27T10:50:50.077032+00:00",
+  "spec": {
+    "task": "deposit_coin",
+    "robot": "arx_x5",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "start": 0,
+    "count": 8,
+    "layouts_per_batch": 1,
+    "policies": [
+      "open",
+      "always",
+      "probe",
+      "world"
+    ],
+    "faults": [
+      "none",
+      "shallow",
+      "slip"
+    ],
+    "world": "303e7c770b62fbeab27412a665e4a9f02df310233abb05c31dbb9409d75dd849",
+    "actor": "404c7f048b60d0ab221d0a708014b663e8d280fcae606e191d36c56751b8f1fc",
+    "files": {
+      "SGR-WAM/sgr/actor.py": "453f916b171e1d9efe10016811fd9a1c9c61424250419ef2fbd740f8a2712ecc",
+      "SGR-WAM/sgr/world.py": "e29907f72a8f4cf9f980005892b1fb14504a59500aff685820ee431e35792a0b",
+      "SGR-WAM/sgr/policy.py": "f2bbd848ea2b97d44779895ab04c3a09f8a95ae155156559b7a0a424c1dcc35b",
+      "SGR-WAM/sgr/motor.py": "739dcfe6005602dcdd6f9dc817f5fc570f61a86a0817f1f7a23df5249fe27b6f",
+      "SGR-WAM/sgr/faults.py": "05a65bccc0075d2bf1f22c0ef23a3c38196f4c715e7b40d9db8f15e03f7d2b2f",
+      "SGR-WAM/sgr/demos.py": "ac062792bb77aab3e32ca12ceecb3df7e8902814f19833040f5f8e3fa74e4517",
+      "SGR-WAM/sgr/sim.py": "f77bf72ad73a460e2c96ed2ec89d034fd1c17797782a9bfd5b88b4ef2f918d3d",
+      "SGR-WAM/sgr/rollout.py": "c2760ebb56b9d382b1eed5b10d65aa11142adb1d622e3e643a4324bb9e5e36c5",
+      "SGR-WAM/sgr/evaluation.py": "f586b1d16be29fc36d8d52481981d56876f41be32e05717748bbde9f4b42a366",
+      "SGR-WAM/sgr/recording.py": "f39a3147e8d8fba1a7016ae0924d246f503c2133316d25662a7b5856b345101a",
+      "SGR-WAM/sgr/train.py": "5948724769c7b450a2ed4c60bccc423c61a55661cc9259f03ba581d395aa04ee",
+      "SGR-WAM/sgr/benchmark.py": "ce665bf4463e7b224cf9a2a66b7c062b2cebaeacf166bb0e0f81b25ecf8821f9",
+      "SGR-WAM/scripts/sim.sh": "85b36df684ab098465da992ae65099d35d584d97ef5c950e5298bb39552788d2",
+      "SGR-WAM/docs/experiments/protocol.md": "d16ff5024e8d4f0961cf66deb5a57703a6f6c870122a735c2f9d728840f6df7b",
+      "RoboDojo_AL/checkpoints/Adaptive/model.safetensors": "9e4a9cea0bf2d119f2271af91eb4bd21c546389198b3711d1dabab4d72378e37",
+      "RoboDojo_AL/web/adaptive/model.py": "3786a3fcc0c9757e3377ad63ab06234ab2742729437c098d67380d931cc1d73b",
+      "RoboDojo_AL/web/dojonet/general.py": "f2bd23f7ba370fd00114f48989ee724cbf4b5dbc0f68c7ed5c0e2fbb8b964418",
+      "RoboDojo_AL/web/dojonet/model.py": "95eecf5dcefd070393d7501c05cbf9db49948d161be37f0d7fba2a0fe4971bfc"
+    }
+  }
+}

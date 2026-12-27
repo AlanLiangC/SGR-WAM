@@ -1,0 +1,503 @@
+{
+  "wrist": {
+    "train": 656,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.0024537472054362297
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.01451896596699953
+    },
+    "factual": {
+      "n": 144,
+      "positives": 83,
+      "correct": 131,
+      "fp": 11,
+      "fn": 2,
+      "brier": 0.0782545655965805
+    },
+    "changes_vs_released": [],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 119,
+        "fp": 0,
+        "fn": 1,
+        "brier": 0.004283817484974861
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.004235966596752405
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.005097607150673866
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.005292935762554407
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 32,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.010616429150104523
+    }
+  },
+  "jaw_only": {
+    "train": 656,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.002656033495441079
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.013830801472067833
+    },
+    "factual": {
+      "n": 144,
+      "positives": 83,
+      "correct": 129,
+      "fp": 13,
+      "fn": 2,
+      "brier": 0.07737580686807632
+    },
+    "changes_vs_released": [
+      "s1_30_open_shallow"
+    ],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 119,
+        "fp": 0,
+        "fn": 1,
+        "brier": 0.0071775964461266994
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.0023464763071388006
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 119,
+        "fp": 0,
+        "fn": 1,
+        "brier": 0.007940240204334259
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.003352272557094693
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 32,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.011602627113461494
+    }
+  },
+  "outside_only": {
+    "train": 656,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.01081741601228714
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.023907264694571495
+    },
+    "factual": {
+      "n": 144,
+      "positives": 83,
+      "correct": 124,
+      "fp": 16,
+      "fn": 4,
+      "brier": 0.08716972917318344
+    },
+    "changes_vs_released": [
+      "s0_25_open_shallow",
+      "s1_30_open_none"
+    ],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.008335387334227562
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.013995492830872536
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.023379815742373466
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 118,
+        "fp": 2,
+        "fn": 0,
+        "brier": 0.028808044269680977
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 30,
+      "fp": 2,
+      "fn": 0,
+      "brier": 0.09655854851007462
+    }
+  },
+  "wider": {
+    "train": 656,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.004635433666408062
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.016564497724175453
+    },
+    "factual": {
+      "n": 144,
+      "positives": 83,
+      "correct": 128,
+      "fp": 13,
+      "fn": 3,
+      "brier": 0.07362675666809082
+    },
+    "changes_vs_released": [
+      "s1_30_open_shallow"
+    ],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 119,
+        "fp": 0,
+        "fn": 1,
+        "brier": 0.010160787962377071
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.007601331453770399
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 119,
+        "fp": 0,
+        "fn": 1,
+        "brier": 0.014319648034870625
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.012910318560898304
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 31,
+      "fp": 0,
+      "fn": 1,
+      "brier": 0.03170555830001831
+    }
+  },
+  "wrist_and_joints": {
+    "train": 656,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.0024546142667531967
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.01452742051333189
+    },
+    "factual": {
+      "n": 144,
+      "positives": 83,
+      "correct": 130,
+      "fp": 12,
+      "fn": 2,
+      "brier": 0.0783315896987915
+    },
+    "changes_vs_released": [
+      "s1_30_open_none"
+    ],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.0042508128099143505
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.004291073884814978
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.005054482724517584
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.005361405201256275
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 32,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.010287413373589516
+    }
+  },
+  "held_label": {
+    "train": 656,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.0012581682531163096
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.013920711353421211
+    },
+    "changes_vs_released": [
+      "s1_30_open_none"
+    ],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.0028027358930557966
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.003507860004901886
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.0034373498056083918
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.004247311968356371
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 32,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.006398679222911596
+    }
+  },
+  "held_carry_subset": {
+    "train": 368,
+    "probe": {
+      "n": 144,
+      "positives": 65,
+      "correct": 144,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.0012090748641639948
+    },
+    "future_carry": {
+      "n": 72,
+      "positives": 32,
+      "correct": 71,
+      "fp": 1,
+      "fn": 0,
+      "brier": 0.013864231295883656
+    },
+    "changes_vs_released": [
+      "s1_30_open_none"
+    ],
+    "none": {
+      "future_carry": {
+        "n": 120,
+        "positives": 116,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.003024196019396186
+      },
+      "probe": {
+        "n": 120,
+        "positives": 115,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.0033669506665319204
+      }
+    },
+    "shallow": {
+      "future_carry": {
+        "n": 120,
+        "positives": 1,
+        "correct": 120,
+        "fp": 0,
+        "fn": 0,
+        "brier": 0.0030757440254092216
+      },
+      "probe": {
+        "n": 120,
+        "positives": 0,
+        "correct": 119,
+        "fp": 1,
+        "fn": 0,
+        "brier": 0.003784832777455449
+      }
+    },
+    "fastwam_probe": {
+      "n": 32,
+      "positives": 2,
+      "correct": 32,
+      "fp": 0,
+      "fn": 0,
+      "brier": 0.007515545003116131
+    }
+  }
+}
