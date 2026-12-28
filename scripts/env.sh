@@ -12,5 +12,3 @@ fi
 export PYTHONPATH="$SGR_ROOT:$PYTHONPATH:$R/netdeps"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 export SGR_DATA_ROOT="${SGR_DATA_ROOT:-/inspire/dataset/robodojo/v1/data/RoboDojo}"
-# Legacy case-study readers only. The independent WAM uses SGR_DATA_ROOT.
-export SGR_DATA="${SGR_DATA:-/inspire/dataset/robodojo/v1/data/RoboDojo/deposit_coin/arx_x5/data}"

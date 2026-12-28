@@ -1,0 +1,12 @@
+{
+  "horizon": 24,
+  "period": 4,
+  "slots": 12,
+  "width": 256,
+  "queries": 4,
+  "text_dim": 1024,
+  "hidden": 768,
+  "layers": 4,
+  "threshold": 0.55,
+  "proprio_dropout": 0.4
+}

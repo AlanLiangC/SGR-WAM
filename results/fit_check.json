@@ -1,0 +1,1657 @@
+{
+  "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+  "train_split": {
+    "deposit_coin": {
+      "episodes": 80,
+      "mae": 0.007237129844725132,
+      "hold": 0.03408361226320267,
+      "slot_accuracy": 0.998843789100647
+    },
+    "insert_tubes": {
+      "episodes": 80,
+      "mae": 0.00814723689109087,
+      "hold": 0.028894949704408646,
+      "slot_accuracy": 0.9970107078552246
+    },
+    "press_by_number": {
+      "episodes": 80,
+      "mae": 0.0073693133890628815,
+      "hold": 0.029765933752059937,
+      "slot_accuracy": 0.9849281311035156
+    },
+    "push_T": {
+      "episodes": 80,
+      "mae": 0.03343807905912399,
+      "hold": 0.014983867295086384,
+      "slot_accuracy": 0.9309518933296204
+    },
+    "stack_blocks": {
+      "episodes": 80,
+      "mae": 0.012034017592668533,
+      "hold": 0.02669399417936802,
+      "slot_accuracy": 0.9941905736923218
+    }
+  },
+  "summary": {
+    "trained": {
+      "success": 0,
+      "episodes": 3
+    },
+    "single": {
+      "success": 0,
+      "episodes": 3
+    },
+    "tail": {
+      "success": 0,
+      "episodes": 2
+    },
+    "same_feedback": {
+      "success": 0,
+      "episodes": 2
+    },
+    "reanchor": {
+      "success": 0,
+      "episodes": 2
+    },
+    "delta": {
+      "success": 1,
+      "episodes": 2
+    },
+    "native": {
+      "success": 0,
+      "episodes": 2
+    }
+  },
+  "scenes": [
+    {
+      "task": "press_by_number",
+      "episode": "episode_0000092",
+      "seed": 0,
+      "layout": 0,
+      "train_instruction": "Press the two red buttons the required number of times according to the number cards, then press the blue button to confirm.",
+      "windows": 237,
+      "steps": 260,
+      "milestones": [
+        [
+          46,
+          "contact"
+        ],
+        [
+          53,
+          "withdraw"
+        ],
+        [
+          61,
+          "release"
+        ],
+        [
+          103,
+          "contact"
+        ],
+        [
+          110,
+          "withdraw"
+        ],
+        [
+          117,
+          "release"
+        ],
+        [
+          160,
+          "contact"
+        ],
+        [
+          167,
+          "withdraw"
+        ],
+        [
+          174,
+          "release"
+        ],
+        [
+          219,
+          "contact"
+        ],
+        [
+          226,
+          "withdraw"
+        ]
+      ],
+      "cases": {
+        "expert": {
+          "variant": "expert",
+          "steps": 254,
+          "success": true,
+          "score": 100.0,
+          "initial_rgb_mae": [
+            15.354890046296296,
+            12.376494984567902,
+            11.23045669367284
+          ],
+          "initial_q_max": 1.809931328075609e-13,
+          "queries": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "checkpoint": null,
+          "advances": [],
+          "first_4_mae": 0.0,
+          "first_contact_arm_max_rad": 0.0,
+          "first_contact_command_mae": 0.0
+        },
+        "native": {
+          "variant": "native",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.026065779320987,
+            11.948941454475309,
+            10.686234085648149
+          ],
+          "initial_q_max": 1.809931328075609e-13,
+          "queries": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+          "advances": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            36,
+            44,
+            48
+          ],
+          "first_4_mae": 0.008722377009689808,
+          "first_contact_arm_max_rad": 0.4549272060394287,
+          "first_contact_command_mae": 0.11907540261745453
+        },
+        "trained": {
+          "variant": "trained",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.389624324845679,
+            12.00705295138889,
+            11.053819444444445
+          ],
+          "initial_q_max": 1.8099259070647467e-13,
+          "queries": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+          "advances": [
+            40,
+            180,
+            184,
+            204,
+            208,
+            212,
+            216,
+            220,
+            224,
+            228,
+            232
+          ],
+          "first_4_mae": 0.008341913111507893,
+          "first_contact_arm_max_rad": 0.36055290699005127,
+          "first_contact_command_mae": 0.08970939368009567
+        },
+        "delta": {
+          "variant": "delta",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.557339891975309,
+            12.84255642361111,
+            11.533263406635802
+          ],
+          "initial_q_max": 1.8099226544582292e-13,
+          "queries": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": null,
+          "advances": [],
+          "first_4_mae": 5.3119570645344255e-14,
+          "first_contact_arm_max_rad": 0.06171441078186035,
+          "clipped_components": 0,
+          "first_contact_command_mae": 0.01302429847419262
+        },
+        "reanchor": {
+          "variant": "press92corr",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.473042052469136,
+            12.056351273148149,
+            10.98755787037037
+          ],
+          "initial_q_max": 1.8099226544582292e-13,
+          "queries": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "e5fcc5fd01d7a054ab959a46b917eecbca1fcea9b40797f59317662a0c6a97b1",
+          "advances": [
+            44,
+            52,
+            60,
+            116,
+            120,
+            128,
+            160,
+            180,
+            184,
+            236,
+            240
+          ],
+          "fit": {
+            "steps": 6000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": true,
+            "reanchor": 0.05,
+            "min_live_pct": 75.86
+          },
+          "teacher": {
+            "mae": 0.0038803431671112776,
+            "hold": 0.04272220656275749,
+            "body_mae": 0.003803953295573592,
+            "tail_mae": 0.004647566005587578,
+            "arm_mae": 0.003795757656916976,
+            "grip_mae": 0.004387856926769018,
+            "slot_accuracy": 1.0,
+            "advances": [
+              48,
+              56,
+              64,
+              104,
+              112,
+              120,
+              160,
+              168,
+              176,
+              220,
+              228
+            ]
+          },
+          "first_4_mae": 0.003092063358053565,
+          "first_contact_arm_max_rad": 0.0909738540649414,
+          "first_contact_command_mae": 0.01517433114349842
+        },
+        "single": {
+          "variant": "press92",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.436366705246913,
+            12.859736689814815,
+            11.55418113425926
+          ],
+          "initial_q_max": 1.8099226544582292e-13,
+          "queries": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "899083839a7131bf44f1f41bdaf57a5b5ed2c4cac6abf81c5260e7f89f91ff9b",
+          "advances": [
+            40,
+            44,
+            48,
+            92,
+            104,
+            108,
+            172,
+            180,
+            184,
+            204,
+            208
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": false,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.68
+          },
+          "teacher": {
+            "mae": 0.0063656773418188095,
+            "hold": 0.0407617911696434,
+            "body_mae": 0.002890006173402071,
+            "tail_mae": 0.042180199176073074,
+            "arm_mae": 0.006287542171776295,
+            "grip_mae": 0.006834487896412611,
+            "slot_accuracy": 1.0,
+            "advances": [
+              48,
+              56,
+              64,
+              104,
+              112,
+              120,
+              160,
+              168,
+              176,
+              220,
+              228
+            ]
+          },
+          "first_4_mae": 0.002177790505811572,
+          "first_contact_arm_max_rad": 0.2441103458404541,
+          "first_contact_command_mae": 0.09951052814722061
+        },
+        "tail": {
+          "variant": "press92tail",
+          "steps": 156,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.556749131944445,
+            12.074315200617283,
+            11.014769000771604
+          ],
+          "initial_q_max": 1.8099226544582292e-13,
+          "queries": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "5def4995ffd9f06e58e2c6757793ecdc27563484a7c2250ec33e10ca2a40a061",
+          "advances": [],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.86
+          },
+          "teacher": {
+            "mae": 0.0030664755031466484,
+            "hold": 0.0407617911696434,
+            "body_mae": 0.0031435005366802216,
+            "tail_mae": 0.002272782614454627,
+            "arm_mae": 0.002269734861329198,
+            "grip_mae": 0.007846919819712639,
+            "slot_accuracy": 1.0,
+            "advances": [
+              48,
+              56,
+              64,
+              104,
+              112,
+              120,
+              160,
+              168,
+              176,
+              220,
+              228
+            ]
+          },
+          "first_4_mae": 0.002386778127402067,
+          "first_contact_arm_max_rad": 0.29152533411979675,
+          "first_contact_command_mae": 0.06599646061658859
+        },
+        "same_feedback": {
+          "variant": "press92sim",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.166654610339506,
+            12.034288194444445,
+            10.827775366512345
+          ],
+          "initial_q_max": 1.8099150650430218e-13,
+          "queries": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "checkpoint": "b830d2aed6ecde1419dec6efb3b657da9735b6ca63b9ee9ca20dfb71fd3e1511",
+          "advances": [
+            40,
+            76,
+            80
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": true,
+            "reanchor": 0.0,
+            "min_live_pct": 75.86
+          },
+          "teacher": {
+            "mae": 0.0032420007046312094,
+            "hold": 0.04272220656275749,
+            "body_mae": 0.0032779609318822622,
+            "tail_mae": 0.0028808347415179014,
+            "arm_mae": 0.002573022386059165,
+            "grip_mae": 0.007255870383232832,
+            "slot_accuracy": 1.0,
+            "advances": [
+              48,
+              56,
+              64,
+              104,
+              112,
+              120,
+              160,
+              168,
+              176,
+              220,
+              228
+            ]
+          },
+          "first_4_mae": 0.0016921812202781439,
+          "first_contact_arm_max_rad": 0.17400150001049042,
+          "first_contact_command_mae": 0.05141972750425339
+        }
+      },
+      "native_instruction": "The robot presses each red button as many times as its card shows, left first, tapping blue to confirm each count. After the second confirmation, it returns both arms to their starting positions.",
+      "feedback": {
+        "steps": 254,
+        "tracking_mae": 0.001939754351042211,
+        "recorded": {
+          "mae": 0.011844592168927193,
+          "hold": 0.04083593562245369,
+          "body_mae": 0.01043673325330019,
+          "tail_mae": 0.025984399020671844,
+          "arm_mae": 0.009231244213879108,
+          "grip_mae": 0.02752467803657055,
+          "slot_accuracy": 0.96875,
+          "advances": [
+            48,
+            56,
+            60,
+            104,
+            112,
+            120,
+            160,
+            168,
+            176,
+            220,
+            224
+          ]
+        },
+        "replay_q": {
+          "mae": 0.013086234219372272,
+          "hold": 0.04272220656275749,
+          "body_mae": 0.011686602607369423,
+          "tail_mae": 0.027143403887748718,
+          "arm_mae": 0.0106807891279459,
+          "grip_mae": 0.027518900111317635,
+          "slot_accuracy": 0.96875,
+          "advances": [
+            48,
+            56,
+            60,
+            104,
+            112,
+            120,
+            160,
+            168,
+            176,
+            220,
+            224
+          ]
+        },
+        "replay_rgb": {
+          "mae": 0.014984403736889362,
+          "hold": 0.04083593562245369,
+          "body_mae": 0.013318859040737152,
+          "tail_mae": 0.03171227127313614,
+          "arm_mae": 0.01295448374003172,
+          "grip_mae": 0.027163926512002945,
+          "slot_accuracy": 0.1875,
+          "advances": [
+            20,
+            24,
+            48,
+            56,
+            60,
+            104,
+            112,
+            120,
+            160,
+            168,
+            172
+          ]
+        },
+        "replay_both": {
+          "mae": 0.01588539220392704,
+          "hold": 0.04272220656275749,
+          "body_mae": 0.014193662442266941,
+          "tail_mae": 0.03287624567747116,
+          "arm_mae": 0.014010694809257984,
+          "grip_mae": 0.027133574709296227,
+          "slot_accuracy": 0.1875,
+          "advances": [
+            20,
+            24,
+            48,
+            56,
+            60,
+            104,
+            112,
+            120,
+            160,
+            168,
+            172
+          ]
+        }
+      },
+      "reference_teacher": {
+        "mae": 0.012690210714936256,
+        "hold": 0.0407617911696434,
+        "body_mae": 0.010280901566147804,
+        "tail_mae": 0.03751658648252487,
+        "arm_mae": 0.0102427052333951,
+        "grip_mae": 0.027375251054763794,
+        "slot_accuracy": 0.9692307692307692,
+        "advances": [
+          48,
+          56,
+          60,
+          104,
+          112,
+          120,
+          160,
+          168,
+          176,
+          220,
+          224
+        ]
+      },
+      "eligible": true
+    },
+    {
+      "task": "press_by_number",
+      "episode": "episode_0000000",
+      "seed": 0,
+      "layout": 30,
+      "train_instruction": "Press the two red buttons the required number of times according to the number cards, then press the blue button to confirm.",
+      "windows": 354,
+      "steps": 377,
+      "milestones": [
+        [
+          46,
+          "contact"
+        ],
+        [
+          52,
+          "withdraw"
+        ],
+        [
+          60,
+          "contact"
+        ],
+        [
+          67,
+          "withdraw"
+        ],
+        [
+          75,
+          "contact"
+        ],
+        [
+          82,
+          "withdraw"
+        ],
+        [
+          89,
+          "contact"
+        ],
+        [
+          96,
+          "withdraw"
+        ],
+        [
+          104,
+          "contact"
+        ],
+        [
+          111,
+          "withdraw"
+        ],
+        [
+          120,
+          "contact"
+        ]
+      ],
+      "cases": {
+        "expert": {
+          "variant": "expert",
+          "steps": 371,
+          "success": true,
+          "score": 100.0,
+          "initial_rgb_mae": [
+            16.404176311728396,
+            12.729950327932098,
+            11.482313368055555
+          ],
+          "initial_q_max": 1.809931328075609e-13,
+          "queries": [
+            [
+              9,
+              9
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "checkpoint": null,
+          "advances": [],
+          "first_4_mae": 0.0,
+          "first_contact_arm_max_rad": 0.0,
+          "first_contact_command_mae": 0.0
+        },
+        "native": {
+          "variant": "native",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            16.111677758487655,
+            12.297984182098766,
+            10.925829475308642
+          ],
+          "initial_q_max": 1.809931328075609e-13,
+          "queries": [
+            [
+              9,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+          "advances": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            36,
+            44,
+            48,
+            52,
+            56,
+            60
+          ],
+          "first_4_mae": 0.008468232117593288,
+          "first_contact_arm_max_rad": 0.44392040371894836,
+          "first_contact_command_mae": 0.14099939167499542
+        },
+        "trained": {
+          "variant": "trained",
+          "steps": 700,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            16.46873794367284,
+            12.34229118441358,
+            11.306676793981481
+          ],
+          "initial_q_max": 1.8099259070647467e-13,
+          "queries": [
+            [
+              9,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+          "advances": [
+            4,
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            76,
+            140,
+            144
+          ],
+          "first_4_mae": 0.007977222092449665,
+          "first_contact_arm_max_rad": 0.36302489042282104,
+          "first_contact_command_mae": 0.10685890167951584
+        },
+        "single": {
+          "variant": "press0",
+          "steps": 180,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            15.754774305555555,
+            12.34982638888889,
+            10.951919367283951
+          ],
+          "initial_q_max": 1.8099150650430218e-13,
+          "queries": [
+            [
+              9,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "checkpoint": "8009f3cffc954aa8fa77cabf7749823401d18c17471b8b048f364e5f38137219",
+          "advances": [
+            32,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56,
+            60,
+            64,
+            68,
+            72
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": false,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.68
+          },
+          "teacher": {
+            "mae": 0.005875155795365572,
+            "hold": 0.030833013355731964,
+            "body_mae": 0.003055092878639698,
+            "tail_mae": 0.0492795966565609,
+            "arm_mae": 0.005769694223999977,
+            "grip_mae": 0.006507926154881716,
+            "slot_accuracy": 1.0,
+            "advances": [
+              48,
+              52,
+              60,
+              68,
+              76,
+              84,
+              92,
+              96,
+              104,
+              112,
+              120
+            ]
+          },
+          "first_4_mae": 0.005629096645861864,
+          "first_contact_arm_max_rad": 0.07298564910888672,
+          "first_contact_command_mae": 0.06222406029701233
+        }
+      },
+      "native_instruction": "The robot presses each red button as many times as its card shows, left first, tapping blue to confirm each count. After the second confirmation, it returns both arms to their starting positions.",
+      "feedback": {
+        "steps": 371,
+        "tracking_mae": 0.0015099771553650498,
+        "recorded": {
+          "mae": 0.012535092420876026,
+          "hold": 0.03075464256107807,
+          "body_mae": 0.011809693649411201,
+          "tail_mae": 0.023510705679655075,
+          "arm_mae": 0.008593735285103321,
+          "grip_mae": 0.03618324548006058,
+          "slot_accuracy": 0.989247311827957,
+          "advances": [
+            48,
+            52,
+            60,
+            68,
+            76,
+            84,
+            92,
+            96,
+            104,
+            112,
+            116
+          ]
+        },
+        "replay_q": {
+          "mae": 0.013281432911753654,
+          "hold": 0.03218711540102959,
+          "body_mae": 0.012525948695838451,
+          "tail_mae": 0.02471226640045643,
+          "arm_mae": 0.009413131512701511,
+          "grip_mae": 0.03649124875664711,
+          "slot_accuracy": 0.989247311827957,
+          "advances": [
+            48,
+            52,
+            60,
+            68,
+            76,
+            84,
+            92,
+            96,
+            104,
+            112,
+            116
+          ]
+        },
+        "replay_rgb": {
+          "mae": 0.01652403734624386,
+          "hold": 0.03075464256107807,
+          "body_mae": 0.015739882364869118,
+          "tail_mae": 0.028388645499944687,
+          "arm_mae": 0.012295641005039215,
+          "grip_mae": 0.041894424706697464,
+          "slot_accuracy": 0.7311827956989247,
+          "advances": [
+            20,
+            24,
+            48,
+            56,
+            60,
+            68,
+            76,
+            80,
+            88,
+            96,
+            100
+          ]
+        },
+        "replay_both": {
+          "mae": 0.017299635335803032,
+          "hold": 0.03218711540102959,
+          "body_mae": 0.016489295288920403,
+          "tail_mae": 0.029560454189777374,
+          "arm_mae": 0.013005204498767853,
+          "grip_mae": 0.043066222220659256,
+          "slot_accuracy": 0.7311827956989247,
+          "advances": [
+            20,
+            24,
+            48,
+            56,
+            60,
+            68,
+            76,
+            80,
+            88,
+            96,
+            100
+          ]
+        }
+      },
+      "reference_teacher": {
+        "mae": 0.012951105833053589,
+        "hold": 0.030833013355731964,
+        "body_mae": 0.011677115224301815,
+        "tail_mae": 0.03255947306752205,
+        "arm_mae": 0.00913622509688139,
+        "grip_mae": 0.03584038466215134,
+        "slot_accuracy": 0.9894736842105263,
+        "advances": [
+          48,
+          52,
+          60,
+          68,
+          76,
+          84,
+          92,
+          96,
+          104,
+          112,
+          116
+        ]
+      },
+      "eligible": true
+    },
+    {
+      "task": "stack_blocks",
+      "episode": "episode_0000000",
+      "seed": 0,
+      "layout": 0,
+      "train_instruction": "Stack the three blocks with different textures.",
+      "windows": 244,
+      "steps": 267,
+      "milestones": [
+        [
+          31,
+          "contact"
+        ],
+        [
+          49,
+          "lift"
+        ],
+        [
+          66,
+          "release"
+        ],
+        [
+          115,
+          "contact"
+        ],
+        [
+          132,
+          "lift"
+        ],
+        [
+          150,
+          "release"
+        ],
+        [
+          192,
+          "contact"
+        ],
+        [
+          208,
+          "lift"
+        ],
+        [
+          229,
+          "release"
+        ]
+      ],
+      "cases": {
+        "expert": {
+          "variant": "expert",
+          "steps": 261,
+          "success": true,
+          "score": 100.0,
+          "initial_rgb_mae": [
+            14.991910204475309,
+            12.207356770833334,
+            11.165678047839506
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": null,
+          "advances": [],
+          "first_4_mae": 0.0,
+          "first_contact_arm_max_rad": 0.0,
+          "first_contact_command_mae": 0.0
+        },
+        "trained": {
+          "variant": "trained",
+          "steps": 550,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            14.894145447530864,
+            11.60593894675926,
+            10.831247588734568
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+          "advances": [
+            28,
+            320,
+            324,
+            328,
+            332,
+            336,
+            340,
+            344,
+            348,
+            352,
+            356
+          ],
+          "first_4_mae": 0.026387894526124,
+          "first_contact_arm_max_rad": 2.014822244644165,
+          "first_contact_command_mae": 0.7200064659118652
+        },
+        "single": {
+          "variant": "stack0",
+          "steps": 550,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            14.984097704475309,
+            12.193443769290123,
+            11.165123456790123
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": "4ff814d40228ff8809aef4fa065f9ebb40de313c2d9e804eef3626a601aa1683",
+          "advances": [
+            44,
+            60,
+            148
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": false,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.68
+          },
+          "teacher": {
+            "mae": 0.007292860187590122,
+            "hold": 0.029863819479942322,
+            "body_mae": 0.002595538040623069,
+            "tail_mae": 0.05712531507015228,
+            "arm_mae": 0.007816736586391926,
+            "grip_mae": 0.004149602260440588,
+            "slot_accuracy": 1.0,
+            "advances": [
+              32,
+              52,
+              68,
+              116,
+              132,
+              152,
+              192,
+              208,
+              232
+            ]
+          },
+          "first_4_mae": 0.005328555125743151,
+          "first_contact_arm_max_rad": 0.17209398746490479,
+          "first_contact_command_mae": 0.07038091123104095
+        },
+        "tail": {
+          "variant": "stack0tail",
+          "steps": 550,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            14.88940731095679,
+            11.607301311728396,
+            10.849693769290123
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": "efc597c27d15df98723a002b143113a894499343231505879857c929db564cf7",
+          "advances": [
+            36,
+            56,
+            76,
+            120,
+            124,
+            128
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.87
+          },
+          "teacher": {
+            "mae": 0.002751952037215233,
+            "hold": 0.029863819479942322,
+            "body_mae": 0.0028114095330238342,
+            "tail_mae": 0.0021211830899119377,
+            "arm_mae": 0.002544878516346216,
+            "grip_mae": 0.00399439362809062,
+            "slot_accuracy": 1.0,
+            "advances": [
+              32,
+              52,
+              68,
+              116,
+              132,
+              152,
+              192,
+              208,
+              232
+            ]
+          },
+          "first_4_mae": 0.009656167589128017,
+          "first_contact_arm_max_rad": 0.042693376541137695,
+          "first_contact_command_mae": 0.014395127072930336
+        },
+        "delta": {
+          "variant": "delta",
+          "steps": 260,
+          "success": true,
+          "score": 100.0,
+          "initial_rgb_mae": [
+            15.116982542438272,
+            11.899860146604938,
+            11.359700520833334
+          ],
+          "initial_q_max": 5.744077088976063e-13,
+          "queries": [],
+          "checkpoint": null,
+          "advances": [],
+          "first_4_mae": 9.317161164769036e-14,
+          "first_contact_arm_max_rad": 0.06774294376373291,
+          "clipped_components": 10,
+          "first_contact_command_mae": 0.011718233115971088
+        },
+        "reanchor": {
+          "variant": "stack0corr",
+          "steps": 550,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            14.613112461419753,
+            11.483820408950617,
+            10.492790316358025
+          ],
+          "initial_q_max": 5.744077088976063e-13,
+          "queries": [],
+          "checkpoint": "b33468b3e1182ad1d441b2483f674e7cbed72c173461e3dd951ac458a89c2d10",
+          "advances": [
+            32
+          ],
+          "fit": {
+            "steps": 6000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": true,
+            "reanchor": 0.05,
+            "min_live_pct": 75.86
+          },
+          "teacher": {
+            "mae": 0.0031576366163790226,
+            "hold": 0.03113560564815998,
+            "body_mae": 0.0031511979177594185,
+            "tail_mae": 0.0032242643646895885,
+            "arm_mae": 0.0032500557135790586,
+            "grip_mae": 0.0026031220331788063,
+            "slot_accuracy": 1.0,
+            "advances": [
+              32,
+              52,
+              68,
+              116,
+              132,
+              152,
+              192,
+              208,
+              232
+            ]
+          },
+          "first_4_mae": 0.004635398741811514,
+          "first_contact_arm_max_rad": 0.08678829669952393,
+          "first_contact_command_mae": 0.03521403297781944
+        },
+        "same_feedback": {
+          "variant": "stack0sim",
+          "steps": 550,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            14.782769097222221,
+            11.281201774691358,
+            10.452220775462964
+          ],
+          "initial_q_max": 5.744116120254272e-13,
+          "queries": [],
+          "checkpoint": "b3c11bbc3f858615f2b2da1903de4e7b0e201e151dec9e9328f902f1b997a2c6",
+          "advances": [
+            28,
+            44,
+            60,
+            112,
+            116,
+            144,
+            156,
+            160,
+            164,
+            176,
+            180
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": true,
+            "reanchor": 0.0,
+            "min_live_pct": 75.86
+          },
+          "teacher": {
+            "mae": 0.002753238193690777,
+            "hold": 0.03113560564815998,
+            "body_mae": 0.002795470179989934,
+            "tail_mae": 0.002316227415576577,
+            "arm_mae": 0.0025226331781595945,
+            "grip_mae": 0.0041368682868778706,
+            "slot_accuracy": 1.0,
+            "advances": [
+              32,
+              52,
+              68,
+              116,
+              132,
+              152,
+              192,
+              208,
+              232
+            ]
+          },
+          "first_4_mae": 0.0036092197988182306,
+          "first_contact_arm_max_rad": 0.07264053821563721,
+          "first_contact_command_mae": 0.02147030644118786
+        }
+      },
+      "native_instruction": "Stack the three blocks with different textures.",
+      "feedback": {
+        "steps": 261,
+        "tracking_mae": 0.0015076649142429233,
+        "recorded": {
+          "mae": 0.026164192706346512,
+          "hold": 0.029698757454752922,
+          "body_mae": 0.026575038209557533,
+          "tail_mae": 0.021912816911935806,
+          "arm_mae": 0.028763625770807266,
+          "grip_mae": 0.010567608289420605,
+          "slot_accuracy": 1.0,
+          "advances": [
+            32,
+            52,
+            68,
+            116,
+            132,
+            152,
+            192,
+            208,
+            232
+          ]
+        },
+        "replay_q": {
+          "mae": 0.02686101570725441,
+          "hold": 0.03113560564815998,
+          "body_mae": 0.02718261629343033,
+          "tail_mae": 0.02353314869105816,
+          "arm_mae": 0.029587654396891594,
+          "grip_mae": 0.010501202195882797,
+          "slot_accuracy": 1.0,
+          "advances": [
+            32,
+            52,
+            68,
+            116,
+            132,
+            152,
+            192,
+            208,
+            232
+          ]
+        },
+        "replay_rgb": {
+          "mae": 0.030303113162517548,
+          "hold": 0.029698757454752922,
+          "body_mae": 0.031097495928406715,
+          "tail_mae": 0.022082965821027756,
+          "arm_mae": 0.0324757881462574,
+          "grip_mae": 0.01726706698536873,
+          "slot_accuracy": 0.9090909090909091,
+          "advances": [
+            20,
+            48,
+            64,
+            116,
+            132,
+            148,
+            192,
+            208,
+            232
+          ]
+        },
+        "replay_both": {
+          "mae": 0.03076804056763649,
+          "hold": 0.03113560564815998,
+          "body_mae": 0.03144076094031334,
+          "tail_mae": 0.023806864395737648,
+          "arm_mae": 0.03303266316652298,
+          "grip_mae": 0.017180336639285088,
+          "slot_accuracy": 0.9090909090909091,
+          "advances": [
+            20,
+            48,
+            64,
+            116,
+            132,
+            148,
+            192,
+            208,
+            232
+          ]
+        }
+      },
+      "reference_teacher": {
+        "mae": 0.026254627853631973,
+        "hold": 0.029863819479942322,
+        "body_mae": 0.02602628618478775,
+        "tail_mae": 0.028677046298980713,
+        "arm_mae": 0.028905542567372322,
+        "grip_mae": 0.010349147953093052,
+        "slot_accuracy": 1.0,
+        "advances": [
+          32,
+          52,
+          68,
+          116,
+          132,
+          152,
+          192,
+          208,
+          232
+        ]
+      },
+      "eligible": true
+    },
+    {
+      "task": "deposit_coin",
+      "episode": "episode_0000082",
+      "seed": 0,
+      "layout": 0,
+      "train_instruction": "Pick up the coin from the holder and insert it precisely into the coin bank.",
+      "windows": 85,
+      "steps": 108,
+      "milestones": [
+        [
+          23,
+          "contact"
+        ],
+        [
+          47,
+          "lift"
+        ],
+        [
+          81,
+          "release"
+        ]
+      ],
+      "cases": {
+        "expert": {
+          "variant": "expert",
+          "steps": 300,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            13.815489969135802,
+            13.512056327160494,
+            10.643916377314815
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": null,
+          "advances": [],
+          "first_4_mae": 0.0,
+          "first_contact_arm_max_rad": 0.0,
+          "first_contact_command_mae": 0.0
+        },
+        "trained": {
+          "variant": "trained",
+          "steps": 300,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            13.729938271604938,
+            13.041895736882717,
+            10.354781539351851
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": "2578d666528ac1a7c1ae05bf53946569b70a1087aea8477dd1876f77c4791f6e",
+          "advances": [
+            0,
+            12,
+            16
+          ],
+          "first_4_mae": 0.02679663896560669,
+          "first_contact_arm_max_rad": 1.8734382390975952,
+          "first_contact_command_mae": 0.45528480410575867
+        },
+        "single": {
+          "variant": "coin82",
+          "steps": 300,
+          "success": false,
+          "score": 20.0,
+          "initial_rgb_mae": [
+            13.794210551697532,
+            13.484085648148149,
+            10.618332851080247
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": "54d0a7bbbbfeb5360f4e4033ad2c6e6e5707d7be14eb2c3cd8a85b36a46d298c",
+          "advances": [
+            24,
+            40,
+            96
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": false,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.68
+          },
+          "teacher": {
+            "mae": 0.01359256636351347,
+            "hold": 0.029890019446611404,
+            "body_mae": 0.0017478333320468664,
+            "tail_mae": 0.05736657977104187,
+            "arm_mae": 0.015267542563378811,
+            "grip_mae": 0.0035426977556198835,
+            "slot_accuracy": 1.0,
+            "advances": [
+              24,
+              48,
+              84
+            ]
+          },
+          "first_4_mae": 0.008869944140315056,
+          "first_contact_arm_max_rad": 0.02621746063232422,
+          "first_contact_command_mae": 0.0073028504848480225
+        },
+        "tail": {
+          "variant": "coin82tail",
+          "steps": 300,
+          "success": false,
+          "score": 0.0,
+          "initial_rgb_mae": [
+            13.705741222993828,
+            13.031696084104938,
+            10.33545524691358
+          ],
+          "initial_q_max": 5.744111783445582e-13,
+          "queries": [],
+          "checkpoint": "514890e1f1260c732dd96c78b9fbef936184bf0c9db7cbd501e1dd8af459b2d4",
+          "advances": [
+            32,
+            36,
+            72
+          ],
+          "fit": {
+            "steps": 3000,
+            "seed": 42,
+            "batch": 128,
+            "lr": 0.0002,
+            "tail": true,
+            "no_dropout": false,
+            "replay": false,
+            "reanchor": 0.0,
+            "min_live_pct": 75.76
+          },
+          "teacher": {
+            "mae": 0.0018878423143178225,
+            "hold": 0.029890019446611404,
+            "body_mae": 0.002037598518654704,
+            "tail_mae": 0.00133439467754215,
+            "arm_mae": 0.0016408547526225448,
+            "grip_mae": 0.0033697665203362703,
+            "slot_accuracy": 1.0,
+            "advances": [
+              24,
+              48,
+              84
+            ]
+          },
+          "first_4_mae": 0.007735114078968763,
+          "first_contact_arm_max_rad": 0.07233011722564697,
+          "first_contact_command_mae": 0.01877310872077942
+        }
+      },
+      "native_instruction": "Pick up the coin from the holder and insert it precisely into the coin bank.",
+      "reference_teacher": {
+        "mae": 0.021428078413009644,
+        "hold": 0.029890019446611404,
+        "body_mae": 0.011107712052762508,
+        "tail_mae": 0.059568557888269424,
+        "arm_mae": 0.022705530747771263,
+        "grip_mae": 0.013763360679149628,
+        "slot_accuracy": 1.0,
+        "advances": [
+          24,
+          48,
+          84
+        ]
+      },
+      "eligible": false
+    }
+  ]
+}
