@@ -1,6 +1,6 @@
 # Semantic-Guarded Reactive WAM: Motivation & Method Plan
 
-> 这是项目最初的研究设想。当前实际结构和限制见[架构说明](architecture.md)，效果见[实验报告](results.md)。
+> 本文保留最初的研究设想和参数预算。独立模型扩展到 [228M](rt50.md)。后续用三视角 FastWAM 区分两个问题，一是模型能否看出动作没有产生预期效果，二是此时重试能否提高任务成功率。后者还需要测量原本会成功却被打断的回合。参见[模型架构](architecture.md)、[接触反馈实验](feedback.md)和[同场回放](http://127.0.0.1:7860/sgr#feedback)。
 
 ## 1. Motivation（研究动机）
 

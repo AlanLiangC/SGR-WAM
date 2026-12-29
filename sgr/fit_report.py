@@ -11,6 +11,7 @@ import torch
 from .data import training_example
 from .fitcheck import read_demo, teacher
 from .policy import Bundle
+from .simulation.fitcheck import recorded_commands
 from .train import save
 
 
@@ -58,6 +59,122 @@ def summary(results):
         ]
         totals[name] = dict(success=sum(r["success"] for r in rows), episodes=len(rows))
     return totals
+
+
+def verify_playback(commands, expected, steps):
+    """The only command allowed after a stream ends is its own final command."""
+    if steps <= 0 or len(commands) != steps or not len(expected):
+        raise ValueError("Truncated replay")
+    if not np.array_equal(
+        commands, expected[np.minimum(np.arange(steps), len(expected) - 1)]
+    ):
+        raise ValueError("Playback used a different command sequence")
+
+
+def playback_batch(directory, scene, demo, models, cases):
+    """Only 'closed_loop' may use current observations. Audit the applied commands."""
+    playback = {}
+    for key, (variant, checkpoint) in cases.items():
+        label = variant if key in {"expert", "closed_loop"} else "recorded_" + variant
+        path = (
+            directory
+            / scene["task"]
+            / f"s{scene['seed']}_l{scene['layout']:03}_{label}_d0.json"
+        )
+        row = json.loads(path.read_text())
+        if (
+            not matched(row, scene)
+            or row["variant"] != label
+            or row["mode"] != "fitcheck"
+            or row["checkpoint"] != checkpoint
+        ):
+            raise ValueError(f"Unmatched playback {path}")
+        if key == "closed_loop":
+            if not row["events"] or len(row["events"]) != (row["steps"] + 3) // 4:
+                raise ValueError(f"Incomplete feedback {path}")
+        else:
+            expected = demo[2]
+            if key != "expert":
+                expected, digest = recorded_commands(
+                    models / variant,
+                    scene["task"],
+                    row["source_demo"],
+                    demo[2],
+                    demo[1],
+                )
+                if digest != checkpoint:
+                    raise ValueError(f"Wrong playback weights {path}")
+            with np.load(path.with_suffix(".npz"), allow_pickle=False) as trace:
+                verify_playback(trace["action"], expected, row["steps"])
+        playback[key] = {
+            k: row[k]
+            for k in ("variant", "success", "steps", "score", "queries", "checkpoint")
+        }
+        if key not in {"expert", "closed_loop"}:
+            error = np.abs(expected - demo[2]).reshape(-1, 2, 7)
+            playback[key].update(
+                arm_peak_rad=float(error[:, :, :6].max()),
+                gripper_peak=float(error[:, :, 6].max()),
+            )
+    if not playback["expert"]["success"]:
+        raise ValueError(f"Expert did not pass playback control for {directory}")
+    return playback
+
+
+def collect_audit(args, scene, cases, demo):
+    name = cases["single"]["variant"]
+    result = {}
+    for label, suffix in (("repeat", ""), ("long", "long")):
+        variant = name + suffix
+        root = args.audit_root / "models" / variant
+        panel = json.loads((root / "audit.json").read_text())
+        check = json.loads((root / "check.json").read_text())
+        cfg = check["options"]
+        if (
+            panel["reference"] != cases["single"]["checkpoint"]
+            or panel["curve"][-1]["step"] != cfg["steps"]
+            or panel["demo"] != check["episode"]["id"]
+            or (label == "repeat" and cfg["steps"] != cases["single"]["fit"]["steps"])
+        ):
+            raise ValueError(f"Wrong source or incomplete repeat for {variant}")
+        if label == "repeat":
+            result.update(
+                reference=panel["reference"],
+                validation=panel["validation"],
+                original=panel["original"],
+            )
+            streams = {
+                k: (cases[k]["variant"], cases[k]["checkpoint"])
+                for k in ("expert", "single", "tail")
+                if k in cases
+            }
+            models = args.root / "models"
+        else:
+            if panel["validation"] != result["validation"]:
+                raise ValueError("Validation set changed")
+            streams = dict(
+                expert=("expert", None),
+                single=(variant, check["checkpoint"]),
+                closed_loop=(variant, check["checkpoint"]),
+            )
+            models = args.audit_root / "models"
+        playback = playback_batch(
+            args.audit_root / (scene["tag"] + suffix), scene, demo, models, streams
+        )
+        result[label] = dict(
+            checkpoint=check["checkpoint"],
+            settings={
+                k: cfg[k]
+                for k in ("steps", "batch", "lr", "seed", "tail", "no_dropout")
+            },
+            teacher=check["after"],
+            playback=playback,
+            curve=[
+                {k: v for k, v in x.items() if k != "val_each"} for x in panel["curve"]
+            ],
+            last_val_each=panel["curve"][-1]["val_each"],
+        )
+    return result
 
 
 def collect(args):
@@ -191,11 +308,25 @@ def collect(args):
         if not required <= cases.keys():
             raise ValueError(f"Incomplete {task} {number}")
         scene_result["eligible"] = cases["expert"]["success"]
+        if args.audit_root and scene_result["eligible"]:
+            scene_result["audit"] = collect_audit(args, scene, cases, demo)
         measurements.append(scene_result)
+    totals = summary(measurements)
+    if args.audit_root:
+        audits = [s["audit"] for s in measurements if s["eligible"]]
+        for label, mode, key in (
+            ("recorded_single", "repeat", "single"),
+            ("recorded_long", "long", "single"),
+            ("closed_loop_long", "long", "closed_loop"),
+        ):
+            totals[label] = dict(
+                success=sum(a[mode]["playback"][key]["success"] for a in audits),
+                episodes=len(audits),
+            )
     return dict(
         checkpoint=digest,
         train_split=train_split,
-        summary=summary(measurements),
+        summary=totals,
         scenes=measurements,
     )
 
@@ -205,11 +336,23 @@ def main():
     p.add_argument("--base", type=Path, default=Path("cache/loop-dense"))
     p.add_argument("--checkpoint", type=Path, default=Path("checkpoints/reactive"))
     p.add_argument("--root", type=Path, default=Path("runs/fit_check"))
+    p.add_argument(
+        "--audit-root",
+        type=Path,
+        help="Optional repeat curves and recorded-prediction playbacks",
+    )
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument(
+        "--snapshot-root", type=Path, help="Include freshly trained, same-stage trials"
+    )
     p.add_argument("--device", default="cuda")
     args = p.parse_args()
     torch.set_num_threads(1)
     report = collect(args)
+    if args.snapshot_root:
+        from .snapshot_report import report as snapshot_report
+
+        report["same_scene"] = snapshot_report(args.snapshot_root)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     save(args.out, report)
     print(json.dumps(report["summary"]))

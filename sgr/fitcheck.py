@@ -4,16 +4,19 @@ import argparse
 import json
 import math
 import os
+import time
 from copy import copy
 from dataclasses import asdict
+from hashlib import sha256
 from pathlib import Path
+from types import SimpleNamespace
 
 import h5py
 import numpy as np
 import torch
 import torch.distributed as dist
 
-from .data import Cache, load_index, training_example
+from .data import Cache, demo_rows, load_index, training_example
 from .flow import RollingBuffer
 from .gpu import Memory
 from .model import WAM, Config
@@ -35,11 +38,22 @@ def arguments():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--tail", action="store_true", help="Include final partial windows")
     p.add_argument(
+        "--wait-trace",
+        type=int,
+        default=0,
+        help="Seconds to wait for the live collector after caching features",
+    )
+    p.add_argument(
         "--trace",
         type=Path,
         help="Use a verified successful expert replay as a control",
     )
     p.add_argument("--no-dropout", action="store_true")
+    p.add_argument(
+        "--audit",
+        type=Path,
+        help="Measure a previous single-demo model and a repeat training curve against same-task validation episodes",
+    )
     p.add_argument(
         "--reanchor",
         type=float,
@@ -58,33 +72,52 @@ def arguments():
 
 
 def read_demo(args, ep):
+    if ep.get("backend") == "robotwin":
+        trace = Path(ep["path"])
+        if (
+            args.trace
+            or not args.tail
+            or sha256(trace.read_bytes()).hexdigest() != ep["trace_sha256"]
+        ):
+            raise ValueError("Expected the original RoboTwin qpos trace, with --tail")
+        with np.load(trace, allow_pickle=False) as data:
+            return data["rgb"], data["q"], data["action"]
     with h5py.File(ep["path"]) as f:
         a = read_joints(f, "action")
-        q = read_joints(f, "state")
-        rgb = demo_images(f, np.arange(len(q)))
-    if args.trace:
-        row = json.loads(args.trace.read_text())
-        if (
-            row["task"],
-            row["source_demo"],
-            row["success"],
-            row["variant"],
-            row["mode"],
-        ) != (args.task, ep["id"], True, "expert", "fitcheck"):
-            raise ValueError("Expected successful matched expert control")
-        with np.load(args.trace.with_suffix(".npz"), allow_pickle=False) as z:
-            n = min(len(q), len(z["action"]))
-            if not np.array_equal(z["action"][:n], a[:n]) or len(z["q"]) < n:
-                raise ValueError(
-                    "Replay must have every native-rate observation and action"
-                )
-            rgb, q, a = z["rgb"][:n], z["q"][:n], a[:n]
-    return rgb, q, a
+        if not args.trace:
+            q = read_joints(f, "state")
+            return demo_images(f, np.arange(len(q))), q, a
+    row = json.loads(args.trace.read_text())
+    if (
+        row["task"],
+        row["source_demo"],
+        row["success"],
+        row["variant"],
+    ) != (args.task, ep["id"], True, "expert") or row["mode"] not in {
+        "fitcheck",
+        "snapshot",
+    }:
+        raise ValueError("Expected successful matched expert control")
+    with np.load(args.trace.with_suffix(".npz"), allow_pickle=False) as z:
+        rgb, q, commands = z["rgb"], z["q"], z["action"]
+    n = min(len(a), len(commands))
+    if n == 0 or not np.array_equal(commands[:n], a[:n]) or min(len(rgb), len(q)) < n:
+        raise ValueError("Replay must have every native-rate observation and action")
+    if row["mode"] == "snapshot" and (
+        not (len(rgb) == len(q) == len(commands) == n == row["steps"])
+        or sha256(rgb[0].tobytes()).hexdigest() != row["rgb_sha256"]
+        or sha256(q[0].tobytes()).hexdigest() != row["q_sha256"]
+        or not args.tail
+    ):
+        raise ValueError(
+            "Snapshot training requires a complete, matched trace and --tail"
+        )
+    return rgb[:n], q[:n], commands[:n]
 
 
 @torch.no_grad()
-def population(net, cache, episodes):
-    """All train episodes, true images and joints, free pointer and rolling queue."""
+def population(net, cache, episodes, *, per_episode=False):
+    """Recorded images and joints, free pointer and rolling queue, complete windows."""
     net.eval()
     device = net.mean.device
     sizes = np.array([e["size"] for e in episodes])
@@ -109,10 +142,13 @@ def population(net, cache, episodes):
         hold = (q[:, None] - target).abs().mean((1, 2))
         results.append(torch.stack([err, hold, (slot == phase).float()], 1))
     data = torch.stack(results, 1).cpu().numpy()
+    means = [data[i, : (n + 3) // 4].mean(0) for i, n in enumerate(sizes)]
+    if per_episode:
+        return np.stack(means)
     result = {}
     for name in sorted({e["task"] for e in episodes}):
         ids = [i for i, e in enumerate(episodes) if e["task"] == name]
-        mean = np.mean([data[i, : (sizes[i] + 3) // 4].mean(0) for i in ids], 0)
+        mean = np.mean([means[i] for i in ids], 0)
         result[name] = dict(
             episodes=len(ids),
             mae=float(mean[0]),
@@ -120,6 +156,63 @@ def population(net, cache, episodes):
             slot_accuracy=float(mean[2]),
         )
     return result
+
+
+@torch.no_grad()
+def audit_panel(args, meta, ep, net, tokens):
+    """Use the exact same frame selection for the fitted and unseen trajectories."""
+    valid = [
+        e
+        for e in meta["episodes"]
+        if e["task"] == ep["task"] and e["source"] == "demo" and e["split"] == "val"
+    ]
+    if not valid or any(e["id"] == ep["id"] or e["path"] == ep["path"] for e in valid):
+        raise ValueError("Expected disjoint validation trajectories")
+    episodes = [ep, *valid]
+    rows, features = [], []
+    for e in episodes:
+        rgb, q, a, info = demo_rows(args.base, e)
+        rows.append(np.column_stack([q, a.reshape(len(q), -1), info, np.zeros(len(q))]))
+        for start in range(0, len(rgb), 128):
+            x = torch.as_tensor(rgb[start : start + 128].copy(), device=net.mean.device)
+            features.append(net.visual_tokens(x))
+    panel = SimpleNamespace(
+        tokens=tokens,
+        features=torch.cat(features),
+        info=torch.as_tensor(
+            np.concatenate(rows), device=net.mean.device, dtype=torch.float32
+        ),
+    )
+
+    def measure(model):
+        train = model.training
+        data = population(model, panel, episodes, per_episode=True)
+        model.train(train)
+        return dict(
+            train_mae=float(data[0, 0]),
+            val_mae=float(data[1:, 0].mean()),
+            val_each=data[1:, 0].tolist(),
+            train_slot=float(data[0, 2]),
+            val_slot=float(data[1:, 2].mean()),
+        )
+
+    reference = Bundle(args.audit, net.mean.device)
+    if reference.info["fit_demo"] != [ep["task"], ep["id"]]:
+        raise ValueError("Different demonstration in audit reference")
+    result = dict(
+        reference=reference.info["weights_sha256"],
+        task=ep["task"],
+        demo=ep["id"],
+        validation=[e["id"] for e in valid],
+        original=measure(reference.net),
+        curve=[],
+    )
+
+    def record(step):
+        result["curve"].append(dict(step=step, **measure(net)))
+        save(args.out / "audit.json", result)
+
+    return record
 
 
 @torch.no_grad()
@@ -193,8 +286,15 @@ def run(args, device):
     meta, tokens = load_index(args.base)
     episodes = [e for e in meta["episodes"] if e["split"] == "train"]
     ep = training_example(meta, args.task, args.demo)
-    baseline = Bundle(args.checkpoint, device)
-    config = dict(baseline.info["config"])
+    twin = meta.get("benchmark") == "robotwin2"
+    if twin and ep.get("backend") != "robotwin":
+        raise ValueError("Expected an expert-feasible RoboTwin training scene")
+    baseline = None if twin else Bundle(args.checkpoint, device)
+    config = (
+        json.loads(Path("configs/reactive.json").read_text())
+        if twin
+        else dict(baseline.info["config"])
+    )
     if args.no_dropout or args.reanchor:
         config["proprio_dropout"] = 0.0
     cfg = Config(**config)
@@ -204,14 +304,33 @@ def run(args, device):
     monitor = Memory(device)
     bank = Cache(net, meta, tokens, args)
     report = dict(
-        options=vars(args), episode=ep, reference=baseline.info["weights_sha256"]
+        options=vars(args),
+        episode=ep,
+        reference=None if twin else baseline.info["weights_sha256"],
     )
+    if args.trace and args.wait_trace:
+        deadline = time.monotonic() + args.wait_trace
+        while not args.trace.is_file():
+            if time.monotonic() >= deadline:
+                raise TimeoutError(args.trace)
+            time.sleep(1)
     demo = read_demo(args, ep)
     sentence = meta["sentences"][ep["text"]]
-    report["before"] = teacher(baseline, demo, sentence, ep, args.out / "before.npz")
-    report["train_split_before"] = population(baseline.net, bank, episodes)
+    if args.trace and json.loads(args.trace.read_text())["mode"] == "snapshot":
+        if json.loads(args.trace.read_text())["instruction"] != sentence:
+            raise ValueError("Snapshot instruction differs")
+        report["trace_sha256"] = sha256(
+            args.trace.with_suffix(".npz").read_bytes()
+        ).hexdigest()
+    if twin:
+        report["trace_sha256"] = ep["trace_sha256"]
+    else:
+        report["before"] = teacher(
+            baseline, demo, sentence, ep, args.out / "before.npz"
+        )
+        report["train_split_before"] = population(baseline.net, bank, episodes)
     save(args.out / "check.json", report)
-    print("before", report["before"], flush=True)
+    print("Fitting", args.task, ep["id"], report.get("before", {}), flush=True)
     cache = copy(bank)
     isolate(cache, net, episodes, ep, demo, args)
     if args.reanchor:
@@ -234,6 +353,9 @@ def run(args, device):
     last = 0
     net.train()
     report["memory"] = [monitor.report(50)[0]]
+    if args.audit:
+        audit = audit_panel(args, meta, ep, net, bank.tokens)
+        audit(0)
     for i in range(1, args.steps + 1):
         progress = max(0, i - warm) / max(1, args.steps - warm)
         lr.fill_(
@@ -242,6 +364,8 @@ def run(args, device):
             * (0.1 + 0.9 * math.cos(math.pi / 2 * progress) ** 2)
         )
         step(i)
+        if args.audit and (i in (50, 250, args.steps) or i % 500 == 0):
+            audit(i)
         if i % 250 == 0 or i == args.steps:
             parts = (step.metrics / (i - last)).tolist()
             last = i
@@ -254,7 +378,9 @@ def run(args, device):
         mode="reactive",
         config=asdict(cfg),
         parameters=sum(p.numel() for p in opt_params),
-        objective=baseline.info["objective"],
+        objective="staircase_fm+isomorphic_intent+semantic_gate+latent_dynamics"
+        if twin
+        else baseline.info["objective"],
         stats=meta["stats"],
         tasks=[args.task],
         holdout=meta["holdout"],
@@ -265,9 +391,11 @@ def run(args, device):
         reset_supervision=False,
         contact_supervision=False,
         training=dict(
-            windows=len(cache.groups[0]), trace=bool(args.trace), tail=args.tail
+            windows=len(cache.groups[0]), trace=bool(args.trace) or twin, tail=args.tail
         ),
     )
+    if twin:
+        manifest.update(benchmark="robotwin2", trace_sha256=ep["trace_sha256"])
     export(net, tokens, manifest, args.out)
     fitted = Bundle(args.out, device)
     report["after"] = teacher(fitted, demo, sentence, ep, args.out / "after.npz")

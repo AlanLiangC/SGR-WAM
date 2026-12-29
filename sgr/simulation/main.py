@@ -22,7 +22,9 @@ class LocalClient:
 
 def parse():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("mode", choices=["reset", "probe", "rollout", "fitcheck"])
+    p.add_argument(
+        "mode", choices=["reset", "probe", "rollout", "fitcheck", "snapshot"]
+    )
     p.add_argument("--demo", type=int, help="Training episode number for fitcheck")
     p.add_argument("--cases", nargs="+", default=["expert", "trained"])
     p.add_argument("--models", type=Path, default=Path("runs/fit_check/models"))
@@ -51,7 +53,11 @@ def parse():
         args.mode == "probe" and args.seed == 0
     ):
         p.error("Keep train and test separate")
-    if args.mode == "fitcheck":
+    if args.mode == "snapshot":
+        if args.demo is None:
+            p.error("A source command stream requires --demo")
+        args.batch, args.count = 1, 1
+    elif args.mode == "fitcheck":
         if args.demo is None or not all(x.isidentifier() for x in args.cases):
             p.error("Need a training --demo and valid --cases")
         args.count, args.batch = 1, len(args.cases)
@@ -62,7 +68,9 @@ def parse():
 
 def jobs_for(args):
     layouts = range(args.start, args.start + args.count)
-    if args.mode == "fitcheck":
+    if args.mode == "snapshot":
+        modes = ["snapshot"]
+    elif args.mode == "fitcheck":
         modes = args.cases
     elif args.mode == "reset":
         modes = ["normal_continue", "miss_continue", "miss_retry", "open_retry"]
@@ -141,7 +149,7 @@ def main():
     create = client.create_eval_env
     dense = args.mode != "rollout"
     bundle = None
-    if args.mode != "reset":
+    if args.mode not in ("reset", "snapshot"):
         from ..policy import Bundle
 
         bundle = Bundle(args.checkpoint, "cuda:0")
@@ -150,7 +158,11 @@ def main():
     def setup(*params, **kwargs):
         env = create(*params, **kwargs)
         manager = env.seed_manager
-        if args.mode == "fitcheck":
+        if args.mode == "snapshot":
+            from .snapshot import SnapshotBatch
+
+            reset = SnapshotBatch(args, manager, jobs)
+        elif args.mode == "fitcheck":
             from .fitcheck import FitBatch
 
             reset = FitBatch(args, manager, jobs)

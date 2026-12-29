@@ -109,6 +109,11 @@ def demo_rows(root, e):
 
 
 def resets(directory, meta, split):
+    if meta.get("benchmark") == "robotwin2":
+        from .robotwin.reset_data import resets as robotwin_resets
+
+        yield from robotwin_resets(directory, meta, split)
+        return
     sources = {(e["task"], e["id"]): e for e in meta["episodes"]}
     seed = {"train": 0, "val": 1}[split]
     jobs = sorted(directory.glob(f"*/s{seed}_*.json"))
@@ -141,6 +146,8 @@ class Cache:
         self.tokens = tokens.to(dev)
         rank, world = dist.get_rank(), dist.get_world_size()
         groups = defaultdict(list)
+        proxy_only = []
+        known_only = getattr(args, "known_effects_only", False)
         measured, recovery = [], []
         rows, parts = [], []
         start = 0
@@ -162,7 +169,10 @@ class Cache:
             if e["split"] == "train":
                 if e["task"] not in meta["tasks"]:
                     raise ValueError("Training on held out task")
-                groups[e["task"]].extend(add(*demo_rows(args.base, e), 4))
+                ids = add(*demo_rows(args.base, e), 4)
+                groups[e["task"]].extend(ids)
+                if known_only and e.get("id", "").startswith("lerobot_"):
+                    proxy_only.extend(ids)
         summary = Counter()
         if not args.no_reset:
             for item, rgb, q, action, info in resets(args.resets, meta, "train"):
@@ -175,6 +185,29 @@ class Cache:
                     summary[item["task"]] += 1
             if not recovery:
                 raise ValueError("No physical recovery targets")
+        paired = []
+        if getattr(args, "paired_contact", False):
+            from .robotwin.reset_data import contacts
+
+            if args.no_reset or meta.get("benchmark") != "robotwin2":
+                raise ValueError("Paired contact requires RoboTwin resets")
+            for task, normal, failed, retry in contacts(args.resets, meta):
+                pos = add(*normal, 1)
+                neg = add(*failed, 1)
+                fix = add(*retry, 1)
+                paired.append((pos[0], fix[0]))
+                for subset in (pos, neg, fix):
+                    measured.extend(subset)
+                recovery.extend(fix[:5])
+                summary["physical"] += 3
+                summary["verified"] += 1
+                summary[task] += 1
+            if not paired:
+                raise ValueError("No verified closed-gripper controls")
+            summary["contact_pairs"] = len(paired)
+        self.pairs = (
+            torch.tensor(paired, dtype=torch.long, device=dev) if paired else None
+        )
         self.summary = dict(
             summary,
             demonstrations={k: len(v) for k, v in groups.items()},
@@ -183,6 +216,15 @@ class Cache:
         self.groups = [torch.tensor(ids, device=dev) for ids in groups.values()]
         self.measured = torch.tensor(measured, dtype=torch.long, device=dev)
         self.recovery = torch.tensor(recovery, dtype=torch.long, device=dev)
+        self.proxy_mask = None
+        if known_only:
+            if not proxy_only or meta.get("benchmark") != "robotwin2":
+                raise ValueError(
+                    "Expected RoboTwin LeRobot windows with only a closing label"
+                )
+            self.proxy_mask = torch.zeros(start, device=dev, dtype=torch.bool)
+            self.proxy_mask[torch.tensor(proxy_only, device=dev)] = True
+            self.summary["closing_only"] = len(proxy_only)
         data = np.concatenate(parts)
         if not np.isfinite(data).all():
             raise ValueError("Nonfinite transitions")
@@ -238,6 +280,11 @@ class Cache:
             draw(bank, (n + i) // len(self.groups))
             for i, bank in enumerate(self.groups)
         ]
+        pairs = getattr(self, "pairs", None)
+        if pairs is not None:
+            n_pair = extra // 2
+            ids.append(draw(pairs, n_pair).flatten())
+            extra -= n_pair
         if extra:
             ids.extend([draw(self.measured, extra), draw(self.recovery, extra)])
         ids = torch.cat(ids)
@@ -245,9 +292,17 @@ class Cache:
         text, phase, after, teach, physical, future = row[:, -6:].unbind(1)
         u = torch.rand(batch, device=dev)
         query = (phase - (u < 0.35).float()).clamp_min(0)
+        if self.proxy_mask is not None:
+            # On LeRobot the only available event is closing. The next
+            # object-level outcome is unknown, so do not query it as negative.
+            query = query.masked_fill(self.proxy_mask.index_select(0, ids), 0.0)
         # A failed lift reached the contact region. Supervising only slot 1
         # leaves the earlier approach verifier blind to open-jaw arrivals.
         check_previous = (u < 0.42) & (phase == 1)
+        if pairs is not None:
+            # A policy reset at contact can still be on its first query,
+            # whether the otherwise identical closing motion succeeded or failed.
+            check_previous = u < 0.42
         measured_query = torch.ones_like(phase)
         if not self.lift_only:
             measured_query = measured_query - check_previous.float()

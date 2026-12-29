@@ -4,8 +4,9 @@ set -eo pipefail
 cd "$(dirname "$0")/.."
 source scripts/env.sh
 set -u
-out=${1:?Usage: GPU=0 bash scripts/fitcheck.sh runs/new-check [p92|p0|s0|c82]}
+out=${1:?Usage: GPU=0 bash scripts/fitcheck.sh runs/new-check [p92|p0|s0|c82|audit]}
 only=${2:-all}
+original=${3:-runs/fit_check}
 export GPU=${GPU:-0}
 export MASTER_PORT=${MASTER_PORT:-$((29661+GPU))}
 mkdir -p "$out"/{log,models}
@@ -21,7 +22,7 @@ simulate_cases() {
     shift
     echo "Testing $task demonstration $demo with $*"
     bash scripts/simulate.sh fitcheck --task "$task" --demo "$demo" --seed 0 \
-        --start "$layout" --cases "$@" --models "$out/models" --out "$out/$name" \
+        --start "$layout" --cases "$@" --models "${source_models:-$out/models}" --out "$out/$name" \
         >"$out/log/$name.log" 2>&1
     for variant in "$@"; do
         test -s "$out/$name/$task/${prefix}_${variant}_d0.json" || {
@@ -32,6 +33,7 @@ simulate_cases() {
 }
 case "$only" in
     all) scenes=(p92 p0 s0 c82) ;;
+    audit) scenes=(p92 p0 s0) ;;
     p92|p0|s0|c82) scenes=("$only") ;;
     *) echo "Unknown fixture $only" >&2; exit 2 ;;
 esac
@@ -42,10 +44,25 @@ row, = [x for x in json.load(open("configs/fit_scenes.json")) if x["tag"]==sys.a
 print(row["task"],row["demo"],row["layout"])' "$scene")
     printf -v prefix "s0_l%03d" "$layout"
     case "$scene" in
-        p*) model="press$demo"; simulate_cases "$scene" expert trained native ;;
-        s*) model="stack$demo"; simulate_cases "$scene" expert trained ;;
-        c*) model="coin$demo"; simulate_cases "$scene" expert trained ;;
+        p*) model="press$demo" ;;
+        s*) model="stack$demo" ;;
+        c*) model="coin$demo" ;;
     esac
+    if [[ $only == audit ]]; then
+        reference="$original/models/$model"
+        variants=(expert "recorded_$model")
+        if [[ $scene != p0 ]]; then variants+=("recorded_${model}tail"); fi
+        source_models="$original/models" simulate_cases "$scene" "${variants[@]}"
+        train_one "$model" --audit "$reference"
+        train_one "${model}long" --audit "$reference" --steps 12000 --tail --no-dropout
+        simulate_cases "${scene}long" expert "recorded_${model}long" "${model}long"
+        continue
+    fi
+    if [[ $scene == p* ]]; then
+        simulate_cases "$scene" expert trained native
+    else
+        simulate_cases "$scene" expert trained
+    fi
     train_one "$model"
     if [[ $scene == p0 ]]; then
         simulate_cases "${scene}fit" "$model"
@@ -68,4 +85,7 @@ print(row["task"],row["demo"],row["layout"])' "$scene")
 done
 if [[ $only == all ]]; then
     CUDA_VISIBLE_DEVICES="$GPU" python -m sgr.fit_report --root "$out" --out "$out/report.json"
+elif [[ $only == audit ]]; then
+    CUDA_VISIBLE_DEVICES="$GPU" python -m sgr.fit_report --root "$original" \
+        --audit-root "$out" --out "$out/report.json"
 fi

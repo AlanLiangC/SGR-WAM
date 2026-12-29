@@ -20,7 +20,9 @@ class Validation:
             ids = np.arange(0, len(q), 12)
             examples.append((rgb[ids], q[ids], a[ids], info[ids]))
         for item, rgb, q, a, info in resets(args.resets, meta, "val"):
-            examples.append((rgb[:1], q[:1], a[:1], info[:1]))
+            # RoboTwin's measured lift can occur on the last control step.
+            end = len(q) if meta.get("benchmark") == "robotwin2" else 1
+            examples.append((rgb[:end], q[:end], a[:end], info[:end]))
         rgb, self.q, self.action, self.info = [
             torch.as_tensor(np.concatenate(x), device=net.mean.device)
             for x in zip(*examples, strict=True)

@@ -17,3 +17,7 @@ checkpoints/archive/*/*.npz
 checkpoints/archive/*/sampling.json
 checkpoints/archive/*/train.json
 .venv/
+checkpoints/
+results/*
+!results/generalization.json
+!results/generalization.csv

@@ -1,4 +1,6 @@
-# 训练、验证和部署
+# RoboDojo 训练、验证和部署
+
+RoboTwin 2.0 的接触反馈、普通场景评测和同场回放见[指令核验与动作后果](feedback.md)。独立模型见[228M 全量训练与原生测试](rt50.md)。早期单例过拟合和三任务对照见[小模型复现](robotwin.md)。
 
 从项目 `SGR-WAM/` 执行。训练和 Isaac 使用相邻 `RoboDojo_AL/.runtime/dojo`，策略服务用 `.runtime/vla`，工作台用 `.runtime/web`。已有的 `scripts/env.sh` 会设置路径。默认数据根目录为 `/inspire/dataset/robodojo/v1/data/RoboDojo`，支持用 `SGR_DATA_ROOT` 覆盖。
 

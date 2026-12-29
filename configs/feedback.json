@@ -1,0 +1,17 @@
+{
+  "recovery_tasks": [
+    "grab_roller", "lift_pot", "pick_dual_bottles", "shake_bottle",
+    "move_can_pot", "move_stapler_pad", "place_object_scale",
+    "place_container_plate", "stack_blocks_two", "place_empty_cup"
+  ],
+  "transfer_tasks": [
+    "pick_diverse_bottles", "shake_bottle_horizontally", "place_object_stand",
+    "place_bread_skillet", "move_pillbottle_pad", "stack_bowls_two"
+  ],
+  "cohorts": {
+    "train": {"first": 1200000, "count": 32, "tasks": "recovery", "language": "seen"},
+    "dev": {"first": 1210000, "count": 3, "tasks": "recovery", "language": "unseen"},
+    "test": {"first": 1220000, "count": 8, "tasks": "both", "language": "unseen"},
+    "clean": {"first": 1230000, "count": 3, "tasks": "all", "language": "unseen"}
+  }
+}

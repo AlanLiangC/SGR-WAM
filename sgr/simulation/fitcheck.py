@@ -13,6 +13,29 @@ from ..policy import Bundle, Policy
 from .main import location, write
 
 
+def recorded_commands(root, task, demo, actions, q):
+    """Check the source of the full, generated command sequence before playback."""
+    check = json.loads((root / "check.json").read_text())
+    model = json.loads((root / "policy.json").read_text())
+    if (
+        model["fit_demo"] != [task, demo]
+        or check["options"]["trace"]
+        or check["checkpoint"] != model["weights_sha256"]
+    ):
+        raise ValueError("Expected a checkpoint fitted to this source HDF5")
+    with np.load(root / "after.npz", allow_pickle=False) as data:
+        pred = data["action"]
+        if (
+            not np.array_equal(data["target"], actions)
+            or not np.array_equal(data["q"], q)
+            or pred.shape != actions.shape
+            or not np.isfinite(pred).all()
+            or not np.isclose(np.abs(pred - actions).mean(), check["after"]["mae"])
+        ):
+            raise ValueError("Mismatched predictions or demonstration")
+    return pred, check["checkpoint"]
+
+
 def scene_for(args, scene):
     """Apply only the declared simulator fixture, before any policy is loaded."""
     path = Path(__file__).resolve().parents[2] / "configs" / "fit_scenes.json"
@@ -44,15 +67,27 @@ class FitBatch:
         self.sentence = meta["sentences"][ep["text"]]
         with h5py.File(ep["path"]) as data:
             self.actions = read_joints(data, "action")
-            self.q = read_joints(data, "state")
-            self.initial = demo_images(data, [0])[0]
+            if args.mode == "fitcheck":
+                self.q = read_joints(data, "state")
+                self.initial = demo_images(data, [0])[0]
         scene = scene_for(args, manager.get_seed_scene_info(args.start))
         manager.get_seed_scene_info = lambda i: deepcopy(scene)
 
     def run(self, env, jobs, bundle):
         args = self.args
         agents = []
-        for _, name, _ in jobs:
+        recorded = {}
+        for i, (_, name, _) in enumerate(jobs):
+            if name.startswith("recorded_"):
+                recorded[i] = recorded_commands(
+                    args.models / name.removeprefix("recorded_"),
+                    args.task,
+                    self.demo,
+                    self.actions,
+                    self.q,
+                )
+                agents.append(None)
+                continue
             model = bundle
             if name not in ("expert", "delta", "trained", "native"):
                 model = Bundle(args.models / name, "cuda:0")
@@ -96,11 +131,11 @@ class FitBatch:
                         trace["events"].append(event)
             executed = []
             for i in active:
-                a = (
-                    self.actions[min(t, len(self.actions) - 1)]
-                    if jobs[i][1] == "expert"
-                    else cmds[i][t % bundle.period]
-                )
+                if jobs[i][1] == "expert" or i in recorded:
+                    stream = self.actions if i not in recorded else recorded[i][0]
+                    a = stream[min(t, len(stream) - 1)]
+                else:
+                    a = cmds[i][t % bundle.period]
                 traces[i]["action"].append(a)
                 executed.append(joint_action(a))
             env.take_action_batch(executed, active)
@@ -136,8 +171,14 @@ class FitBatch:
                 ],
                 checkpoint=agents[i].bundle.info["weights_sha256"]
                 if agents[i]
+                else recorded[i][1]
+                if i in recorded
                 else None,
-                instruction=agents[i].sentence if agents[i] else None,
+                instruction=agents[i].sentence
+                if agents[i]
+                else self.sentence
+                if i in recorded
+                else None,
                 native=trace["native"],
                 events=trace["events"],
             )

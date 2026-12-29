@@ -1,0 +1,5 @@
+{
+  "width": 512, "visual_layers": 4, "queries": 8, "slots": 3,
+  "hidden": 1024, "layers": 16, "text_dim": 1024,
+  "period": 8, "horizon": 24, "threshold": 0.55, "proprio_dropout": 0.4
+}

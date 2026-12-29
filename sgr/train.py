@@ -35,6 +35,16 @@ def arguments():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--eager", action="store_true")
     p.add_argument(
+        "--paired-contact",
+        action="store_true",
+        help="Sample RoboTwin contacts with identical joint targets and different physical outcomes",
+    )
+    p.add_argument(
+        "--known-effects-only",
+        action="store_true",
+        help="Supervise only observed predicates on RoboTwin offline trajectories",
+    )
+    p.add_argument(
         "--lift-only",
         action="store_true",
         help="Ablate preceding-goal labels on the measured reset data",
@@ -141,6 +151,9 @@ def run(args, device):
         if (
             previous["config"] != asdict(cfg)
             or previous["options"]["no_reset"] != args.no_reset
+            or previous["options"].get("paired_contact", False) != args.paired_contact
+            or previous["options"].get("known_effects_only", False)
+            != args.known_effects_only
             or previous["options"].get("lift_only", True) != args.lift_only
             or previous["base_sha256"]
             != sha256((args.base / "semantic.json").read_bytes()).hexdigest()
@@ -176,6 +189,8 @@ def run(args, device):
         "reset_supervision": not args.no_reset,
         "contact_supervision": not args.lift_only and not args.no_reset,
     }
+    if meta.get("benchmark"):
+        manifest["benchmark"] = meta["benchmark"]
     if not rank:
         settings = {
             "options": vars(args),

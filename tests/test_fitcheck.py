@@ -1,5 +1,6 @@
 """An overfit check must preserve the split, window alignment and denominator."""
 
+import json
 from types import SimpleNamespace
 
 import numpy as np
@@ -7,9 +8,9 @@ import pytest
 import torch
 
 from sgr.data import training_example
-from sgr.fit_report import summary
+from sgr.fit_report import summary, verify_playback
 from sgr.fitcheck import isolate
-from sgr.simulation.fitcheck import scene_for
+from sgr.simulation.fitcheck import recorded_commands, scene_for
 
 
 def test_train_only():
@@ -64,3 +65,25 @@ def test_no_credit_for_failed_controls_or_missing_variants():
     totals = summary(items)
     assert totals["single"] == dict(success=0, episodes=1)
     assert totals["tail"] == dict(success=0, episodes=0)
+
+
+def test_recorded_stream_never_substitutes_the_expert(tmp_path):
+    actual = np.ones((6, 14), np.float32)
+    pred = actual * 0.5
+    (tmp_path / "policy.json").write_text(
+        json.dumps(dict(fit_demo=["task", "demo"], weights_sha256="digest"))
+    )
+    (tmp_path / "check.json").write_text(
+        json.dumps(
+            dict(options=dict(trace=None), checkpoint="digest", after=dict(mae=0.5))
+        )
+    )
+    np.savez(tmp_path / "after.npz", action=pred, target=actual, q=actual)
+    commands, _ = recorded_commands(tmp_path, "task", "demo", actual, actual)
+    np.testing.assert_array_equal(commands, pred)
+    verify_playback(commands[:4], pred, 4)
+    verify_playback(np.vstack((commands, commands[-1])), pred, 7)
+    with pytest.raises(ValueError):
+        verify_playback(np.vstack((commands, actual[-1])), pred, 7)
+    with pytest.raises(ValueError):
+        recorded_commands(tmp_path, "task", "demo", actual, actual * 2)
