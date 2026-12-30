@@ -1,0 +1,145 @@
+{
+  "format": "sgr-choice-1",
+  "model": {
+    "coefficients": [
+      0.17614502826440304,
+      -0.005981147882896627,
+      0.23094855213842647,
+      0.10725820567181778,
+      -0.0535193048068352,
+      0.15085443297775195,
+      0.09386742983148044,
+      -0.022272506547046284,
+      0.45509212609765437,
+      0.06234037366195084,
+      -0.2152479571586434
+    ],
+    "scale": [
+      0.12463657543565342,
+      0.0933358247780845,
+      0.3611759900116912,
+      0.4111706077521335,
+      0.4803831331483361,
+      0.5394940379514301,
+      0.5428439265193565,
+      0.5492837673720333,
+      3.99354259518341,
+      0.03708014908286087,
+      0.31699516706688907
+    ],
+    "pairs": 1000,
+    "disagreements": 292,
+    "penalty": 20.0,
+    "format": "sgr-choice-1",
+    "columns": [
+      "match",
+      "regression_error",
+      "demo_distance",
+      "path_distance",
+      "initial_distance",
+      "live_distance",
+      "joint_distance",
+      "conditional_distance",
+      "visual_mode",
+      "initial_speed",
+      "movement"
+    ],
+    "minimum_margin": 0.4,
+    "release": "776475b22566a791854ecf31cf3b50f25e7d8d94c343132ec16eb94994aa9e63",
+    "pool_size": 5,
+    "neighbors": 3,
+    "intent": "cfc10e351fb184674b93631d0f4bdfcbd2fd43c008ff4ef848c29e9703cc5879",
+    "training": "142a69669b9752a38aa13b492010e061b3fb6c146757961ab38668cc75ae3b2c"
+  },
+  "signature": "9df4502a53547984c333898579bb788f82a851c644612b9d7bc8b1805e515936",
+  "repairs": {
+    "rewind": {
+      "n": 54,
+      "reference": 31,
+      "success": 31,
+      "wins": 3,
+      "losses": 3
+    },
+    "cue": {
+      "n": 54,
+      "reference": 31,
+      "success": 34,
+      "wins": 4,
+      "losses": 1
+    },
+    "bridge": {
+      "n": 54,
+      "reference": 31,
+      "success": 17,
+      "wins": 2,
+      "losses": 16
+    }
+  },
+  "layouts": 200,
+  "unique_images": 196,
+  "tasks": 50,
+  "episodes": 408,
+  "guard_retry": 8,
+  "success": {
+    "release": 175,
+    "pool": 177,
+    "rank": 174,
+    "guard": 175
+  },
+  "comparisons": {
+    "rank-release": {
+      "wins": 3,
+      "losses": 4,
+      "points": -0.5,
+      "interval": [
+        -3.06,
+        2.04
+      ],
+      "clusters": 49
+    },
+    "pool-release": {
+      "wins": 8,
+      "losses": 6,
+      "points": 1.0,
+      "interval": [
+        -2.55,
+        4.81
+      ],
+      "clusters": 49
+    },
+    "rank-pool": {
+      "wins": 2,
+      "losses": 5,
+      "points": -1.5,
+      "interval": [
+        -3.57,
+        0.51
+      ],
+      "clusters": 49
+    },
+    "guard-rank": {
+      "wins": 1,
+      "losses": 0,
+      "points": 0.5,
+      "interval": [
+        0.0,
+        1.53
+      ],
+      "clusters": 49
+    },
+    "guard-release": {
+      "wins": 4,
+      "losses": 4,
+      "points": 0.0,
+      "interval": [
+        -2.55,
+        2.88
+      ],
+      "clusters": 49
+    }
+  },
+  "route_pool": 63,
+  "intent_correct": 197,
+  "different": 14,
+  "either": 183
+}

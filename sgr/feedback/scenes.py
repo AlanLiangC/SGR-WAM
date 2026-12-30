@@ -1,4 +1,4 @@
-"""Choose native starts before any policy run. Keep expert commands only for training."""
+"""Choose native starts before any policy run. Optional offline reference for diagnostics."""
 
 import argparse
 import json
@@ -102,7 +102,7 @@ def get_plan(env, job):
     return np.stack(commands[1:]), prompt
 
 
-def build(root, job, robot):
+def build(root, job, robot, *, diagnostic=False):
     from envs.utils.create_actor import UnStableError
 
     target = location(root, job)
@@ -139,14 +139,16 @@ def build(root, job, robot):
             rgb, _ = observe(env)
             original = raw(env)
             np.savez(target / "initial.npz", **snapshot)
-            train = job["split"] == "train"
-            if train:
+            keep = job["split"] == "train" or diagnostic
+            if diagnostic:
+                np.save(target / "rgb.npy", original)
+            if keep:
                 np.save(target / "plan.npy", plan)
             row = dict(
                 **job,
                 seed=seed,
                 instruction=instruction,
-                plan=sha(plan.tobytes()) if train else None,
+                plan=sha(plan.tobytes()) if keep else None,
                 rejected=rejected,
                 rgb=sha(original.tobytes()),
                 small_rgb=sha(rgb.tobytes()),
@@ -171,7 +173,7 @@ def build(root, job, robot):
     raise RuntimeError((job, rejected))
 
 
-def reopen(path, robot=None):
+def _prepare(path, robot):
     from unittest.mock import patch
 
     from envs.robot.robot import CuroboPlanner
@@ -200,6 +202,32 @@ def reopen(path, robot=None):
         if not hasattr(env, "arm_tag"):
             raise RuntimeError("Missing native judge state")
     env.set_instruction(instruction=row["instruction"])
+    return env, row
+
+
+def reopen_native(path, robot=None):
+    """Start a policy on the settled demo_clean scene. Never unpack a PhysX state."""
+    env, ref = _prepare(path, robot)
+    if env.take_action_cnt or env.eval_success or env.check_success():
+        raise RuntimeError(
+            "Native setup performed an action or already solved the task"
+        )
+    # Advance the renderer twice, without stepping the physics clock.
+    observe(env)
+    rgb, _ = observe(env)
+    actual = {k: sha(v.tobytes()) for k, v in physical(env).items()}
+    if any(actual[k] != ref["initial"][k] for k in ("poses", "q", "camera")):
+        raise ValueError(f"Native pose, joints or camera changed at {path}")
+    if int(env.step_lim) != ref["limit"]:
+        raise ValueError("Native action budget changed")
+    return env, dict(
+        ref, initial=actual, rgb=sha(raw(env).tobytes()), small_rgb=sha(rgb.tobytes())
+    )
+
+
+def reopen(path, robot=None):
+    """Legacy snapshot experiment only. Restoring can move initially resting props."""
+    env, row = _prepare(path, robot)
     with np.load(path / "initial.npz") as f:
         initial = dict(f)
     if {k: sha(v.tobytes()) for k, v in initial.items()} != row["initial"]:

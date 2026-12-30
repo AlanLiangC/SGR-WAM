@@ -15,9 +15,11 @@ class Release:
     def __init__(self, shared=None):
         self.prior = Prior(shared.prior if shared is not None else None)
 
-    def reset(self, prompt):
+    def reset(self, prompt, *, offset=0):
+        if offset not in (0, 24, 48):
+            raise ValueError("Expected a fresh episode or a 24/48-command prefix")
         self.prior.reset(prompt)
-        self.step = 0
+        self.step = offset
         return BASE
 
     @torch.inference_mode()
@@ -39,6 +41,10 @@ def serve(handles, model):
     channels = [Connection(h) for h in handles]
     policies = {}
     shared = None
+    matcher = None
+    bridge = None
+    ranker = None
+    anchor = None
     try:
         for ch in channels:
             if model:
@@ -61,6 +67,52 @@ def serve(handles, model):
                 policy = policies[ch]
                 if isinstance(msg, str):
                     result = policy.reset(msg)
+                elif isinstance(msg, dict) and model is None:
+                    if "anchor" in msg:
+                        from .anchor import Anchor
+                        from .rolling import encode_image
+
+                        if anchor is None:
+                            anchor = Anchor(Path("runs/spatial"), Path("runs/branch"))
+                        with torch.inference_mode():
+                            z = encode_image(policy.prior.model.net, msg["rgb"])
+                            result = anchor(policy.prior.ctx, z, msg["q"])
+                    elif "rank" in msg:
+                        if ranker is None:
+                            from ..binding.choice import Ranker
+
+                            ranker = Ranker(msg["rank"])
+                        result = ranker.decide(
+                            policy.prior, msg["rgb"], msg["q"], msg["options"]
+                        )
+                    elif "bridge" in msg:
+                        if bridge is None:
+                            from ..binding.bridge import Bridge
+
+                            bridge = Bridge()
+                        result = bridge(
+                            policy.prior.model.net, msg["bridge"], msg["rgb"], msg["q"]
+                        )
+                    elif "candidates" in msg:
+                        from .proposals import sample
+
+                        result = sample(
+                            policy.prior,
+                            msg["rgb"],
+                            msg["q"],
+                            msg["step"],
+                            msg["candidates"],
+                        )
+                    elif "refresh" in msg:
+                        if matcher is None:
+                            from ..binding.refresh import Refresh
+
+                            matcher = Refresh(msg["source"])
+                        result = matcher(
+                            policy.prior.model.net, msg["refresh"], msg["rgb"], msg["q"]
+                        )
+                    else:
+                        result = policy.reset(msg["prompt"], offset=msg["offset"])
                 else:
                     rgb, q = msg
                     if len(rgb) != 3 or q.shape != (14,) or not np.isfinite(q).all():

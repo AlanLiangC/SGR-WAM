@@ -34,6 +34,7 @@ from sgr.feedback.rolling_data import commands, partition
 from sgr.feedback.scenes import CONFIG
 from sgr.feedback.variant import variant
 from sgr.large.prepare import windows
+from sgr.react import warm_start
 
 
 def test_memory_is_causal_and_retains_one_open_pose():
@@ -273,6 +274,38 @@ def test_cold_then_recurrent_have_the_same_clock_as_training(steps):
         )
     assert len(list(stair.ticks(True, steps))) == steps * 4
     assert len(list(stair.ticks(False, steps))) == steps
+
+
+def test_react_warmup_matches_training_for_all_positions_under_exact_velocity():
+    rng = torch.Generator().manual_seed(23)
+    pose = torch.randn(2, 14, generator=rng)
+    eps = torch.randn(2, 56, 14, generator=rng)
+    truth = torch.cat(
+        (pose[:, None].expand(-1, 24, -1), torch.randn(2, 32, 14, generator=rng)), 1
+    )
+    tau = torch.tensor([0.25, 0.50, 0.75, 1.0]).repeat_interleave(8)[None, :, None]
+    starts = []
+
+    def exact_update(x):
+        i = len(starts) * 8
+        starts.append(i)
+        u, e = truth[:, i : i + 32], eps[:, i : i + 32]
+        torch.testing.assert_close(x, (1 - tau) * u + tau * e, atol=1e-6, rtol=0)
+        return x - (e - u) / 4
+
+    out = warm_start(pose, eps[:, 24:], eps[:, :24], exact_update)
+    assert starts == [0, 8, 16, 24]
+    torch.testing.assert_close(out[:, :8], truth[:, 24:32], atol=1e-6, rtol=0)
+    torch.testing.assert_close(out, torch.lerp(truth[:, 24:], eps[:, 24:], tau - 0.25))
+
+
+def test_react_discarded_prefix_does_not_change_future_source_noise():
+    source = torch.randn(1, 32, 14)
+    pose = torch.randn(1, 14)
+    out = warm_start(pose, source, torch.randn(1, 24, 14), lambda x: x)
+    assert torch.equal(out, source)
+    with pytest.raises(ValueError):
+        warm_start(pose, source, torch.randn(1, 8, 14), lambda x: x)
 
 
 def test_absolute_windows_cover_every_action_and_never_take_the_next_episode():

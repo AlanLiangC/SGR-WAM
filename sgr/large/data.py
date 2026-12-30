@@ -23,7 +23,7 @@ def schedule(n, world, demos, seed, epoch):
     return order.repeat(math.ceil(total / n))[:total].view(-1, world, demos)
 
 
-def read_latents(eps, device, n, extra, *, decoded=False):
+def read_latents(eps, device, n, extra, *, decoded=False, project=None):
     rank, world = (
         (dist.get_rank(), dist.get_world_size()) if dist.is_initialized() else (0, 1)
     )
@@ -48,8 +48,17 @@ def read_latents(eps, device, n, extra, *, decoded=False):
                 load, [e for e in eps if e["start"] < hi and e["start"] + e["n"] > lo]
             )
         )
+    if project is not None and not decoded:
+        raise ValueError("Project decoded features only")
+    shape = (
+        SHAPE
+        if project is None
+        else project(
+            torch.zeros((1, *SHAPE), dtype=torch.bfloat16, device=device)
+        ).shape[1:]
+    )
     bank = torch.empty(
-        (n + extra, *SHAPE),
+        (n + extra, *shape),
         device=device,
         dtype=torch.bfloat16 if decoded else torch.uint8,
     )
@@ -65,7 +74,9 @@ def read_latents(eps, device, n, extra, *, decoded=False):
             dist.all_gather_into_tensor(gathered, packed)
         for i, part in enumerate(gathered.chunk(world)):
             dest = bank[i * shard + start : min(n, i * shard + start + len(part))]
-            dest.copy_(unpack(part[: len(dest)]) if decoded else part[: len(dest)])
+            values = unpack(part[: len(dest)]) if decoded else part[: len(dest)]
+            dest.copy_(project(values) if project is not None else values)
+            del values
         del block, packed, gathered
     return bank
 

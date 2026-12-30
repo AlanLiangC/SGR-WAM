@@ -1,0 +1,701 @@
+{
+  "format": "sgr-generation-1",
+  "tasks": 50,
+  "layouts": 100,
+  "rollouts": 600,
+  "training": {
+    "command-17": {
+      "epoch": 8,
+      "epochs": 11,
+      "parameters": 1885140,
+      "minimum_active": 0.5542
+    },
+    "command-71": {
+      "epoch": 10,
+      "epochs": 13,
+      "parameters": 1885140,
+      "minimum_active": 0.5542
+    },
+    "coupled-17": {
+      "epoch": 10,
+      "epochs": 13,
+      "parameters": 2115924,
+      "minimum_active": 0.5542
+    },
+    "coupled-71": {
+      "epoch": 8,
+      "epochs": 11,
+      "parameters": 2115924,
+      "minimum_active": 0.5542
+    },
+    "direct-17": {
+      "epoch": 15,
+      "epochs": 16,
+      "parameters": 1885140,
+      "minimum_active": 0.5542
+    },
+    "direct-71": {
+      "epoch": 9,
+      "epochs": 12,
+      "parameters": 1885140,
+      "minimum_active": 0.5542
+    },
+    "match-17": {
+      "epoch": 7,
+      "epochs": 10,
+      "parameters": 2115924,
+      "minimum_active": 0.5542
+    },
+    "match-71": {
+      "epoch": 8,
+      "epochs": 11,
+      "parameters": 2115924,
+      "minimum_active": 0.5542
+    }
+  },
+  "calibration": {
+    "reference_count": 1375,
+    "validation": {
+      "direct": {
+        "nearest": 352,
+        "mse": 0.18543393909931183
+      },
+      "match": {
+        "nearest": 334,
+        "mse": 0.1984211802482605
+      },
+      "command": {
+        "nearest": 393,
+        "mse": 0.17536664009094238
+      },
+      "coupled": {
+        "nearest": 427,
+        "mse": 0.18875086307525635
+      },
+      "attention/0.002": {
+        "nearest": 452,
+        "mse": 0.2493445873260498
+      },
+      "attention/0.004": {
+        "nearest": 457,
+        "mse": 0.24650245904922485
+      },
+      "attention/0.008": {
+        "nearest": 471,
+        "mse": 0.23944155871868134
+      },
+      "attention/0.016": {
+        "nearest": 475,
+        "mse": 0.22730132937431335
+      },
+      "attention/0.032": {
+        "nearest": 477,
+        "mse": 0.2139173001050949
+      },
+      "attention/0.064": {
+        "nearest": 421,
+        "mse": 0.1973257213830948
+      },
+      "attention/0.128": {
+        "nearest": 286,
+        "mse": 0.19678877294063568
+      },
+      "projection/0.002": {
+        "nearest": 326,
+        "mse": 0.20441779494285583
+      },
+      "projection/0.004": {
+        "nearest": 307,
+        "mse": 0.2033388614654541
+      },
+      "projection/0.008": {
+        "nearest": 282,
+        "mse": 0.20204825699329376
+      },
+      "projection/0.016": {
+        "nearest": 244,
+        "mse": 0.20107194781303406
+      },
+      "projection/0.032": {
+        "nearest": 201,
+        "mse": 0.20132865011692047
+      },
+      "projection/0.064": {
+        "nearest": 156,
+        "mse": 0.20186439156532288
+      },
+      "projection/0.128": {
+        "nearest": 132,
+        "mse": 0.20147812366485596
+      },
+      "projection": {
+        "nearest": 326,
+        "mse": 0.20441779494285583
+      },
+      "attention": {
+        "nearest": 477,
+        "mse": 0.2139173001050949
+      }
+    },
+    "temperature": {
+      "projection": 0.002,
+      "attention": 0.032
+    },
+    "motion_loss": "coupled",
+    "memory_size": 26125,
+    "trials": [
+      "release",
+      "direct",
+      "match",
+      "coupled",
+      "projection",
+      "attention"
+    ]
+  },
+  "controls": {
+    "projection": {
+      "median_effective_examples": 5.81,
+      "median_blend_cm": 4.02,
+      "median_top1_cm": 4.08,
+      "median_swapped_cm": 19.77,
+      "same_arm_count": 44,
+      "same_arm_median_cm": 4.29,
+      "same_arm_swapped_cm": 8.6,
+      "max_replay_difference": 1.1920928955078125e-07
+    },
+    "attention": {
+      "median_effective_examples": 10.02,
+      "median_blend_cm": 2.43,
+      "median_top1_cm": 3.05,
+      "median_swapped_cm": 19.28,
+      "same_arm_count": 44,
+      "same_arm_median_cm": 2.99,
+      "same_arm_swapped_cm": 8.19,
+      "max_replay_difference": 0.0
+    }
+  },
+  "measurements": {
+    "release": {
+      "median_cm": 1.09,
+      "median24_cm": 1.67,
+      "mean_cm": 1.82,
+      "p90_cm": 3.09,
+      "within_5cm": 93,
+      "over_20cm": 0,
+      "joint_mae": 0.02398,
+      "success": 94,
+      "min_steps": 55,
+      "finished_by_48": 0,
+      "success_by_distance": [
+        {
+          "trials": 76,
+          "success": 75
+        },
+        {
+          "trials": 17,
+          "success": 15
+        },
+        {
+          "trials": 7,
+          "success": 4
+        }
+      ]
+    },
+    "direct": {
+      "median_cm": 4.07,
+      "median24_cm": 3.91,
+      "mean_cm": 5.1,
+      "p90_cm": 9.4,
+      "within_5cm": 67,
+      "over_20cm": 3,
+      "joint_mae": 0.06454,
+      "success": 57,
+      "min_steps": 48,
+      "finished_by_48": 1,
+      "success_by_distance": [
+        {
+          "trials": 9,
+          "success": 9
+        },
+        {
+          "trials": 58,
+          "success": 33
+        },
+        {
+          "trials": 33,
+          "success": 15
+        }
+      ]
+    },
+    "match": {
+      "median_cm": 4.36,
+      "median24_cm": 4.04,
+      "mean_cm": 5.63,
+      "p90_cm": 10.87,
+      "within_5cm": 59,
+      "over_20cm": 2,
+      "joint_mae": 0.07079,
+      "success": 52,
+      "min_steps": 49,
+      "finished_by_48": 0,
+      "success_by_distance": [
+        {
+          "trials": 11,
+          "success": 9
+        },
+        {
+          "trials": 48,
+          "success": 26
+        },
+        {
+          "trials": 41,
+          "success": 17
+        }
+      ]
+    },
+    "coupled": {
+      "median_cm": 4.08,
+      "median24_cm": 3.62,
+      "mean_cm": 5.36,
+      "p90_cm": 8.88,
+      "within_5cm": 62,
+      "over_20cm": 2,
+      "joint_mae": 0.06648,
+      "success": 55,
+      "min_steps": 50,
+      "finished_by_48": 0,
+      "success_by_distance": [
+        {
+          "trials": 12,
+          "success": 9
+        },
+        {
+          "trials": 50,
+          "success": 29
+        },
+        {
+          "trials": 38,
+          "success": 17
+        }
+      ]
+    },
+    "projection": {
+      "median_cm": 4.02,
+      "median24_cm": 3.49,
+      "mean_cm": 5.31,
+      "p90_cm": 9.83,
+      "within_5cm": 61,
+      "over_20cm": 3,
+      "joint_mae": 0.05892,
+      "success": 54,
+      "min_steps": 47,
+      "finished_by_48": 1,
+      "success_by_distance": [
+        {
+          "trials": 13,
+          "success": 11
+        },
+        {
+          "trials": 48,
+          "success": 28
+        },
+        {
+          "trials": 39,
+          "success": 15
+        }
+      ]
+    },
+    "attention": {
+      "median_cm": 2.43,
+      "median24_cm": 2.48,
+      "mean_cm": 3.59,
+      "p90_cm": 6.11,
+      "within_5cm": 84,
+      "over_20cm": 1,
+      "joint_mae": 0.0497,
+      "success": 71,
+      "min_steps": 45,
+      "finished_by_48": 1,
+      "success_by_distance": [
+        {
+          "trials": 41,
+          "success": 36
+        },
+        {
+          "trials": 43,
+          "success": 30
+        },
+        {
+          "trials": 16,
+          "success": 5
+        }
+      ]
+    }
+  },
+  "within_5cm_comparisons": {
+    "release": {
+      "wins": 4,
+      "losses": 13,
+      "points": -9.0,
+      "interval": [
+        -19.39,
+        0.0
+      ],
+      "clusters": 49
+    },
+    "direct": {
+      "wins": 20,
+      "losses": 3,
+      "points": 17.0,
+      "interval": [
+        7.0,
+        27.0
+      ],
+      "clusters": 49
+    },
+    "match": {
+      "wins": 25,
+      "losses": 0,
+      "points": 25.0,
+      "interval": [
+        16.35,
+        34.0
+      ],
+      "clusters": 49
+    },
+    "coupled": {
+      "wins": 23,
+      "losses": 1,
+      "points": 22.0,
+      "interval": [
+        14.29,
+        30.0
+      ],
+      "clusters": 49
+    },
+    "projection": {
+      "wins": 25,
+      "losses": 2,
+      "points": 23.0,
+      "interval": [
+        13.27,
+        33.0
+      ],
+      "clusters": 49
+    }
+  },
+  "comparisons": {
+    "release": {
+      "direct": {
+        "wins": 38,
+        "losses": 1,
+        "points": 37.0,
+        "interval": [
+          27.0,
+          47.96
+        ],
+        "clusters": 49
+      },
+      "match": {
+        "wins": 43,
+        "losses": 1,
+        "points": 42.0,
+        "interval": [
+          32.0,
+          52.04
+        ],
+        "clusters": 49
+      },
+      "coupled": {
+        "wins": 40,
+        "losses": 1,
+        "points": 39.0,
+        "interval": [
+          29.0,
+          49.0
+        ],
+        "clusters": 49
+      },
+      "projection": {
+        "wins": 42,
+        "losses": 2,
+        "points": 40.0,
+        "interval": [
+          29.59,
+          51.0
+        ],
+        "clusters": 49
+      },
+      "attention": {
+        "wins": 24,
+        "losses": 1,
+        "points": 23.0,
+        "interval": [
+          13.73,
+          33.0
+        ],
+        "clusters": 49
+      }
+    },
+    "direct": {
+      "release": {
+        "wins": 1,
+        "losses": 38,
+        "points": -37.0,
+        "interval": [
+          -47.96,
+          -27.0
+        ],
+        "clusters": 49
+      },
+      "match": {
+        "wins": 18,
+        "losses": 13,
+        "points": 5.0,
+        "interval": [
+          -6.0,
+          15.69
+        ],
+        "clusters": 49
+      },
+      "coupled": {
+        "wins": 15,
+        "losses": 13,
+        "points": 2.0,
+        "interval": [
+          -7.14,
+          11.22
+        ],
+        "clusters": 49
+      },
+      "projection": {
+        "wins": 14,
+        "losses": 11,
+        "points": 3.0,
+        "interval": [
+          -6.6,
+          13.0
+        ],
+        "clusters": 49
+      },
+      "attention": {
+        "wins": 8,
+        "losses": 22,
+        "points": -14.0,
+        "interval": [
+          -24.49,
+          -3.92
+        ],
+        "clusters": 49
+      }
+    },
+    "match": {
+      "release": {
+        "wins": 1,
+        "losses": 43,
+        "points": -42.0,
+        "interval": [
+          -52.04,
+          -32.0
+        ],
+        "clusters": 49
+      },
+      "direct": {
+        "wins": 13,
+        "losses": 18,
+        "points": -5.0,
+        "interval": [
+          -15.69,
+          6.0
+        ],
+        "clusters": 49
+      },
+      "coupled": {
+        "wins": 13,
+        "losses": 16,
+        "points": -3.0,
+        "interval": [
+          -13.27,
+          7.84
+        ],
+        "clusters": 49
+      },
+      "projection": {
+        "wins": 13,
+        "losses": 15,
+        "points": -2.0,
+        "interval": [
+          -11.22,
+          7.84
+        ],
+        "clusters": 49
+      },
+      "attention": {
+        "wins": 5,
+        "losses": 24,
+        "points": -19.0,
+        "interval": [
+          -30.0,
+          -8.49
+        ],
+        "clusters": 49
+      }
+    },
+    "coupled": {
+      "release": {
+        "wins": 1,
+        "losses": 40,
+        "points": -39.0,
+        "interval": [
+          -49.0,
+          -29.0
+        ],
+        "clusters": 49
+      },
+      "direct": {
+        "wins": 13,
+        "losses": 15,
+        "points": -2.0,
+        "interval": [
+          -11.22,
+          7.14
+        ],
+        "clusters": 49
+      },
+      "match": {
+        "wins": 16,
+        "losses": 13,
+        "points": 3.0,
+        "interval": [
+          -7.84,
+          13.27
+        ],
+        "clusters": 49
+      },
+      "projection": {
+        "wins": 16,
+        "losses": 15,
+        "points": 1.0,
+        "interval": [
+          -9.8,
+          11.76
+        ],
+        "clusters": 49
+      },
+      "attention": {
+        "wins": 9,
+        "losses": 25,
+        "points": -16.0,
+        "interval": [
+          -27.55,
+          -4.08
+        ],
+        "clusters": 49
+      }
+    },
+    "projection": {
+      "release": {
+        "wins": 2,
+        "losses": 42,
+        "points": -40.0,
+        "interval": [
+          -51.0,
+          -29.59
+        ],
+        "clusters": 49
+      },
+      "direct": {
+        "wins": 11,
+        "losses": 14,
+        "points": -3.0,
+        "interval": [
+          -13.0,
+          6.6
+        ],
+        "clusters": 49
+      },
+      "match": {
+        "wins": 15,
+        "losses": 13,
+        "points": 2.0,
+        "interval": [
+          -7.84,
+          11.22
+        ],
+        "clusters": 49
+      },
+      "coupled": {
+        "wins": 15,
+        "losses": 16,
+        "points": -1.0,
+        "interval": [
+          -11.76,
+          9.8
+        ],
+        "clusters": 49
+      },
+      "attention": {
+        "wins": 8,
+        "losses": 25,
+        "points": -17.0,
+        "interval": [
+          -28.57,
+          -5.1
+        ],
+        "clusters": 49
+      }
+    },
+    "attention": {
+      "release": {
+        "wins": 1,
+        "losses": 24,
+        "points": -23.0,
+        "interval": [
+          -33.0,
+          -13.73
+        ],
+        "clusters": 49
+      },
+      "direct": {
+        "wins": 22,
+        "losses": 8,
+        "points": 14.0,
+        "interval": [
+          3.92,
+          24.49
+        ],
+        "clusters": 49
+      },
+      "match": {
+        "wins": 24,
+        "losses": 5,
+        "points": 19.0,
+        "interval": [
+          8.49,
+          30.0
+        ],
+        "clusters": 49
+      },
+      "coupled": {
+        "wins": 25,
+        "losses": 9,
+        "points": 16.0,
+        "interval": [
+          4.08,
+          27.55
+        ],
+        "clusters": 49
+      },
+      "projection": {
+        "wins": 25,
+        "losses": 8,
+        "points": 17.0,
+        "interval": [
+          5.1,
+          28.57
+        ],
+        "clusters": 49
+      }
+    }
+  }
+}

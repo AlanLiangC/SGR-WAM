@@ -1,0 +1,1361 @@
+{
+  "format": "sgr-completion-results-1",
+  "opening": "direct",
+  "primary": "pursuit/full_vs_release",
+  "policy": "09ff50bfc3b8edc25142f4eeb8ead31fe69623c068620a04db49e1d70d51cc54",
+  "cohorts": {
+    "field": {
+      "n": 200,
+      "corrected": 70,
+      "success": {
+        "release": 177,
+        "calibrated": 181,
+        "retry": 180,
+        "full": 184
+      },
+      "unique_views": 196,
+      "one_per_rgb": {
+        "release": 173,
+        "calibrated": 177,
+        "retry": 176,
+        "full": 180
+      },
+      "comparisons": {
+        "full_vs_release": {
+          "wins": 8,
+          "losses": 1,
+          "points": 3.5,
+          "interval": [
+            0.98,
+            6.5
+          ],
+          "clusters": 49,
+          "exact_p": 0.0390625,
+          "tasks_improved": 8,
+          "tasks_worse": 1,
+          "largest_task_gain": 1,
+          "net_without_largest": 6
+        },
+        "calibrated_vs_release": {
+          "wins": 5,
+          "losses": 1,
+          "points": 2.0,
+          "interval": [
+            0.0,
+            4.5
+          ],
+          "clusters": 49,
+          "exact_p": 0.21875,
+          "tasks_improved": 5,
+          "tasks_worse": 1,
+          "largest_task_gain": 1,
+          "net_without_largest": 3
+        },
+        "retry_vs_release": {
+          "wins": 3,
+          "losses": 0,
+          "points": 1.5,
+          "interval": [
+            0.0,
+            3.43
+          ],
+          "clusters": 49,
+          "exact_p": 0.25,
+          "tasks_improved": 3,
+          "tasks_worse": 0,
+          "largest_task_gain": 1,
+          "net_without_largest": 2
+        },
+        "full_vs_calibrated": {
+          "wins": 3,
+          "losses": 0,
+          "points": 1.5,
+          "interval": [
+            0.0,
+            3.43
+          ],
+          "clusters": 49,
+          "exact_p": 0.25,
+          "tasks_improved": 3,
+          "tasks_worse": 0,
+          "largest_task_gain": 1,
+          "net_without_largest": 2
+        },
+        "full_vs_retry": {
+          "wins": 5,
+          "losses": 1,
+          "points": 2.0,
+          "interval": [
+            0.0,
+            4.5
+          ],
+          "clusters": 49,
+          "exact_p": 0.21875,
+          "tasks_improved": 5,
+          "tasks_worse": 1,
+          "largest_task_gain": 1,
+          "net_without_largest": 3
+        }
+      },
+      "interventions": {
+        "full": {
+          "continuation": {
+            "n": 6,
+            "wins": 1,
+            "losses": 0,
+            "successes": 1,
+            "base": 0,
+            "finished_during": 1
+          },
+          "reacquire": {
+            "n": 11,
+            "wins": 2,
+            "losses": 0,
+            "successes": 2,
+            "base": 0,
+            "finished_during": 2
+          },
+          "all": {
+            "n": 17,
+            "wins": 3,
+            "losses": 0,
+            "successes": 3,
+            "base": 0,
+            "finished_during": 3
+          }
+        },
+        "retry": {
+          "continuation": {
+            "n": 6,
+            "wins": 1,
+            "losses": 0,
+            "successes": 1,
+            "base": 0,
+            "finished_during": 1
+          },
+          "reacquire": {
+            "n": 14,
+            "wins": 2,
+            "losses": 0,
+            "successes": 2,
+            "base": 0,
+            "finished_during": 1
+          },
+          "all": {
+            "n": 20,
+            "wins": 3,
+            "losses": 0,
+            "successes": 3,
+            "base": 0,
+            "finished_during": 2
+          }
+        }
+      },
+      "per_task": {
+        "adjust_bottle": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "beat_block_hammer": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "blocks_ranking_rgb": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "blocks_ranking_size": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "click_alarmclock": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "click_bell": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "dump_bin_bigbin": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "grab_roller": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "handover_block": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "handover_mic": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "hanging_mug": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "lift_pot": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "move_can_pot": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "move_pillbottle_pad": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "move_playingcard_away": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "move_stapler_pad": {
+          "release": 2,
+          "calibrated": 2,
+          "retry": 2,
+          "full": 3
+        },
+        "open_laptop": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "open_microwave": {
+          "release": 1,
+          "calibrated": 1,
+          "retry": 2,
+          "full": 2
+        },
+        "pick_diverse_bottles": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "pick_dual_bottles": {
+          "release": 3,
+          "calibrated": 4,
+          "retry": 3,
+          "full": 4
+        },
+        "place_a2b_left": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_a2b_right": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_bread_basket": {
+          "release": 3,
+          "calibrated": 4,
+          "retry": 3,
+          "full": 4
+        },
+        "place_bread_skillet": {
+          "release": 2,
+          "calibrated": 3,
+          "retry": 2,
+          "full": 3
+        },
+        "place_burger_fries": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "place_can_basket": {
+          "release": 2,
+          "calibrated": 3,
+          "retry": 2,
+          "full": 3
+        },
+        "place_cans_plasticbox": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_container_plate": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_dual_shoes": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_empty_cup": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_fan": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_mouse_pad": {
+          "release": 3,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_object_basket": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_object_scale": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_object_stand": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_phone_stand": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "place_shoe": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "press_stapler": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "put_bottles_dustbin": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "put_object_cabinet": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "rotate_qrcode": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "scan_object": {
+          "release": 4,
+          "calibrated": 3,
+          "retry": 4,
+          "full": 3
+        },
+        "shake_bottle": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "shake_bottle_horizontally": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "stack_blocks_three": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "stack_blocks_two": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "stack_bowls_three": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 3,
+          "full": 3
+        },
+        "stack_bowls_two": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "stamp_seal": {
+          "release": 3,
+          "calibrated": 3,
+          "retry": 4,
+          "full": 4
+        },
+        "turn_switch": {
+          "release": 1,
+          "calibrated": 1,
+          "retry": 1,
+          "full": 1
+        }
+      },
+      "new_rollouts": 25
+    },
+    "pursuit": {
+      "n": 600,
+      "corrected": 231,
+      "success": {
+        "release": 528,
+        "calibrated": 542,
+        "retry": 534,
+        "full": 548
+      },
+      "unique_views": 588,
+      "one_per_rgb": {
+        "release": 516,
+        "calibrated": 530,
+        "retry": 522,
+        "full": 536
+      },
+      "comparisons": {
+        "full_vs_release": {
+          "wins": 27,
+          "losses": 7,
+          "points": 3.33,
+          "interval": [
+            0.67,
+            6.5
+          ],
+          "clusters": 49,
+          "exact_p": 0.0344238,
+          "tasks_improved": 12,
+          "tasks_worse": 4,
+          "largest_task_gain": 6,
+          "net_without_largest": 14
+        },
+        "calibrated_vs_release": {
+          "wins": 21,
+          "losses": 7,
+          "points": 2.33,
+          "interval": [
+            0.0,
+            5.0
+          ],
+          "clusters": 49,
+          "exact_p": 0.0991211,
+          "tasks_improved": 9,
+          "tasks_worse": 4,
+          "largest_task_gain": 4,
+          "net_without_largest": 10
+        },
+        "retry_vs_release": {
+          "wins": 7,
+          "losses": 1,
+          "points": 1.0,
+          "interval": [
+            0.0,
+            2.38
+          ],
+          "clusters": 49,
+          "exact_p": 0.25,
+          "tasks_improved": 3,
+          "tasks_worse": 0,
+          "largest_task_gain": 3,
+          "net_without_largest": 3
+        },
+        "full_vs_calibrated": {
+          "wins": 7,
+          "losses": 1,
+          "points": 1.0,
+          "interval": [
+            0.17,
+            2.17
+          ],
+          "clusters": 49,
+          "exact_p": 0.125,
+          "tasks_improved": 4,
+          "tasks_worse": 0,
+          "largest_task_gain": 2,
+          "net_without_largest": 4
+        },
+        "full_vs_retry": {
+          "wins": 20,
+          "losses": 6,
+          "points": 2.33,
+          "interval": [
+            0.17,
+            4.83
+          ],
+          "clusters": 49,
+          "exact_p": 0.0809326,
+          "tasks_improved": 10,
+          "tasks_worse": 4,
+          "largest_task_gain": 4,
+          "net_without_largest": 10
+        }
+      },
+      "interventions": {
+        "full": {
+          "continuation": {
+            "n": 15,
+            "wins": 0,
+            "losses": 0,
+            "successes": 0,
+            "base": 0,
+            "finished_during": 0
+          },
+          "reacquire": {
+            "n": 45,
+            "wins": 7,
+            "losses": 1,
+            "successes": 9,
+            "base": 3,
+            "finished_during": 8
+          },
+          "all": {
+            "n": 60,
+            "wins": 7,
+            "losses": 1,
+            "successes": 9,
+            "base": 3,
+            "finished_during": 8
+          }
+        },
+        "retry": {
+          "continuation": {
+            "n": 16,
+            "wins": 0,
+            "losses": 0,
+            "successes": 0,
+            "base": 0,
+            "finished_during": 0
+          },
+          "reacquire": {
+            "n": 57,
+            "wins": 7,
+            "losses": 1,
+            "successes": 9,
+            "base": 3,
+            "finished_during": 8
+          },
+          "all": {
+            "n": 73,
+            "wins": 7,
+            "losses": 1,
+            "successes": 9,
+            "base": 3,
+            "finished_during": 8
+          }
+        }
+      },
+      "per_task": {
+        "adjust_bottle": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "beat_block_hammer": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "blocks_ranking_rgb": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "blocks_ranking_size": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "click_alarmclock": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "click_bell": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "dump_bin_bigbin": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "grab_roller": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "handover_block": {
+          "release": 8,
+          "calibrated": 12,
+          "retry": 8,
+          "full": 12
+        },
+        "handover_mic": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "hanging_mug": {
+          "release": 7,
+          "calibrated": 5,
+          "retry": 7,
+          "full": 5
+        },
+        "lift_pot": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "move_can_pot": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "move_pillbottle_pad": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "move_playingcard_away": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "move_stapler_pad": {
+          "release": 8,
+          "calibrated": 7,
+          "retry": 8,
+          "full": 7
+        },
+        "open_laptop": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "open_microwave": {
+          "release": 4,
+          "calibrated": 4,
+          "retry": 4,
+          "full": 4
+        },
+        "pick_diverse_bottles": {
+          "release": 10,
+          "calibrated": 11,
+          "retry": 10,
+          "full": 11
+        },
+        "pick_dual_bottles": {
+          "release": 9,
+          "calibrated": 12,
+          "retry": 9,
+          "full": 12
+        },
+        "place_a2b_left": {
+          "release": 10,
+          "calibrated": 10,
+          "retry": 10,
+          "full": 10
+        },
+        "place_a2b_right": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "place_bread_basket": {
+          "release": 10,
+          "calibrated": 11,
+          "retry": 10,
+          "full": 11
+        },
+        "place_bread_skillet": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "place_burger_fries": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "place_can_basket": {
+          "release": 9,
+          "calibrated": 9,
+          "retry": 9,
+          "full": 9
+        },
+        "place_cans_plasticbox": {
+          "release": 11,
+          "calibrated": 12,
+          "retry": 11,
+          "full": 12
+        },
+        "place_container_plate": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "place_dual_shoes": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 12
+        },
+        "place_empty_cup": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "place_fan": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "place_mouse_pad": {
+          "release": 6,
+          "calibrated": 10,
+          "retry": 9,
+          "full": 12
+        },
+        "place_object_basket": {
+          "release": 6,
+          "calibrated": 6,
+          "retry": 6,
+          "full": 6
+        },
+        "place_object_scale": {
+          "release": 8,
+          "calibrated": 11,
+          "retry": 8,
+          "full": 11
+        },
+        "place_object_stand": {
+          "release": 11,
+          "calibrated": 10,
+          "retry": 11,
+          "full": 10
+        },
+        "place_phone_stand": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "place_shoe": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "press_stapler": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "put_bottles_dustbin": {
+          "release": 10,
+          "calibrated": 11,
+          "retry": 10,
+          "full": 11
+        },
+        "put_object_cabinet": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "rotate_qrcode": {
+          "release": 9,
+          "calibrated": 10,
+          "retry": 9,
+          "full": 10
+        },
+        "scan_object": {
+          "release": 10,
+          "calibrated": 9,
+          "retry": 10,
+          "full": 9
+        },
+        "shake_bottle": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "shake_bottle_horizontally": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "stack_blocks_three": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "stack_blocks_two": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "stack_bowls_three": {
+          "release": 11,
+          "calibrated": 11,
+          "retry": 11,
+          "full": 11
+        },
+        "stack_bowls_two": {
+          "release": 12,
+          "calibrated": 12,
+          "retry": 12,
+          "full": 12
+        },
+        "stamp_seal": {
+          "release": 10,
+          "calibrated": 10,
+          "retry": 11,
+          "full": 11
+        },
+        "turn_switch": {
+          "release": 9,
+          "calibrated": 9,
+          "retry": 11,
+          "full": 11
+        }
+      },
+      "new_rollouts": 94
+    }
+  },
+  "combined": {
+    "n": 800,
+    "corrected": 301,
+    "success": {
+      "release": 705,
+      "calibrated": 723,
+      "retry": 714,
+      "full": 732
+    },
+    "unique_views": 784,
+    "one_per_rgb": {
+      "release": 689,
+      "calibrated": 707,
+      "retry": 698,
+      "full": 716
+    },
+    "comparisons": {
+      "full_vs_release": {
+        "wins": 35,
+        "losses": 8,
+        "points": 3.38,
+        "interval": [
+          1.1,
+          6.12
+        ],
+        "clusters": 49,
+        "exact_p": 0.0091782,
+        "tasks_improved": 15,
+        "tasks_worse": 3,
+        "largest_task_gain": 7,
+        "net_without_largest": 20
+      },
+      "calibrated_vs_release": {
+        "wins": 26,
+        "losses": 8,
+        "points": 2.25,
+        "interval": [
+          0.25,
+          4.59
+        ],
+        "clusters": 49,
+        "exact_p": 0.0645142,
+        "tasks_improved": 11,
+        "tasks_worse": 4,
+        "largest_task_gain": 5,
+        "net_without_largest": 13
+      },
+      "retry_vs_release": {
+        "wins": 10,
+        "losses": 1,
+        "points": 1.12,
+        "interval": [
+          0.12,
+          2.5
+        ],
+        "clusters": 49,
+        "exact_p": 0.125,
+        "tasks_improved": 4,
+        "tasks_worse": 0,
+        "largest_task_gain": 4,
+        "net_without_largest": 5
+      },
+      "full_vs_calibrated": {
+        "wins": 10,
+        "losses": 1,
+        "points": 1.12,
+        "interval": [
+          0.37,
+          2.12
+        ],
+        "clusters": 49,
+        "exact_p": 0.03125,
+        "tasks_improved": 6,
+        "tasks_worse": 0,
+        "largest_task_gain": 2,
+        "net_without_largest": 7
+      },
+      "full_vs_retry": {
+        "wins": 25,
+        "losses": 7,
+        "points": 2.25,
+        "interval": [
+          0.38,
+          4.34
+        ],
+        "clusters": 49,
+        "exact_p": 0.0380249,
+        "tasks_improved": 12,
+        "tasks_worse": 3,
+        "largest_task_gain": 4,
+        "net_without_largest": 14
+      }
+    },
+    "interventions": {
+      "full": {
+        "continuation": {
+          "n": 21,
+          "wins": 1,
+          "losses": 0,
+          "successes": 1,
+          "base": 0,
+          "finished_during": 1
+        },
+        "reacquire": {
+          "n": 56,
+          "wins": 9,
+          "losses": 1,
+          "successes": 11,
+          "base": 3,
+          "finished_during": 10
+        },
+        "all": {
+          "n": 77,
+          "wins": 10,
+          "losses": 1,
+          "successes": 12,
+          "base": 3,
+          "finished_during": 11
+        }
+      },
+      "retry": {
+        "continuation": {
+          "n": 22,
+          "wins": 1,
+          "losses": 0,
+          "successes": 1,
+          "base": 0,
+          "finished_during": 1
+        },
+        "reacquire": {
+          "n": 71,
+          "wins": 9,
+          "losses": 1,
+          "successes": 11,
+          "base": 3,
+          "finished_during": 9
+        },
+        "all": {
+          "n": 93,
+          "wins": 10,
+          "losses": 1,
+          "successes": 12,
+          "base": 3,
+          "finished_during": 10
+        }
+      }
+    },
+    "per_task": {
+      "adjust_bottle": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "beat_block_hammer": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "blocks_ranking_rgb": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "blocks_ranking_size": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "click_alarmclock": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "click_bell": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "dump_bin_bigbin": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "grab_roller": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "handover_block": {
+        "release": 12,
+        "calibrated": 16,
+        "retry": 12,
+        "full": 16
+      },
+      "handover_mic": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "hanging_mug": {
+        "release": 10,
+        "calibrated": 8,
+        "retry": 10,
+        "full": 8
+      },
+      "lift_pot": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "move_can_pot": {
+        "release": 14,
+        "calibrated": 14,
+        "retry": 14,
+        "full": 14
+      },
+      "move_pillbottle_pad": {
+        "release": 15,
+        "calibrated": 15,
+        "retry": 15,
+        "full": 15
+      },
+      "move_playingcard_away": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "move_stapler_pad": {
+        "release": 10,
+        "calibrated": 9,
+        "retry": 10,
+        "full": 10
+      },
+      "open_laptop": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "open_microwave": {
+        "release": 5,
+        "calibrated": 5,
+        "retry": 6,
+        "full": 6
+      },
+      "pick_diverse_bottles": {
+        "release": 14,
+        "calibrated": 15,
+        "retry": 14,
+        "full": 15
+      },
+      "pick_dual_bottles": {
+        "release": 12,
+        "calibrated": 16,
+        "retry": 12,
+        "full": 16
+      },
+      "place_a2b_left": {
+        "release": 14,
+        "calibrated": 14,
+        "retry": 14,
+        "full": 14
+      },
+      "place_a2b_right": {
+        "release": 15,
+        "calibrated": 15,
+        "retry": 15,
+        "full": 15
+      },
+      "place_bread_basket": {
+        "release": 13,
+        "calibrated": 15,
+        "retry": 13,
+        "full": 15
+      },
+      "place_bread_skillet": {
+        "release": 13,
+        "calibrated": 14,
+        "retry": 13,
+        "full": 14
+      },
+      "place_burger_fries": {
+        "release": 15,
+        "calibrated": 15,
+        "retry": 15,
+        "full": 15
+      },
+      "place_can_basket": {
+        "release": 11,
+        "calibrated": 12,
+        "retry": 11,
+        "full": 12
+      },
+      "place_cans_plasticbox": {
+        "release": 15,
+        "calibrated": 16,
+        "retry": 15,
+        "full": 16
+      },
+      "place_container_plate": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "place_dual_shoes": {
+        "release": 15,
+        "calibrated": 15,
+        "retry": 15,
+        "full": 16
+      },
+      "place_empty_cup": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "place_fan": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "place_mouse_pad": {
+        "release": 9,
+        "calibrated": 14,
+        "retry": 13,
+        "full": 16
+      },
+      "place_object_basket": {
+        "release": 10,
+        "calibrated": 10,
+        "retry": 10,
+        "full": 10
+      },
+      "place_object_scale": {
+        "release": 12,
+        "calibrated": 15,
+        "retry": 12,
+        "full": 15
+      },
+      "place_object_stand": {
+        "release": 15,
+        "calibrated": 14,
+        "retry": 15,
+        "full": 14
+      },
+      "place_phone_stand": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "place_shoe": {
+        "release": 15,
+        "calibrated": 15,
+        "retry": 15,
+        "full": 15
+      },
+      "press_stapler": {
+        "release": 15,
+        "calibrated": 15,
+        "retry": 15,
+        "full": 15
+      },
+      "put_bottles_dustbin": {
+        "release": 13,
+        "calibrated": 14,
+        "retry": 13,
+        "full": 14
+      },
+      "put_object_cabinet": {
+        "release": 14,
+        "calibrated": 14,
+        "retry": 14,
+        "full": 14
+      },
+      "rotate_qrcode": {
+        "release": 12,
+        "calibrated": 13,
+        "retry": 12,
+        "full": 13
+      },
+      "scan_object": {
+        "release": 14,
+        "calibrated": 12,
+        "retry": 14,
+        "full": 12
+      },
+      "shake_bottle": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "shake_bottle_horizontally": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "stack_blocks_three": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "stack_blocks_two": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "stack_bowls_three": {
+        "release": 14,
+        "calibrated": 14,
+        "retry": 14,
+        "full": 14
+      },
+      "stack_bowls_two": {
+        "release": 16,
+        "calibrated": 16,
+        "retry": 16,
+        "full": 16
+      },
+      "stamp_seal": {
+        "release": 13,
+        "calibrated": 13,
+        "retry": 15,
+        "full": 15
+      },
+      "turn_switch": {
+        "release": 10,
+        "calibrated": 10,
+        "retry": 12,
+        "full": 12
+      }
+    },
+    "new_rollouts": 119
+  }
+}

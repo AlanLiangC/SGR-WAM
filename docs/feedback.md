@@ -1,5 +1,7 @@
 # RoboTwin 2.0 接触反馈实验
 
+> **快照诊断**　本页各组从 PhysX 快照恢复。部分原本静止的物体会自行移动，原表中的“常规”仅表示没有额外的执行器干预。请用[直接初始化的对照](spatial.md)评估常规表现。
+
 [模型架构](architecture.md) · [实验面板](http://127.0.0.1:7860/sgr#feedback) · [锁定协议](../configs/generalization_eval.json) · [汇总 JSON](../results/generalization.json) · [逐回合 CSV](../results/generalization.csv)
 
 ## 独立评测结果

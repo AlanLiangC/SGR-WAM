@@ -222,7 +222,7 @@ def evaluate(args, request):
             gc.collect()
 
 
-def group(args):
+def group(args, *, client_module=None):
     # Only the proposal model and read-only activation caches are shared by lanes.
     pairs = [Pipe() for _ in range(args.lanes)]
     handles = [b.fileno() for a, b in pairs]
@@ -240,7 +240,7 @@ def group(args):
                     sys.executable,
                     "-u",
                     "-m",
-                    __spec__.name,
+                    client_module or __spec__.name,
                     *sys.argv[1:],
                     "--shard",
                     str(args.shard * args.lanes + lane),

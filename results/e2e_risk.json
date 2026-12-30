@@ -1,0 +1,998 @@
+{
+  "run": "f1d7523700b7d70384e4e6de545a37986f6cd26e9955b85b64ddff0d17643c12",
+  "threshold": 0.5,
+  "jaw_step_gt": 0.5,
+  "labels": {
+    "train": {
+      "retries": 509,
+      "open_retry": 505,
+      "choices": 76,
+      "open_nominal": 0,
+      "open_alternative": 76
+    },
+    "val": {
+      "retries": 91,
+      "open_retry": 89,
+      "choices": 58,
+      "open_nominal": 0,
+      "open_alternative": 58
+    }
+  },
+  "observed": {
+    "release": {
+      "n": 100,
+      "commands": 25462,
+      "policy_seconds": 707.8930376945063,
+      "median_latency_24_47_ms": 628.2047494314611,
+      "gain_peaks_vs_release": null,
+      "loss_peaks_vs_release": null,
+      "high": null,
+      "high_success": null,
+      "opening": 0,
+      "opening_success": 0,
+      "at_risk": null,
+      "immediate": null
+    },
+    "initialized": {
+      "n": 100,
+      "commands": 34022,
+      "policy_seconds": 637.0307248830795,
+      "median_latency_24_47_ms": 431.41763797029853,
+      "gain_peaks_vs_release": null,
+      "loss_peaks_vs_release": null,
+      "high": 19,
+      "high_success": 2,
+      "opening": 0,
+      "opening_success": 0,
+      "at_risk": 0,
+      "immediate": 0
+    },
+    "no_semantic": {
+      "n": 100,
+      "commands": 38412,
+      "policy_seconds": 630.0311024039984,
+      "median_latency_24_47_ms": 379.25649993121624,
+      "gain_peaks_vs_release": null,
+      "loss_peaks_vs_release": null,
+      "high": null,
+      "high_success": null,
+      "opening": 0,
+      "opening_success": 0,
+      "at_risk": null,
+      "immediate": null
+    },
+    "common": {
+      "n": 100,
+      "commands": 23466,
+      "policy_seconds": 691.476075512357,
+      "median_latency_24_47_ms": 671.5353401377797,
+      "gain_peaks_vs_release": [
+        8.592165867682411e-10,
+        3.775134371775124e-11,
+        1.29177994256241e-12,
+        6.101936447441836e-13,
+        8.878265418850451e-13,
+        1.658678511380629e-12,
+        1.1399917468346565e-12,
+        4.508755348242577e-12
+      ],
+      "loss_peaks_vs_release": [
+        0.8499711751937866,
+        1.0,
+        0.982557475566864
+      ],
+      "high": 8,
+      "high_success": 2,
+      "opening": 7,
+      "opening_success": 1,
+      "at_risk": 7,
+      "immediate": 7
+    },
+    "rolling": {
+      "n": 100,
+      "commands": 39938,
+      "policy_seconds": 745.0339649273083,
+      "median_latency_24_47_ms": 432.7973546460271,
+      "gain_peaks_vs_release": [
+        6.22414481066258e-11,
+        4.420228221532589e-14,
+        5.982128261852607e-15,
+        5.771919859398622e-06
+      ],
+      "loss_peaks_vs_release": [
+        1.0,
+        1.0,
+        1.0,
+        8.764246928194552e-08,
+        0.9995827078819275,
+        3.4424770840998584e-14,
+        1.0,
+        1.0,
+        1.0,
+        6.645543894960403e-17,
+        1.7482341258239636e-13,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.2015425275829078e-13,
+        1.0,
+        4.658885768355414e-15,
+        1.0,
+        1.0,
+        1.0,
+        0.998793363571167,
+        1.7257827167327378e-08,
+        1.0,
+        1.0,
+        1.0,
+        6.914400150527522e-13,
+        0.9808759689331055,
+        1.0,
+        5.6756848705466836e-14
+      ],
+      "high": 30,
+      "high_success": 5,
+      "opening": 26,
+      "opening_success": 3,
+      "at_risk": 26,
+      "immediate": 25
+    }
+  },
+  "replays": {
+    "common": {
+      "step": 6486,
+      "old_openings": 6,
+      "new_openings": 0,
+      "effect": {
+        "n": 7,
+        "base": 1,
+        "success": 2,
+        "gains": 1,
+        "losses": 0,
+        "delta_pp": 14.286,
+        "sign_p": 1.0,
+        "clusters": 7,
+        "unique_starts": 7,
+        "cluster_interval_pp": [
+          0.0,
+          42.86
+        ],
+        "cluster_sign_p": 1.0
+      },
+      "cases": [
+        {
+          "task": "open_microwave",
+          "start": 1410000,
+          "seed": 1410001,
+          "rgb": "092efda02c0eb83f55f4f92018797eb546c2856effb41af81be0a09ef119f3e6",
+          "first_risk": 912,
+          "prefix_equal": true,
+          "risk": 0.8499711751937866,
+          "old_jaw_delta": [
+            0.6620412468910217,
+            0.025327444076538086
+          ],
+          "new_jaw_delta": [
+            -0.08275514841079712,
+            -0.005427360534667969
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 912,
+          "new_jump": null,
+          "old_steps": 1500,
+          "new_steps": 1500
+        },
+        {
+          "task": "place_bread_basket",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "7f7e8df82af1808c398ee3cdb3bce607695774c02777076b0b752e1f9d508659",
+          "first_risk": 408,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.03238248825073242,
+            0.9913904070854187
+          ],
+          "new_jaw_delta": [
+            -0.012593209743499756,
+            -0.01085464097559452
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 408,
+          "new_jump": null,
+          "old_steps": 700,
+          "new_steps": 700
+        },
+        {
+          "task": "place_can_basket",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "7895830a5abe55f32f9b28e46cb9d0b19db1ae1dcf196d89a80cad74979b2655",
+          "first_risk": 216,
+          "prefix_equal": true,
+          "risk": 0.982557475566864,
+          "old_jaw_delta": [
+            0.8500393629074097,
+            0.01809108257293701
+          ],
+          "new_jaw_delta": [
+            -0.01439219992607832,
+            0.0
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 216,
+          "new_jump": null,
+          "old_steps": 700,
+          "new_steps": 700
+        },
+        {
+          "task": "place_object_scale",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "42c8a625030ae9b10864452653d501f4ac13cd02bf8fc749f09f08b64d848ce1",
+          "first_risk": 144,
+          "prefix_equal": true,
+          "risk": 0.9994296431541443,
+          "old_jaw_delta": [
+            0.0449756383895874,
+            0.2383497953414917
+          ],
+          "new_jaw_delta": [
+            -0.00719606876373291,
+            0.07553017139434814
+          ],
+          "original": true,
+          "suppressed": true,
+          "old_jump": null,
+          "new_jump": null,
+          "old_steps": 145,
+          "new_steps": 147
+        },
+        {
+          "task": "place_a2b_right",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "f7e6e5fedc055c81c5577304bbecc515cb4eb1cc46165d64d5c505dc16ba33d4",
+          "first_risk": 192,
+          "prefix_equal": true,
+          "risk": 0.9732407331466675,
+          "old_jaw_delta": [
+            0.04137754440307617,
+            0.6200713515281677
+          ],
+          "new_jaw_delta": [
+            -0.010794103145599365,
+            0.0036182133480906487
+          ],
+          "original": false,
+          "suppressed": true,
+          "old_jump": 192,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 271
+        },
+        {
+          "task": "put_object_cabinet",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "41c2566e84f6ce2139fb87917e1424824faf782094d68723bfc828fe58479ec2",
+          "first_risk": 96,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.7142128944396973,
+            0.31478458642959595
+          ],
+          "new_jaw_delta": [
+            -0.01079416275024414,
+            -0.0036182135809212923
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 96,
+          "new_jump": null,
+          "old_steps": 700,
+          "new_steps": 700
+        },
+        {
+          "task": "stack_bowls_three",
+          "start": 1410100,
+          "seed": 1410102,
+          "rgb": "d463c404adcb0286eaec0e515e04d0b61d4923ec3e865cd116d5958465bf2871",
+          "first_risk": 672,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.9552823901176453,
+            0.0
+          ],
+          "new_jaw_delta": [
+            -0.01439219992607832,
+            -0.0018091201782226562
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 672,
+          "new_jump": null,
+          "old_steps": 1200,
+          "new_steps": 1200
+        }
+      ],
+      "excluded": [
+        {
+          "case": "blocks_ranking_size-1410100",
+          "seed": 1410100,
+          "first_risk": 240,
+          "new_risk": null,
+          "first_command_change": 96,
+          "original": true,
+          "suppressed": true
+        }
+      ]
+    },
+    "rolling": {
+      "step": 3427,
+      "old_openings": 22,
+      "new_openings": 0,
+      "effect": {
+        "n": 26,
+        "base": 5,
+        "success": 2,
+        "gains": 0,
+        "losses": 3,
+        "delta_pp": -11.538,
+        "sign_p": 0.25,
+        "clusters": 21,
+        "unique_starts": 26,
+        "cluster_interval_pp": [
+          -25.0,
+          0.0
+        ],
+        "cluster_sign_p": 0.25
+      },
+      "cases": [
+        {
+          "task": "beat_block_hammer",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "c4eb17a05b3dc789f0add5f76330cb594535b8520509d39e0c088bce638e7f5b",
+          "first_risk": 88,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.005957126617431641,
+            0.9270858764648438
+          ],
+          "new_jaw_delta": [
+            -0.00663602352142334,
+            -0.006752349436283112
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 88,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "blocks_ranking_rgb",
+          "start": 1410000,
+          "seed": 1410001,
+          "rgb": "4a62bce55855b4c9cf17e65778f5de17ab212dd3de5c449e8bc08076de5ca7dc",
+          "first_risk": 776,
+          "prefix_equal": true,
+          "risk": 0.9999966621398926,
+          "old_jaw_delta": [
+            0.7794270515441895,
+            -0.022877633571624756
+          ],
+          "new_jaw_delta": [
+            -0.036430805921554565,
+            -0.002072930335998535
+          ],
+          "original": true,
+          "suppressed": false,
+          "old_jump": 776,
+          "new_jump": null,
+          "old_steps": 1125,
+          "new_steps": 1200
+        },
+        {
+          "task": "dump_bin_bigbin",
+          "start": 1410000,
+          "seed": 1410003,
+          "rgb": "bfa0aafd16e159118c71b1e7c7601109df411a131e5a7fcf1a8ebe08887d8fed",
+          "first_risk": 104,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.8599230647087097,
+            0.06347620487213135
+          ],
+          "new_jaw_delta": [
+            -0.052182652056217194,
+            -0.004817605018615723
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 104,
+          "new_jump": null,
+          "old_steps": 600,
+          "new_steps": 600
+        },
+        {
+          "task": "move_pillbottle_pad",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "ba7d7d1d91ff3269e9d8d1c3988cd680970972238e137a70a0525cdc75b125f8",
+          "first_risk": 136,
+          "prefix_equal": true,
+          "risk": 0.9996849298477173,
+          "old_jaw_delta": [
+            0.05804240703582764,
+            0.6106588840484619
+          ],
+          "new_jaw_delta": [
+            -0.004923462867736816,
+            -0.008055626414716244
+          ],
+          "original": true,
+          "suppressed": true,
+          "old_jump": 136,
+          "new_jump": null,
+          "old_steps": 178,
+          "new_steps": 172
+        },
+        {
+          "task": "open_microwave",
+          "start": 1410000,
+          "seed": 1410001,
+          "rgb": "092efda02c0eb83f55f4f92018797eb546c2856effb41af81be0a09ef119f3e6",
+          "first_risk": 592,
+          "prefix_equal": true,
+          "risk": 0.6959583163261414,
+          "old_jaw_delta": [
+            0.47446000576019287,
+            0.015352725982666016
+          ],
+          "new_jaw_delta": [
+            -0.11562025547027588,
+            -0.01879417896270752
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 1232,
+          "new_jump": null,
+          "old_steps": 1500,
+          "new_steps": 1500
+        },
+        {
+          "task": "place_fan",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "03cbe3b3c0b9536c7e048e5065234d9ef193f064f568004ecd61367ac2352f12",
+          "first_risk": 80,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.007449626922607422,
+            0.9590438008308411
+          ],
+          "new_jaw_delta": [
+            -0.010540604591369629,
+            -0.005210070870816708
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 80,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "place_object_scale",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "42c8a625030ae9b10864452653d501f4ac13cd02bf8fc749f09f08b64d848ce1",
+          "first_risk": 96,
+          "prefix_equal": true,
+          "risk": 0.9863631129264832,
+          "old_jaw_delta": [
+            0.0134199857711792,
+            0.2542126774787903
+          ],
+          "new_jaw_delta": [
+            -0.0045702457427978516,
+            0.07443270087242126
+          ],
+          "original": true,
+          "suppressed": false,
+          "old_jump": null,
+          "new_jump": null,
+          "old_steps": 322,
+          "new_steps": 400
+        },
+        {
+          "task": "place_shoe",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "2baf3c33428dab45067354e3a9c831b410746ac6afba1650ad23133409d0be05",
+          "first_risk": 80,
+          "prefix_equal": true,
+          "risk": 0.9998840093612671,
+          "old_jaw_delta": [
+            0.08435797691345215,
+            0.7157189846038818
+          ],
+          "new_jaw_delta": [
+            -0.009191274642944336,
+            -0.011541943997144699
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 80,
+          "new_jump": null,
+          "old_steps": 500,
+          "new_steps": 500
+        },
+        {
+          "task": "press_stapler",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "57b727c19ef4fed5d30b47998be3a9d39c2758ac9b55872d1b4cffd5dbb5d651",
+          "first_risk": 120,
+          "prefix_equal": true,
+          "risk": 0.6504672765731812,
+          "old_jaw_delta": [
+            0.013252496719360352,
+            0.43343213200569153
+          ],
+          "new_jaw_delta": [
+            9.709596633911133e-05,
+            -0.05593125522136688
+          ],
+          "original": true,
+          "suppressed": true,
+          "old_jump": null,
+          "new_jump": null,
+          "old_steps": 162,
+          "new_steps": 154
+        },
+        {
+          "task": "stack_bowls_three",
+          "start": 1410000,
+          "seed": 1410001,
+          "rgb": "6d19369c32d666d6333d2cb38ccab922685f90b40ee4e752b4dae39d2d169f26",
+          "first_risk": 440,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            -0.008673787117004395,
+            0.8898988962173462
+          ],
+          "new_jaw_delta": [
+            -0.001927495002746582,
+            -0.0001816394506022334
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 440,
+          "new_jump": null,
+          "old_steps": 1200,
+          "new_steps": 1200
+        },
+        {
+          "task": "stamp_seal",
+          "start": 1410000,
+          "seed": 1410000,
+          "rgb": "ad0c6deecd9998bf5a10af3981d8dee3631d5eccdca00096603dc195242e1010",
+          "first_risk": 88,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.006856560707092285,
+            0.8295072317123413
+          ],
+          "new_jaw_delta": [
+            -0.0075356364250183105,
+            -0.11665558815002441
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 88,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "beat_block_hammer",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "bdcff9be4fa1e5b988140498dab8c9bd4c531b047c8714fd2660ebfe7101bf70",
+          "first_risk": 88,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            -0.00933462381362915,
+            0.9329655170440674
+          ],
+          "new_jaw_delta": [
+            -0.00393754243850708,
+            -0.007769972085952759
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 88,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "blocks_ranking_rgb",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "8b8b255a7ac64010bab011bc11ded5569f208b3e93c337c1908b14345b2cdc98",
+          "first_risk": 280,
+          "prefix_equal": true,
+          "risk": 0.9998766183853149,
+          "old_jaw_delta": [
+            0.7531547546386719,
+            -0.0717199444770813
+          ],
+          "new_jaw_delta": [
+            -0.13061630725860596,
+            -0.005461394786834717
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 280,
+          "new_jump": null,
+          "old_steps": 1200,
+          "new_steps": 1200
+        },
+        {
+          "task": "dump_bin_bigbin",
+          "start": 1410100,
+          "seed": 1410106,
+          "rgb": "a333bb1602205bff531e505fdc9c63b418fb118f4abce0179a4ef95b33f20478",
+          "first_risk": 72,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.8142315149307251,
+            -0.032636284828186035
+          ],
+          "new_jaw_delta": [
+            -0.06864003837108612,
+            -0.008213341236114502
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 72,
+          "new_jump": null,
+          "old_steps": 600,
+          "new_steps": 600
+        },
+        {
+          "task": "lift_pot",
+          "start": 1410100,
+          "seed": 1410101,
+          "rgb": "f87f2032b4110adb6c902c40e1915e16137026cae5a35f97fb2e8e513de71ce0",
+          "first_risk": 128,
+          "prefix_equal": true,
+          "risk": 0.999868631362915,
+          "old_jaw_delta": [
+            0.5095522999763489,
+            0.29587283730506897
+          ],
+          "new_jaw_delta": [
+            -0.03555232286453247,
+            -0.022303832694888115
+          ],
+          "original": true,
+          "suppressed": false,
+          "old_jump": 128,
+          "new_jump": null,
+          "old_steps": 226,
+          "new_steps": 400
+        },
+        {
+          "task": "move_pillbottle_pad",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "5715dbb835a7f8dcfde1150869f97966011223d04df2f5ad80fa9fd7acccc199",
+          "first_risk": 272,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.021001338958740234,
+            0.808228611946106
+          ],
+          "new_jaw_delta": [
+            -0.011381089687347412,
+            -0.005869383458048105
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 272,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "move_stapler_pad",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "eff0a71a645b2d1434c74c3aef5235145c362614c9394bda1a50282a0f826060",
+          "first_risk": 80,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            -0.014588356018066406,
+            0.9870849251747131
+          ],
+          "new_jaw_delta": [
+            -0.012789368629455566,
+            -0.038678549230098724
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 80,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "place_a2b_left",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "ab156374d69a55a9e8e00fecd1414afd536f8668ebf5878efbef818cd7a3760e",
+          "first_risk": 88,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.015851616859436035,
+            0.8757525682449341
+          ],
+          "new_jaw_delta": [
+            -0.006636142730712891,
+            -0.020723460242152214
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 88,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "place_cans_plasticbox",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "4a9d8486c5fc042a773337cd29121a3639b46798fefd1ea0b1dd1a2deda8e4ad",
+          "first_risk": 96,
+          "prefix_equal": true,
+          "risk": 0.9518632292747498,
+          "old_jaw_delta": [
+            0.34839004278182983,
+            0.23900489509105682
+          ],
+          "new_jaw_delta": [
+            -0.1067633181810379,
+            -0.03597935289144516
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": null,
+          "new_jump": null,
+          "old_steps": 800,
+          "new_steps": 800
+        },
+        {
+          "task": "place_dual_shoes",
+          "start": 1410100,
+          "seed": 1410101,
+          "rgb": "a48a42acdecadc3fad9c51ec492c7040e12dda1e18c9d3b872922896142a3bda",
+          "first_risk": 96,
+          "prefix_equal": true,
+          "risk": 0.9999706745147705,
+          "old_jaw_delta": [
+            0.7231353521347046,
+            0.5941410064697266
+          ],
+          "new_jaw_delta": [
+            -0.015814159065485,
+            -0.00286421668715775
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 96,
+          "new_jump": null,
+          "old_steps": 600,
+          "new_steps": 600
+        },
+        {
+          "task": "place_fan",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "d845ec3cacbdab64057bfffe74e8eb7a231c6203de77bf0fbf5c4f4827a676cb",
+          "first_risk": 160,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.02579730749130249,
+            0.9025992155075073
+          ],
+          "new_jaw_delta": [
+            -0.003436863422393799,
+            -0.0019541974179446697
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 160,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "place_mouse_pad",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "bb58469b7ac1afcd9430b12831088928003f2f90fd5a71a7956986632566073c",
+          "first_risk": 88,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            -0.03362143039703369,
+            0.8371959924697876
+          ],
+          "new_jaw_delta": [
+            -0.01023411750793457,
+            -0.006413142196834087
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 88,
+          "new_jump": null,
+          "old_steps": 400,
+          "new_steps": 400
+        },
+        {
+          "task": "place_object_basket",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "d0a83997f564e9aa50f2f07bbd88ea27949b68818dd2805346c881285fc098c9",
+          "first_risk": 112,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.693973183631897,
+            0.374199241399765
+          ],
+          "new_jaw_delta": [
+            -0.005847513675689697,
+            -0.006617749109864235
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 112,
+          "new_jump": null,
+          "old_steps": 700,
+          "new_steps": 700
+        },
+        {
+          "task": "put_object_cabinet",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "41c2566e84f6ce2139fb87917e1424824faf782094d68723bfc828fe58479ec2",
+          "first_risk": 96,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.026912689208984375,
+            0.9239637851715088
+          ],
+          "new_jaw_delta": [
+            -0.0018717050552368164,
+            -0.005012530833482742
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 96,
+          "new_jump": null,
+          "old_steps": 700,
+          "new_steps": 700
+        },
+        {
+          "task": "stack_blocks_three",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "1e169a3960a5b58a29610054de012f8544e15b8c8c5dde9f8f6c0cf2797ba63a",
+          "first_risk": 272,
+          "prefix_equal": true,
+          "risk": 0.9808759689331055,
+          "old_jaw_delta": [
+            0.23531031608581543,
+            0.3726862072944641
+          ],
+          "new_jaw_delta": [
+            -0.009357154369354248,
+            -0.01355808787047863
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": null,
+          "new_jump": null,
+          "old_steps": 1200,
+          "new_steps": 1200
+        },
+        {
+          "task": "stack_blocks_two",
+          "start": 1410100,
+          "seed": 1410100,
+          "rgb": "81e35b642e51613792087531174e850160dcbfc35ff3ca046d2ccbd89155a9cc",
+          "first_risk": 216,
+          "prefix_equal": true,
+          "risk": 1.0,
+          "old_jaw_delta": [
+            0.1485985517501831,
+            0.805118203163147
+          ],
+          "new_jaw_delta": [
+            -0.0002707839012145996,
+            0.000970199704170227
+          ],
+          "original": false,
+          "suppressed": false,
+          "old_jump": 216,
+          "new_jump": null,
+          "old_steps": 800,
+          "new_steps": 800
+        }
+      ],
+      "excluded": [
+        {
+          "case": "move_can_pot-1410000",
+          "seed": 1410000,
+          "first_risk": 152,
+          "new_risk": null,
+          "first_command_change": 64,
+          "original": false,
+          "suppressed": true
+        },
+        {
+          "case": "place_object_basket-1410000",
+          "seed": 1410002,
+          "first_risk": 488,
+          "new_risk": 488,
+          "first_command_change": 424,
+          "original": false,
+          "suppressed": false
+        },
+        {
+          "case": "pick_dual_bottles-1410100",
+          "seed": 1410100,
+          "first_risk": 176,
+          "new_risk": 136,
+          "first_command_change": 64,
+          "original": false,
+          "suppressed": false
+        },
+        {
+          "case": "place_empty_cup-1410100",
+          "seed": 1410101,
+          "first_risk": 288,
+          "new_risk": 320,
+          "first_command_change": 96,
+          "original": false,
+          "suppressed": false
+        }
+      ]
+    }
+  }
+}

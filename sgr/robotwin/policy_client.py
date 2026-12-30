@@ -17,26 +17,41 @@ from .simulator import observe
 def worker(model, *, ablation=False):
     path = Path(model) / "policy.json"
     manifest = json.loads(path.read_text()) if path.is_file() else {}
-    feedback = manifest.get("format") in {
-        "sgr-feedback-v3",
-        "sgr-feedback-v4",
-        "sgr-feedback-v5",
-    }
+    spatial = manifest.get("format") == "sgr-completion-v1"
+    e2e = manifest.get("format") == "sgr-e2e-1"
+    feedback = (
+        spatial
+        or e2e
+        or manifest.get("format")
+        in {
+            "sgr-feedback-v3",
+            "sgr-feedback-v4",
+            "sgr-feedback-v5",
+        }
+    )
     if feedback and ablation:
         raise ValueError("The slot ablation only applies to the original SGR model")
     channel, child = Pipe()
-    command = (
-        [
+    if e2e:
+        command = [
+            "bash",
+            "-c",
+            'source scripts/e2e_env.sh; exec python -u -m sgr.e2e.deploy "$@"',
+            "policy",
+            str(model),
+            str(child.fileno()),
+        ]
+    elif feedback:
+        command = [
             "bash",
             "scripts/feedback_wam.sh",
             "policy",
-            "--model",
-            str(model),
+            *([] if spatial else ["--model", str(model)]),
             "--fd",
             str(child.fileno()),
         ]
-        if feedback
-        else [
+    else:
+        command = [
             "bash",
             "-c",
             'source scripts/env.sh; exec python -u -m "$@"',
@@ -45,7 +60,6 @@ def worker(model, *, ablation=False):
             str(child.fileno()),
             str(model),
         ]
-    )
     proc = subprocess.Popen(
         command, cwd=os.environ["SGR_ROOT"], pass_fds=(child.fileno(),)
     )
@@ -58,7 +72,12 @@ def worker(model, *, ablation=False):
         return channel.recv()
 
     try:
-        yield request
+        if spatial:
+            from ..feedback.deployment import Live
+
+            yield Live(request, manifest)
+        else:
+            yield request
     finally:
         if proc.poll() is None:
             try:
