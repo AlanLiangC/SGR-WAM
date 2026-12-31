@@ -8,7 +8,7 @@ from pathlib import Path
 import torch
 from safetensors.torch import load_file, save_file
 
-from ..large.train import digest, write
+from ..e2e import digest, write
 from ..large.vision import load_encoder
 from .data import Data, fold, outcomes, validate, verified
 from .language import pooled

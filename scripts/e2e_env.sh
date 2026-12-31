@@ -17,5 +17,9 @@ export PYTHONUNBUFFERED=1
 export SGR_T5_DEVICE=cpu
 export CUDA_VISIBLE_DEVICES="${SGR_GPUS-${CUDA_VISIBLE_DEVICES-0,1,2,3,4,5,6,7}}"
 IFS=, read -ra cards <<< "$CUDA_VISIBLE_DEVICES"
-export SGR_RUN="${SGR_RUN:-runs/e2e}"
+export SGR_RUN="${SGR_RUN:-runs/e2e-oneflow}"
 mkdir -p "$SGR_RUN/log"
+
+export CUDA_DEVICE_ORDER=PCI_BUS_ID PYTORCH_ALLOC_CONF=expandable_segments:True
+export SGR_ONEFLOW_REV=bcadfd13a6b05ab6c759e7295cf60a998a9d0fed
+export PYTHONPATH="$SGR_ROOT/cache/oneflow/$SGR_ONEFLOW_REV/src:$PYTHONPATH"

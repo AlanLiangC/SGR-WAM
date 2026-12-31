@@ -1,19 +1,14 @@
-"""Independent, paired ablations. Ranks share only the one-time frozen feature load."""
+"""Spatial prior fit used to initialize the goal embedding."""
 
-import argparse
 import json
 import math
-import os
 import time
-from pathlib import Path
 
 import torch
-import torch.distributed as dist
 from safetensors.torch import save_file
 
-from ..gpu import Memory
-from .data import Bank, schedule
-from .model import VARIANTS, Binding, direction
+from .data import schedule
+from .model import Binding, direction
 
 
 @torch.no_grad()
@@ -142,60 +137,3 @@ def fit(args, bank, memory, device, variant, seed, *, factory=Binding):
         )
         + "\n"
     )
-
-
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--root", type=Path, default=Path("runs/binding"))
-    p.add_argument("--epochs", type=int, default=12)
-    p.add_argument("--batch", type=int, default=512)
-    p.add_argument(
-        "--variants", nargs="+", choices=VARIANTS, default=list(VARIANTS[:4])
-    )
-    p.add_argument(
-        "--selection", choices=("mse", "retrieval", "nearest"), default="mse"
-    )
-    p.add_argument("--seeds", type=int, nargs="+", default=[17, 71])
-    p.add_argument(
-        "--local-load",
-        action="store_true",
-        help="Read features independently on each worker without a collective",
-    )
-    args = p.parse_args()
-    torch.set_num_threads(1)
-    torch.set_float32_matmul_precision("high")
-    local = int(os.environ.get("LOCAL_RANK", "0"))
-    device = torch.device("cuda", local)
-    torch.cuda.set_device(device)
-    memory = Memory(device)
-    if args.local_load:
-        rank, world = (
-            int(os.environ.get("RANK", "0")),
-            int(os.environ.get("WORLD_SIZE", "1")),
-        )
-    elif "RANK" in os.environ:
-        dist.init_process_group("nccl", device_id=device)
-        rank, world = dist.get_rank(), dist.get_world_size()
-    else:
-        rank, world = 0, 1
-    jobs = [(v, s) for s in args.seeds for v in args.variants]
-    if world > len(jobs) or len(set(jobs)) != len(jobs):
-        raise ValueError("Need a unique run for each worker")
-    print("Loading verified training features", rank, flush=True)
-    bank = Bank(device)
-    if rank == 0:
-        args.root.mkdir(exist_ok=True, parents=True)
-        save_file(bank.metadata(), args.root / "normalization.safetensors")
-    if dist.is_initialized():
-        dist.barrier()
-        dist.destroy_process_group()
-    stream = torch.cuda.Stream()
-    stream.wait_stream(torch.cuda.default_stream())
-    with torch.cuda.stream(stream):
-        for variant, seed in jobs[rank::world]:
-            fit(args, bank, memory, device, variant, seed)
-    stream.synchronize()
-
-
-if __name__ == "__main__":
-    main()

@@ -1,0 +1,833 @@
+{
+  "forks": {
+    "oneflow": {
+      "key": "9f969ceb0d86f8da8db5fdd3f3bb54f7a7a263e47dcb3b04d12cc0a6e5d72373",
+      "step": 6486,
+      "weights": "f93f30a666e47578e862e3d6e505d2e8e6e13c4cb79262a1e0a470661e9a526f",
+      "script": "646c3618b064f7dbc6e80c8ab6f62058a9632d4e9a47c514ae793032b12deb14",
+      "metrics": {
+        "full": {
+          "all": {
+            "choice_hits": 39,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 22,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 58,
+            "pairs": 58,
+            "mean_shift": 1.7796103378822064
+          },
+          "arms": {
+            "choice_hits": 36,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 19,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 50,
+            "pairs": 58,
+            "mean_shift": 0.9224379966998922
+          },
+          "grippers": {
+            "choice_hits": 39,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 22,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 58,
+            "pairs": 58,
+            "mean_shift": 1.8353530620706493
+          },
+          "same_as_risk": 116,
+          "same_as_full": 116,
+          "delta_mae": 0.0,
+          "recovery_mae_per_tick": [
+            0.031736504286527634,
+            0.022640395909547806,
+            0.023814167827367783
+          ],
+          "recovery_mae": 0.026063688099384308
+        },
+        "last_off": {
+          "all": {
+            "choice_hits": 17,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 0,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 49,
+            "pairs": 58,
+            "mean_shift": 0.012878126111523858
+          },
+          "arms": {
+            "choice_hits": 19,
+            "choice_n": 40,
+            "opposite_hits": 1,
+            "opposite_n": 5,
+            "retry_hits": 2,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 35,
+            "pairs": 58,
+            "mean_shift": 0.02904414308482203
+          },
+          "grippers": {
+            "choice_hits": 17,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 0,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 55,
+            "pairs": 58,
+            "mean_shift": 0.007465854800980666
+          },
+          "same_as_risk": 59,
+          "same_as_full": 59,
+          "delta_mae": 0.10215878486633301
+        },
+        "last_swap": {
+          "all": {
+            "choice_hits": 0,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 0,
+            "retry_n": 23,
+            "keep_hits": 0,
+            "keep_n": 17,
+            "increased": 0,
+            "pairs": 58,
+            "mean_shift": -1.7638043370740166
+          },
+          "arms": {
+            "choice_hits": 9,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 2,
+            "retry_n": 23,
+            "keep_hits": 7,
+            "keep_n": 17,
+            "increased": 6,
+            "pairs": 58,
+            "mean_shift": -0.795931783215753
+          },
+          "grippers": {
+            "choice_hits": 0,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 0,
+            "retry_n": 23,
+            "keep_hits": 0,
+            "keep_n": 17,
+            "increased": 0,
+            "pairs": 58,
+            "mean_shift": -1.830157312853583
+          },
+          "same_as_risk": 2,
+          "same_as_full": 2,
+          "delta_mae": 0.2009906768798828
+        },
+        "no_gap": {
+          "all": {
+            "choice_hits": 39,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 22,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 58,
+            "pairs": 58,
+            "mean_shift": 1.6133008496514682
+          },
+          "arms": {
+            "choice_hits": 34,
+            "choice_n": 40,
+            "opposite_hits": 3,
+            "opposite_n": 5,
+            "retry_hits": 17,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 51,
+            "pairs": 58,
+            "mean_shift": 0.8270357066187365
+          },
+          "grippers": {
+            "choice_hits": 39,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 22,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 58,
+            "pairs": 58,
+            "mean_shift": 1.6642665205330684
+          },
+          "same_as_risk": 116,
+          "same_as_full": 116,
+          "delta_mae": 0.015112126246094704,
+          "recovery_mae_per_tick": [
+            0.031736504286527634,
+            0.022659260779619217,
+            0.023788128048181534
+          ],
+          "recovery_mae": 0.026061296463012695
+        },
+        "no_history": {
+          "all": {
+            "choice_hits": 39,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 22,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 58,
+            "pairs": 58,
+            "mean_shift": 1.6149998368888066
+          },
+          "arms": {
+            "choice_hits": 34,
+            "choice_n": 40,
+            "opposite_hits": 3,
+            "opposite_n": 5,
+            "retry_hits": 17,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 51,
+            "pairs": 58,
+            "mean_shift": 0.8304002038363753
+          },
+          "grippers": {
+            "choice_hits": 39,
+            "choice_n": 40,
+            "opposite_hits": 5,
+            "opposite_n": 5,
+            "retry_hits": 22,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 58,
+            "pairs": 58,
+            "mean_shift": 1.665960903825431
+          },
+          "same_as_risk": 116,
+          "same_as_full": 116,
+          "delta_mae": 0.014922507107257843,
+          "recovery_mae_per_tick": [
+            0.031736504286527634,
+            0.0226601455360651,
+            0.023800596594810486
+          ],
+          "recovery_mae": 0.026065748184919357
+        },
+        "off": {
+          "all": {
+            "choice_hits": 17,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 0,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 48,
+            "pairs": 58,
+            "mean_shift": 0.012580744151411385
+          },
+          "arms": {
+            "choice_hits": 18,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 1,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 35,
+            "pairs": 58,
+            "mean_shift": 0.032044571021507526
+          },
+          "grippers": {
+            "choice_hits": 17,
+            "choice_n": 40,
+            "opposite_hits": 0,
+            "opposite_n": 5,
+            "retry_hits": 0,
+            "retry_n": 23,
+            "keep_hits": 17,
+            "keep_n": 17,
+            "increased": 54,
+            "pairs": 58,
+            "mean_shift": 0.007163832927572316
+          },
+          "same_as_risk": 59,
+          "same_as_full": 59,
+          "delta_mae": 0.10294488072395325,
+          "recovery_mae_per_tick": [
+            0.18847329914569855,
+            0.15705808997154236,
+            0.11056894063949585
+          ],
+          "recovery_mae": 0.15203343331813812
+        }
+      },
+      "forks": 58,
+      "starts": 21,
+      "retry_starts": 9,
+      "median_gripper_share": 0.9686844348907471,
+      "misses": [
+        [
+          "hanging_mug",
+          1240300,
+          72
+        ]
+      ]
+    }
+  },
+  "high_risk": {
+    "oneflow": {
+      "threshold": 0.5,
+      "versus_official": [
+        {
+          "case": "handover_block-1420000",
+          "task": "handover_block",
+          "seed": 1420000,
+          "first": 64,
+          "replay_first": 64,
+          "matched": false,
+          "first_change": 17,
+          "first_delta": 1.2211967259645462e-07,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            322,
+            302
+          ]
+        },
+        {
+          "case": "place_can_basket-1420000",
+          "task": "place_can_basket",
+          "seed": 1420000,
+          "first": 592,
+          "replay_first": null,
+          "matched": false,
+          "first_change": 17,
+          "first_delta": 5.960464477539063e-08,
+          "full": false,
+          "high_off": true,
+          "steps": [
+            700,
+            243
+          ]
+        },
+        {
+          "case": "put_object_cabinet-1420000",
+          "task": "put_object_cabinet",
+          "seed": 1420001,
+          "first": 320,
+          "replay_first": 312,
+          "matched": false,
+          "first_change": 16,
+          "first_delta": 9.383074939250946e-08,
+          "full": false,
+          "high_off": false,
+          "steps": [
+            700,
+            700
+          ]
+        },
+        {
+          "case": "open_microwave-1420100",
+          "task": "open_microwave",
+          "seed": 1420109,
+          "first": 256,
+          "replay_first": null,
+          "matched": false,
+          "first_change": 17,
+          "first_delta": 5.587935447692871e-09,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            429,
+            429
+          ]
+        },
+        {
+          "case": "place_can_basket-1420100",
+          "task": "place_can_basket",
+          "seed": 1420100,
+          "first": 72,
+          "replay_first": null,
+          "matched": false,
+          "first_change": 17,
+          "first_delta": 1.2200325727462769e-07,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            258,
+            229
+          ]
+        },
+        {
+          "case": "place_object_stand-1420100",
+          "task": "place_object_stand",
+          "seed": 1420100,
+          "first": 96,
+          "replay_first": null,
+          "matched": false,
+          "first_change": 17,
+          "first_delta": 1.2060627341270447e-07,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            113,
+            137
+          ]
+        },
+        {
+          "case": "place_phone_stand-1420100",
+          "task": "place_phone_stand",
+          "seed": 1420100,
+          "first": 216,
+          "replay_first": 208,
+          "matched": false,
+          "first_change": 16,
+          "first_delta": 9.592622518539429e-08,
+          "full": false,
+          "high_off": false,
+          "steps": [
+            400,
+            400
+          ]
+        }
+      ],
+      "versus_local": [
+        {
+          "case": "handover_block-1420000",
+          "task": "handover_block",
+          "seed": 1420000,
+          "first": 64,
+          "replay_first": 64,
+          "matched": true,
+          "first_change": 64,
+          "first_delta": 0.4033414125442505,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            332,
+            302
+          ],
+          "reproduced_official_commands": false
+        },
+        {
+          "case": "place_can_basket-1420000",
+          "task": "place_can_basket",
+          "seed": 1420000,
+          "first": null,
+          "replay_first": null,
+          "matched": true,
+          "first_change": null,
+          "first_delta": null,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            243,
+            243
+          ],
+          "reproduced_official_commands": false
+        },
+        {
+          "case": "put_object_cabinet-1420000",
+          "task": "put_object_cabinet",
+          "seed": 1420001,
+          "first": 312,
+          "replay_first": 312,
+          "matched": true,
+          "first_change": 312,
+          "first_delta": 0.44399937987327576,
+          "full": false,
+          "high_off": false,
+          "steps": [
+            700,
+            700
+          ],
+          "reproduced_official_commands": false
+        },
+        {
+          "case": "open_microwave-1420100",
+          "task": "open_microwave",
+          "seed": 1420109,
+          "first": null,
+          "replay_first": null,
+          "matched": true,
+          "first_change": null,
+          "first_delta": null,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            429,
+            429
+          ],
+          "reproduced_official_commands": false
+        },
+        {
+          "case": "place_can_basket-1420100",
+          "task": "place_can_basket",
+          "seed": 1420100,
+          "first": null,
+          "replay_first": null,
+          "matched": true,
+          "first_change": null,
+          "first_delta": null,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            229,
+            229
+          ],
+          "reproduced_official_commands": false
+        },
+        {
+          "case": "place_object_stand-1420100",
+          "task": "place_object_stand",
+          "seed": 1420100,
+          "first": null,
+          "replay_first": null,
+          "matched": true,
+          "first_change": null,
+          "first_delta": null,
+          "full": true,
+          "high_off": true,
+          "steps": [
+            137,
+            137
+          ],
+          "reproduced_official_commands": false
+        },
+        {
+          "case": "place_phone_stand-1420100",
+          "task": "place_phone_stand",
+          "seed": 1420100,
+          "first": 208,
+          "replay_first": 208,
+          "matched": true,
+          "first_change": 208,
+          "first_delta": 0.9110262989997864,
+          "full": false,
+          "high_off": false,
+          "steps": [
+            400,
+            400
+          ],
+          "reproduced_official_commands": false
+        }
+      ]
+    }
+  },
+  "physics": [
+    {
+      "case": "move_stapler_pad-1420000",
+      "tag": "heldout",
+      "steps": 299,
+      "success": true,
+      "seed": 1420000,
+      "commands": "8dabd58bf6dc416b020b30c93d2456caf706d40be0021dc4d29c7b8226bcb445",
+      "first_high": null,
+      "end": [
+        0.0018880218267440796,
+        0.0014646053314208984,
+        0.001350998878479004,
+        0.0067570507526397705,
+        1.0,
+        1.0
+      ],
+      "best_orientation_at_target": 0.002618551254272461
+    },
+    {
+      "case": "move_stapler_pad-1420000",
+      "tag": "heldout-ablation",
+      "steps": 400,
+      "success": false,
+      "seed": 1420000,
+      "commands": "a11fb2169137c907d41d3a4a95a0cf330c52b89210874f35cf0cbbf457d35ab8",
+      "first_high": null,
+      "end": [
+        0.0011887699365615845,
+        0.0002461671829223633,
+        0.0013505220413208008,
+        0.04464322328567505,
+        1.0,
+        1.0
+      ],
+      "best_orientation_at_target": 0.022049129009246826
+    },
+    {
+      "case": "place_can_basket-1420000",
+      "tag": "heldout",
+      "steps": 700,
+      "success": false,
+      "seed": 1420000,
+      "commands": "df1c6511d89f2c3ee28d8d4b9ffb0b64d9262334ba59f72f9c398dc6088cfde6",
+      "first_high": 592,
+      "end": [
+        0.0017442703247070312,
+        0.043979763984680176,
+        0.08514875173568726,
+        1.0
+      ],
+      "peak_basket_lift_m": 0.0028539299964904785
+    },
+    {
+      "case": "put_object_cabinet-1420000",
+      "tag": "heldout",
+      "steps": 700,
+      "success": false,
+      "seed": 1420001,
+      "commands": "920a1c9bf8cc77d635522aa10d633a3f9a731f8a066cc2385392485b29a5b1dd",
+      "first_high": 320,
+      "end": [
+        0.2409984740522097,
+        0.1817005560008712,
+        0.013944268226623535,
+        0.0
+      ],
+      "after_command": {
+        "128": [
+          0.29584374754693016,
+          0.27515996845643,
+          8.71419906616211e-05,
+          0.0
+        ],
+        "144": [
+          0.2959700497892092,
+          0.2752454415170379,
+          9.924173355102539e-05,
+          0.0
+        ],
+        "216": [
+          0.3016851480212401,
+          0.13564795853774025,
+          0.14764750003814697,
+          0.0
+        ],
+        "248": [
+          0.12666419810618862,
+          0.0231922477690406,
+          0.2067607045173645,
+          0.0
+        ],
+        "280": [
+          0.14156323588456615,
+          0.018798137476844327,
+          0.1926332712173462,
+          0.0
+        ],
+        "296": [
+          0.14545152253474697,
+          0.014353020509881513,
+          0.1884779930114746,
+          0.0
+        ],
+        "304": [
+          0.14551581918265327,
+          0.01651623698155357,
+          0.1892353892326355,
+          1.0
+        ],
+        "312": [
+          0.22491528569724067,
+          0.04322789462487175,
+          0.027147293090820312,
+          1.0
+        ],
+        "320": [
+          0.23827894880439743,
+          0.039021825811070936,
+          0.01480114459991455,
+          1.0
+        ]
+      }
+    },
+    {
+      "case": "put_object_cabinet-1420000",
+      "tag": "heldout-ablation",
+      "steps": 280,
+      "success": true,
+      "seed": 1420001,
+      "commands": "fddaff6f7ac44ecb55131bef33012eb6262805d0c9a8e8b4280488c6d4257bb4",
+      "first_high": null,
+      "end": [
+        0.010484342565793829,
+        0.012808001062078016,
+        0.1198427677154541,
+        1.0
+      ],
+      "after_command": {
+        "128": [
+          0.29231080143715843,
+          0.27365383358876183,
+          7.414817810058594e-05,
+          0.0
+        ],
+        "144": [
+          0.2925195965078066,
+          0.2735621020404525,
+          7.635354995727539e-05,
+          0.0
+        ],
+        "216": [
+          0.29450656204487785,
+          0.12237692477385476,
+          0.14170175790786743,
+          0.0
+        ],
+        "248": [
+          0.013387949308414297,
+          0.016139364263219373,
+          0.163252055644989,
+          0.0
+        ],
+        "280": [
+          0.010484342565793829,
+          0.012808001062078016,
+          0.1198427677154541,
+          1.0
+        ]
+      }
+    },
+    {
+      "case": "place_phone_stand-1420100",
+      "tag": "heldout",
+      "steps": 400,
+      "success": false,
+      "seed": 1420100,
+      "commands": "7095aec83bc0b69984b9c0647d96c554641b2a2bf89afef30776d37f9db9bc29",
+      "first_high": 216,
+      "end": [
+        0.015991836817600025,
+        0.14505587969422068,
+        0.1016938502813527,
+        1.0,
+        1.0
+      ],
+      "after_command": {
+        "128": [
+          0.007554904793672684,
+          0.05792024959758281,
+          0.0014052709065601743,
+          1.0,
+          1.0
+        ],
+        "144": [
+          7.358309853108813e-05,
+          0.1459683006649355,
+          0.10179998288525827,
+          1.0,
+          1.0
+        ],
+        "216": [
+          7.358309853108813e-05,
+          0.1459683006649355,
+          0.10179998288525827,
+          0.0,
+          1.0
+        ],
+        "248": [
+          7.358309853108813e-05,
+          0.1459683006649355,
+          0.10179998288525827,
+          1.0,
+          1.0
+        ],
+        "280": [
+          7.343666904718882e-05,
+          0.1459677554744137,
+          0.10180161753604877,
+          0.0,
+          1.0
+        ],
+        "296": [
+          7.342362527283652e-05,
+          0.14596777797186983,
+          0.10180159551064272,
+          1.0,
+          1.0
+        ],
+        "304": [
+          7.342362527283652e-05,
+          0.14596777797186983,
+          0.10180159551064272,
+          1.0,
+          1.0
+        ],
+        "312": [
+          7.342362527283652e-05,
+          0.14596777797186983,
+          0.10180159551064272,
+          1.0,
+          1.0
+        ],
+        "320": [
+          7.343072330304179e-05,
+          0.14596777688984292,
+          0.10180177625502118,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "case": "scan_object-1420100",
+      "tag": "heldout",
+      "steps": 500,
+      "success": false,
+      "seed": 1420100,
+      "commands": "4e1466509427f58e55292d8c9092e13a28c5b69105cc1ca9c670fbd765ef0565",
+      "first_high": null,
+      "end": [
+        0.08769668852418741,
+        0.02243420401278627,
+        1.0,
+        1.0
+      ],
+      "best_axis_error_m": 0.026753707129547326
+    },
+    {
+      "case": "turn_switch-1420100",
+      "tag": "heldout",
+      "steps": 400,
+      "success": false,
+      "seed": 1420100,
+      "commands": "e670ce1bc1a3bd3507a741ae17e5f9a25ec5696f2503fd4deae44735a0d5780a",
+      "first_high": null,
+      "end": [
+        0.19198621809482574
+      ],
+      "min_remaining": 0.19198621809482574
+    }
+  ]
+}

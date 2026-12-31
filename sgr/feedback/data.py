@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from safetensors.torch import save_file
 
-from ..large.train import digest, write
+from ..e2e import digest, write
 from ..large.vision import compact, compose, load_encoder
 from .contact import CLOSED, LOOKBACK
 from .scenes import CONFIG, cohort, location, read

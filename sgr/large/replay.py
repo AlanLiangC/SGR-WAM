@@ -1,8 +1,5 @@
-"""Export recorded policy observations for the local RoboTwin result viewer."""
+"""Encode the three RoboTwin policy views for the evaluation dashboard."""
 
-import argparse
-from concurrent.futures import ThreadPoolExecutor
-import json
 from pathlib import Path
 import os
 import subprocess
@@ -61,42 +58,3 @@ def video(path, frames, fps):
         if p.wait():
             raise RuntimeError("Failed to encode " + str(path))
     tmp.replace(path)
-
-
-def pilot(root):
-    report = json.loads((root / "report.json").read_text())
-
-    def render(job):
-        source, dest = job
-        if dest.is_file():
-            return
-        with np.load(source) as z:
-            video(dest, z["rgb"], 12.5)
-
-    jobs = []
-    for fold in ("train", "test", "confirm"):
-        for scene in report[fold]["scenes"]:
-            task, seed = scene["task"], scene["seed"]
-            for key in ("fit", "joint", "observed", "contact"):
-                if key not in scene:
-                    continue
-                source = (
-                    root
-                    / ("confirm/test" if fold == "confirm" else "scenes/" + fold)
-                    / task
-                    / str(seed)
-                    / key
-                    / "fresh.npz"
-                )
-                jobs.append(
-                    (source, root / "replays" / f"{fold}-{task}-{seed}-{key}.mp4")
-                )
-    with ThreadPoolExecutor(6) as pool:
-        list(pool.map(render, jobs))
-    print(len(jobs), "verified recordings")
-
-
-if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--root", type=Path, default=Path("runs/rt"))
-    pilot(p.parse_args().root)

@@ -1,0 +1,192 @@
+{
+  "panel": "7eff28f2547a64b47e52a1f5c2720384008db5a7af228a0946063179a068281a",
+  "step": 6486,
+  "reference_job": "8f97cdb39fe54589",
+  "reference_checkpoint": "robotwin-wam-visual-v2-seed42-s1-0026680",
+  "csv_sha256": "441d8d12024dd0fe88e487c3ff9e846ba0524d11c57a5b1e04d7b5a14cb39271",
+  "instructions": {
+    "train_tasks": 50,
+    "unique_test": 6059,
+    "unique_train": 33362,
+    "literal_overlap": 0,
+    "overlapping_episodes": 0,
+    "raw_train_annotation_overlap": 10,
+    "raw_overlap_episodes": 18,
+    "excluding_raw_overlap": {
+      "n": 9982,
+      "sgr": 9259,
+      "nomos": 9220,
+      "both": 8809,
+      "neither": 312,
+      "gained": 450,
+      "lost": 411,
+      "net": 39,
+      "delta_pp": 0.3907
+    }
+  },
+  "elapsed_seconds": 10880.8,
+  "sgr_steps": 2391361,
+  "nomos_steps": 2308268,
+  "bootstrap": {
+    "unit": "task",
+    "draws": 50000,
+    "seed": 42
+  },
+  "thresholds": {
+    "high": 0.5,
+    "closed_below": 0.18,
+    "open_above": 0.4,
+    "open_within": 24,
+    "reclose_within": 160
+  },
+  "counts": {
+    "perfect": 10,
+    "at_least_90pct": 38,
+    "high_tasks": 41,
+    "same_scene_seed_across_suites": 2978
+  },
+  "paired": {
+    "overall": {
+      "n": 10000,
+      "sgr": 9277,
+      "nomos": 9238,
+      "both": 8827,
+      "neither": 312,
+      "gained": 450,
+      "lost": 411,
+      "net": 39,
+      "delta_pp": 0.39,
+      "task_wins": 24,
+      "task_ties": 8,
+      "task_losses": 18,
+      "task_bootstrap_95_pp": [
+        -0.87,
+        1.73
+      ],
+      "exact_mcnemar_two_sided": 0.195278,
+      "common_success_median_extra_steps": 8.0,
+      "common_success_mean_extra_steps": 10.74
+    },
+    "demo_clean": {
+      "n": 5000,
+      "sgr": 4645,
+      "nomos": 4655,
+      "both": 4445,
+      "neither": 145,
+      "gained": 200,
+      "lost": 210,
+      "net": -10,
+      "delta_pp": -0.2,
+      "task_wins": 14,
+      "task_ties": 14,
+      "task_losses": 22,
+      "task_bootstrap_95_pp": [
+        -1.48,
+        1.02
+      ],
+      "exact_mcnemar_two_sided": 0.656749,
+      "common_success_median_extra_steps": 10.0,
+      "common_success_mean_extra_steps": 12.926
+    },
+    "demo_randomized": {
+      "n": 5000,
+      "sgr": 4632,
+      "nomos": 4583,
+      "both": 4382,
+      "neither": 167,
+      "gained": 250,
+      "lost": 201,
+      "net": 49,
+      "delta_pp": 0.98,
+      "task_wins": 24,
+      "task_ties": 10,
+      "task_losses": 16,
+      "task_bootstrap_95_pp": [
+        -0.56,
+        2.72
+      ],
+      "exact_mcnemar_two_sided": 0.0237,
+      "common_success_median_extra_steps": 7.0,
+      "common_success_mean_extra_steps": 8.523
+    }
+  },
+  "signals": {
+    "overall": {
+      "high": 262,
+      "high_success": 108,
+      "reclose": 167,
+      "reclose_success": 62,
+      "high_failure": 154,
+      "peak_at_least_point_one": 305,
+      "peak_vs_failure_auc": 0.70189
+    },
+    "demo_clean": {
+      "high": 228,
+      "high_success": 104,
+      "reclose": 153,
+      "reclose_success": 59,
+      "high_failure": 124,
+      "peak_at_least_point_one": 265,
+      "peak_vs_failure_auc": 0.74182
+    },
+    "demo_randomized": {
+      "high": 34,
+      "high_success": 4,
+      "reclose": 14,
+      "reclose_success": 3,
+      "high_failure": 30,
+      "peak_at_least_point_one": 40,
+      "peak_vs_failure_auc": 0.73988
+    }
+  },
+  "subsets": {
+    "not_in_model_selection": {
+      "tasks": 42,
+      "n": 8400,
+      "sgr": 7941,
+      "nomos": 7936,
+      "both": 7663,
+      "neither": 186,
+      "gained": 278,
+      "lost": 273,
+      "net": 5,
+      "delta_pp": 0.0595
+    },
+    "not_in_recovery_collection": {
+      "tasks": 12,
+      "n": 2400,
+      "sgr": 2185,
+      "nomos": 2181,
+      "both": 2084,
+      "neither": 118,
+      "gained": 101,
+      "lost": 97,
+      "net": 4,
+      "delta_pp": 0.1667
+    },
+    "retry_supervised": {
+      "tasks": 23,
+      "n": 4600,
+      "sgr": 4349,
+      "nomos": 4322,
+      "both": 4162,
+      "neither": 91,
+      "gained": 187,
+      "lost": 160,
+      "net": 27,
+      "delta_pp": 0.587
+    },
+    "except_hanging_mug": {
+      "tasks": 49,
+      "n": 9800,
+      "sgr": 9129,
+      "nomos": 9132,
+      "both": 8742,
+      "neither": 281,
+      "gained": 387,
+      "lost": 390,
+      "net": -3,
+      "delta_pp": -0.0306
+    }
+  }
+}

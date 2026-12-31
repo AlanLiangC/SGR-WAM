@@ -1,0 +1,45 @@
+{
+  "version": "sgr-streams-1",
+  "seed": 48219,
+  "world": 8,
+  "ordinary": 30,
+  "per_kind": 1,
+  "micro": 8,
+  "recompute": 22,
+  "warm_fraction": 0.02,
+  "action_fraction": 0.10,
+  "joint_passes": 2,
+  "evaluations_per_pass": 4,
+  "checkpoints_per_pass": 4,
+  "log_interval": 5,
+  "validation_per_rank": 64,
+  "clip": 1.0,
+  "decay": 0.01,
+  "betas": [0.9, 0.95],
+  "lr": {
+    "extra": 0.0001,
+    "prior": 0.000003,
+    "action": 0.000004,
+    "video": 0.0000008,
+    "proprio": 0.000002,
+    "motion": 0.00006
+  },
+  "video_weight": 0.5,
+  "spatial_weight": 0.015,
+  "semantic_weight": 0.05,
+  "paired_weight": 0.02,
+  "decision_weight": 0.02,
+  "gate_floor": 0.1,
+  "warm_paired_interval": 1,
+  "paired_interval": 32,
+  "monitor": {
+    "tasks": ["pick_dual_bottles", "place_mouse_pad", "move_stapler_pad", "handover_block", "turn_switch", "place_dual_shoes", "hanging_mug", "place_object_scale"],
+    "start": 1400000,
+    "count": 3
+  },
+  "heldout": {"tasks": "all", "start": 1420000, "count": 2},
+  "architectures": {
+    "react": {"clock": "staircase", "blocks": 4, "period": 8, "warmup": "hold"},
+    "oneflow": {"clock": "uniform", "stages": 10, "period": 8, "protocol": "robotwin50", "revision": "bcadfd13a6b05ab6c759e7295cf60a998a9d0fed"}
+  }
+}
